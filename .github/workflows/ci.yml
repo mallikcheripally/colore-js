@@ -15,7 +15,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20] # Test against Node.js 20
+        node-version: [20, 22, 24, 26]
 
     steps:
       - name: Checkout code
@@ -29,12 +29,16 @@ jobs:
       - run: yarn install
       - run: yarn build
 
+      - name: Verify package loads with import and require
+        run: yarn test:package
+
       - name: Run tests with coverage
         run: yarn test --coverage
         env:
           CI: true
 
       - name: Upload coverage to Codecov
+        if: matrix.node-version == 20
         uses: codecov/codecov-action@v4.0.1
         with:
           files: ./coverage/lcov.info
