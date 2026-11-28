@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.4.4](https://github.com/mallikcheripally/colore-js/compare/v1.4.3...v1.4.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* resolve path aliases in published type declarations ([b108bb0](https://github.com/mallikcheripally/colore-js/commit/b108bb04858c15f50f6b7524efb4de264b8f0b07))
+* ship CommonJS build as `.cjs` and add `exports` map in package.json ([da5fa74](https://github.com/mallikcheripally/colore-js/commit/da5fa74c2a89edbb65f855ea250637709e4916f8))
+
+
+### Chores
+
+* run package smoke test in CI across Node.js 20, 22, 24 and 26 ([870c120](https://github.com/mallikcheripally/colore-js/commit/870c120f0879d1e390cdcffe68933e9f306b9d36))
+
+
+### Tests
+
+* add packed package smoke test for `import` and `require` ([4af31bb](https://github.com/mallikcheripally/colore-js/commit/4af31bbc106161bb655b6cfb635d508660c4cb87))
+* type-check packed package from TypeScript consumers ([5b3e2ec](https://github.com/mallikcheripally/colore-js/commit/5b3e2ec332519eca0e44ea247613bc8592ef02cb))
+
 ### [1.4.3](https://github.com/mallikcheripally/colore-js/compare/v1.4.2...v1.4.3) (2025-12-05)
 
 
