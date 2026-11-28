@@ -9,7 +9,7 @@ module.exports = {
     input: 'src/index.ts',
     output: [
         {
-            file: 'dist/colore.cjs.js',
+            file: 'dist/colore.cjs',
             format: 'cjs',
             sourcemap: true,
         },

@@ -35,9 +35,18 @@
   },
   "homepage": "https://github.com/mallikcheripally/colore-js#readme",
   "type": "module",
-  "main": "dist/colore.cjs.js",
+  "main": "dist/colore.cjs",
   "module": "dist/colore.esm.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/colore.esm.js",
+      "require": "./dist/colore.cjs"
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist"
   ],
@@ -49,7 +58,7 @@
     "release": "standard-version",
     "prepublishOnly": "yarn build",
     "test": "jest",
-    "analyze-code": "source-map-explorer dist/colore.cjs.js",
+    "analyze-code": "source-map-explorer dist/colore.cjs",
     "publish": "npm publish --access=public"
   },
   "devDependencies": {
