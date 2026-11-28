@@ -58,6 +58,7 @@
     "release": "standard-version",
     "prepublishOnly": "yarn build",
     "test": "jest",
+    "test:package": "sh scripts/test-package.sh",
     "analyze-code": "source-map-explorer dist/colore.cjs",
     "publish": "npm publish --access=public"
   },
