@@ -4,6 +4,7 @@ const resolve = require('@rollup/plugin-node-resolve');
 const commonjs = require('@rollup/plugin-commonjs');
 const alias = require('@rollup/plugin-alias');
 const path = require('path');
+const { finalizeDeclarations } = require('./scripts/finalize-declarations.cjs');
 
 module.exports = {
     input: 'src/index.ts',
@@ -28,6 +29,12 @@ module.exports = {
         resolve(),
         commonjs(),
         typescript({ tsconfig: './tsconfig.json' }),
+        {
+            name: 'finalize-declarations',
+            closeBundle() {
+                finalizeDeclarations();
+            },
+        },
         terser({
             ecma: 2015,
             module: true,
