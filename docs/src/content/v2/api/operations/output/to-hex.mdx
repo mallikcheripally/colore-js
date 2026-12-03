@@ -1,0 +1,72 @@
+---
+id: to-hex
+title: toHex
+sidebar_label: toHex
+seo_title: "toHex: Convert a Color to Hex in JavaScript"
+description: "Convert a supported CSS color to hex in JavaScript. Get lowercase six-digit sRGB hex, or eight digits when the color carries a nonopaque alpha."
+keywords:
+  - colore-js
+  - color to hex javascript
+  - rgb to hex javascript
+  - oklch to hex
+  - eight digit hex opacity
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# toHex
+
+`toHex` turns a color into sRGB hex in JavaScript. Use it when an API, file or token needs a hex value. The conversion rounds channels to bytes and clips values outside sRGB.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { toHex } from 'colore-js/fn';
+
+colore('rgb(37 99 235)').hex(); // '#2563eb'
+toHex('rgb(37 99 235)'); // '#2563eb'
+```
+
+## Syntax
+
+```ts
+colore(color).hex(): string
+toHex(color: ColorInput): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+
+### Returns
+
+A lowercase `#rrggbb` string for an opaque color or `#rrggbbaa` when alpha is less than `1`. Each output byte is rounded to an integer from `0` to `255`.
+
+### Throws
+
+A `ColorError` if the input is invalid.
+
+## Convert a Display P3 color to an sRGB token
+
+If the input is outside sRGB, choose how you want to bring it into range. Direct conversion clips the channels. Gamut mapping can keep more of the color’s appearance before you round it to hex.
+
+```ts
+import { colore } from 'colore-js';
+
+const green = colore('color(display-p3 0 1 0)');
+green.hex(); // '#00ff00'
+green.toGamut('srgb').hex(); // '#00fb29'
+```
+
+If your target accepts wide-gamut CSS, use `toCss` to keep the color in a suitable format.
+
+## Related
+
+- [toCss](./to-css) for automatic gamut-aware formatting
+- [toRgb](./to-rgb) for RGB channels in CSS
+- [Gamut and CSS output](../../../concepts/gamut-and-css-output) for the difference between clipping and mapping

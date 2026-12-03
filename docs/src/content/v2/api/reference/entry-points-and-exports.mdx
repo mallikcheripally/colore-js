@@ -1,0 +1,67 @@
+---
+id: entry-points-and-exports
+title: "Entry points and exports"
+sidebar_label: "Entry points and exports"
+seo_title: "Colore Entry Points: colore-js and colore-js/fn"
+description: "Find every public Colore export in the root and fn entry points. Choose a direct import for one operation or use the Color class to chain edits."
+keywords:
+  - colore-js exports
+  - colore-js fn
+  - package entry points
+  - tree shaking
+  - Color class
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Entry points and exports
+
+Colore has two package imports. Use `colore-js` for Color objects and theme work, and `colore-js/fn` for standalone operations.
+
+## `colore-js`
+
+Use the root for the fluent API, parsing and validation, and higher-level workflows.
+
+| Group | Runtime exports |
+| --- | --- |
+| Construction | `Color`, `colore`, `default` (`Color`) |
+| Parsing | `parse`, `parseToSpace`, `detectFormat` |
+| Validation | `isValidColor` (use `detectFormat` to learn which format a valid string uses) |
+| Higher-level workflows | `audit`, `ensureContrast`, `generateSystem`, `generateStates`, `categoricalColors` |
+| CSS variables | `auditCssVariables`, `fixCssVariables`, `inspectCssTheme`, `applyThemeToCss`, `adjustCssVariables`, `tokenGroup` |
+| Errors | `ColorError` |
+
+Export formats (CSS variables, Tailwind v4, shadcn/ui, DTCG, JSON) are methods on the system that `generateSystem` returns, not separate functions.
+
+```ts
+import Color, { colore, ensureContrast } from 'colore-js';
+
+const a = new Color('#2563eb');
+const b = colore('#2563eb');
+console.log(a.equals(b, 0)); // true
+console.log(ensureContrast(a, '#ffffff').satisfied); // true
+```
+
+## `colore-js/fn`
+
+Use `/fn` for named standalone operations. Color transforms return CSS strings, and palettes return arrays of them. Parsers return numeric values. Workflows such as `audit` and `generateSystem` return typed results.
+
+| Group | Runtime exports |
+| --- | --- |
+| Parse and validate | `parse`, `parseToSpace`, `parseColorMix`, `detectFormat`, `isValidColor` |
+| Manipulation and output | `lighten`, `darken`, `saturate`, `desaturate`, `adjustHue`, `grayscale`, `invert`, `complement`, `setAlpha`, `setOklch`, `mix`, `mixToCss`, `toHex`, `toRgb`, `toHsl`, `toOklab`, `toOklch`, `toCss` |
+| Harmony, scale, palette | `triadic`, `scale`, `interpolate`, `palette`, `categoricalColors` |
+| Accessibility and distance | `contrastRatio`, `contrastAPCA`, `ensureContrast`, `luminance`, `isReadable`, `bestTextColor`, `deltaE`, `deltaEOK`, `nearestNamed` |
+| Color-vision simulation | `simulate` |
+| Advanced workflows | `audit`, `generateSystem` |
+
+## Design tokens
+
+`generateSystem(...).toDTCG()` exports a DTCG 2025.10 document typed as `DTCGDocument` (exported from the package root).
+
+## Type-only exports
+
+Each entry point also exposes TypeScript types appropriate to that surface. Import them with `import type` so they do not become runtime imports. See [Types](./types) for the grouped index.
+

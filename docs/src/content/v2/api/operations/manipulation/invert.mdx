@@ -1,0 +1,71 @@
+---
+id: invert
+title: invert
+sidebar_label: invert
+seo_title: "invert: Invert a Color in JavaScript"
+description: "Invert a color in JavaScript by flipping its sRGB channels and keeping its opacity. Convert a CSS color to a negative for an icon or preview."
+keywords:
+  - colore-js
+  - invert color javascript
+  - invert hex color
+  - negative css color
+  - rgb color inversion
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# invert
+
+`invert` gives you a color negative. It flips the gamma-encoded sRGB channels, so black becomes white, red becomes cyan, and alpha stays as it was.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { invert } from 'colore-js/fn';
+
+colore('#ff0000').invert().css(); // '#00ffff'
+invert('#ff0000'); // '#00ffff'
+```
+
+## Syntax
+
+```ts
+colore(color).invert(): Color
+invert(color: ColorInput): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+
+### Returns
+
+The method returns a new `Color`. The function returns a CSS string, with hex for an sRGB result and a wider CSS format when needed.
+
+### Throws
+
+A `ColorError` if the input color is invalid.
+
+## Invert a translucent icon color
+
+Apply the channel inversion to the icon’s color and keep its alpha. This changes the painted color while retaining how much of the backdrop shows through.
+
+```ts
+import { invert } from 'colore-js/fn';
+
+invert('#11223380'); // '#eeddcc80'
+invert('#000000'); // '#ffffff'
+```
+
+Use `complement` when you want a partner on the OKLCH hue wheel. To choose a text color for a background, check contrast against that background.
+
+## Related
+
+- [complement](./complement) for an OKLCH hue partner
+- [setAlpha](./set-alpha) to change transparency
+- [bestTextColor](../accessibility/best-text-color) to pick a text color for a background

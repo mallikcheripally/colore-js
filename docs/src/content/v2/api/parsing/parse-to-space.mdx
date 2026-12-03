@@ -1,0 +1,79 @@
+---
+id: parse-to-space
+title: parseToSpace
+sidebar_label: parseToSpace
+seo_title: "parseToSpace: Read a CSS Color's Original Space"
+description: "Read named color channels from a CSS string in JavaScript. Use the space tag to access the source coordinates for sRGB, HSL, OKLCH, Display P3 and more."
+keywords:
+  - colore-js
+  - parse color components
+  - css color space parser
+  - parse oklch javascript
+  - display p3 parser
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# parseToSpace
+
+`parseToSpace` reads a CSS color into named numbers in the space it was written in. Read `space` first so TypeScript can tell you which channels are present.
+
+## Example
+
+```ts
+import { parseToSpace } from 'colore-js';
+
+const value = parseToSpace('oklch(65% 0.18 280 / 80%)');
+if (value.space === 'oklch') {
+  // The space tag lets TypeScript narrow the result.
+  [value.l, value.c, value.h, value.alpha].map((n) => Number(n.toFixed(2))); // [0.65, 0.18, 280, 0.8]
+}
+```
+
+## Syntax
+
+```ts
+parseToSpace(input: string): ParsedColorSpaceValue
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`input`** | `string` | A CSS color string in one of the spaces below. |
+
+### Returns
+
+A frozen object with `space`, `alpha` and the named channels. Tiny differences can occur when coordinates are converted back to the source space.
+
+| `space` | Channels and units |
+| --- | --- |
+| `srgb`, `p3` | `r`, `g`, `b` on a nominal gamma-encoded `0`–`1` scale. |
+| `hsl`, `hwb` | `h` in degrees, other channels in percent. |
+| `lab`, `lch` | `l` on `0`–`100`, plus opponent channels or chroma and hue. |
+| `oklab`, `oklch` | `l` on `0`–`1`, plus opponent channels or chroma and hue. |
+
+### Throws
+
+A `ColorError` for an empty or invalid color, unsupported `color()` space, `currentColor` or `color-mix()`. Use `parse` to resolve supported mixes.
+
+## Read sRGB numbers on the CSS scale
+
+Hex, named colors, `rgb()` and `color(srgb …)` all use `space: 'srgb'`. Extended channels in `color(srgb …)` can remain outside `0`–`1`, while channels in `rgb()` are clamped.
+
+```ts
+import { parseToSpace } from 'colore-js';
+
+parseToSpace('color(srgb 0.5 0 0.75)'); // {space: "srgb", r: 0.5, g: 0, b: 0.75, alpha: 1}
+parseToSpace('color(srgb -0.2 0 1.1)'); // {space: "srgb", r: -0.2, g: 0, b: 1.1, alpha: 1}
+```
+
+Use `colore(color).toObject(space)` when you already know which space you want to convert into.
+
+## Related
+
+- [parse](./parse) for a consistent linear shape
+- [Object output methods](../color-class/object-output-methods) to convert into a space you choose
+- [Color spaces and ranges](../../concepts/color-spaces-and-ranges) for channel units

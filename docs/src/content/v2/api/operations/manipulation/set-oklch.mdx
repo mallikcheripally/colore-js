@@ -1,0 +1,75 @@
+---
+id: set-oklch
+title: setOklch
+sidebar_label: setOklch
+seo_title: "setOklch: Set Exact OKLCH Lightness, Chroma or Hue"
+description: "Set exact OKLCH lightness, chroma or hue in JavaScript. Keep any channel you leave out, or tint a gray by giving it a new hue and chroma together."
+keywords:
+  - colore-js
+  - set oklch channels
+  - change oklch lightness javascript
+  - set color chroma
+  - tint gray with oklch
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# setOklch
+
+`setOklch` sets one or more OKLCH channels to the values you choose. The channels you omit keep their current values, and opacity is preserved.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { setOklch } from 'colore-js/fn';
+
+colore('#2563eb').setOklch({ l: 0.62 }).oklch(); // 'oklch(0.62000 0.21521 262.88)'
+setOklch('#2563eb', { l: 0.62 }); // 'color(display-p3 0.29547 0.47723 0.98934)'
+```
+
+## Syntax
+
+```ts
+colore(color).setOklch(channels: OklchChannels): Color
+setOklch(color: ColorInput, channels: OklchChannels): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+| **`channels`** | `OklchChannels` | An object with at least one of `l`, `c` and `h`. |
+| **`channels.l`** | `number` | Lightness from `0` to `1`. Pass `0.62` for 62%. |
+| **`channels.c`** | `number` | Chroma from `0` to `1`. CSS `100%` chroma corresponds to `0.4`. |
+| **`channels.h`** | `number` | Hue in degrees. Any finite angle wraps into one turn. |
+
+### Returns
+
+The method returns a new `Color`. The function returns a CSS string in hex, Display P3 or OKLCH. Colore keeps the requested channels before output and leaves gamut mapping to you.
+
+### Throws
+
+A `ColorError` if the color is invalid, the channel object is empty or contains an unknown key, a channel is out of range, or chroma is added to a gray without supplying its hue.
+
+## Tint a neutral gray with a specific hue
+
+Set both hue and chroma on a gray. Start low on chroma when you want the new color to read as a neutral.
+
+```ts
+import { colore } from 'colore-js';
+
+colore('#ddd').setOklch({ c: 0.03, h: 75 }).oklch(); // 'oklch(0.89755 0.03000 75.00)'
+colore('#ddd').setOklch({ c: 0.03, h: 75 }).css(); // '#e9dbc8'
+```
+
+Use the method with `.oklch()` when you want to read the new coordinates. Use `toGamut('srgb')` when a color must fit in sRGB before you export it.
+
+## Related
+
+- [lighten](./lighten) to shift lightness by a percentage
+- [adjustHue](./adjust-hue) to rotate an existing hue
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) for a worked example

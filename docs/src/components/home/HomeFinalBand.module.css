@@ -1,0 +1,100 @@
+.band {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  place-items: center;
+  overflow: hidden;
+  margin-block-start: clamp(2.75rem, 5.5vw, 5rem);
+  padding: clamp(3.25rem, 8vw, 7rem) clamp(1rem, 5vw, 3rem);
+  border: 1px solid color-mix(in oklab, var(--campaign-art-light) 13%, var(--c-border));
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 114%, color-mix(in oklab, var(--campaign-scene-primary) 36%, transparent), transparent 62%),
+    radial-gradient(ellipse at 0% 94%, var(--campaign-art-ink), transparent 59%),
+    radial-gradient(ellipse at 99% 12%, var(--campaign-art-ink), transparent 58%),
+    var(--campaign-art-deep);
+  box-shadow: 0 1.5rem 3rem -1.65rem rgb(0 0 0 / 83%);
+  text-align: center;
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black, black 9%, transparent 36%, transparent 64%, black 91%, black);
+  pointer-events: none;
+}
+
+.orbitLeft,
+.orbitRight {
+  --ribbon-highlight: color-mix(in oklab, var(--campaign-art-light) 74%, var(--campaign-art-highlight, var(--campaign-art-light)));
+  --ribbon-shadow: color-mix(in oklab, var(--campaign-scene-primary) 60%, var(--campaign-art-ink));
+  position: absolute;
+  width: max(36%, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(ellipse at 51% 52%, transparent 0 2px, color-mix(in oklab, var(--campaign-art-light) 16%, transparent) 3px, transparent 4px 6px),
+    conic-gradient(from 102deg at 51% 52%, var(--ribbon-shadow) 5%, var(--campaign-art-light) 18%, var(--ribbon-highlight) 23%, var(--ribbon-shadow) 38%, var(--campaign-art-deep) 54%, var(--ribbon-shadow) 66%, var(--campaign-art-light) 78%, var(--campaign-art-deep) 96%);
+  mask-image: radial-gradient(ellipse at 51% 52%, transparent 0 38%, black 39% 67%, transparent 71%);
+}
+
+.orbitLeft {
+  inset: auto auto -44% -13%;
+  transform: rotate(28deg) scaleX(1.22);
+  opacity: 0.7;
+}
+
+.orbitRight {
+  inset: -54% -12% auto auto;
+  transform: rotate(-36deg) scaleX(1.25);
+  opacity: 0.9;
+}
+
+.content { width: min(100%, 48rem); }
+
+.band .title {
+  margin: 0;
+  color: var(--c-text-strong);
+  font-size: clamp(2.05rem, 4.85vw, 4.15rem);
+  font-weight: 590;
+  line-height: 1.02;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.content p {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  color: color-mix(in oklab, var(--c-text) 87%, var(--campaign-art-light));
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.35rem, 3vw, 1.85rem);
+}
+
+.actions > div {
+  margin: 0;
+  border-color: color-mix(in oklab, var(--campaign-art-light) 18%, var(--c-border));
+  background-color: color-mix(in oklab, var(--campaign-art-deep) 59%, var(--c-raised));
+}
+
+@media (max-width: 36rem) {
+  .art {
+    mask-image: linear-gradient(90deg, black, transparent 27%, transparent 73%, black);
+  }
+
+  .orbitLeft { inset: auto auto -24% -49%; }
+  .orbitRight { inset: -27% -48% auto auto; }
+
+  .actions { flex-direction: column; }
+}

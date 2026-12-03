@@ -1,0 +1,188 @@
+.spotlight {
+  --launch-primary: color-mix(in oklab, var(--play-primary) 84%, #211632);
+  --launch-secondary: color-mix(in oklab, var(--play-secondary-base) 73%, #181727);
+  --launch-ink: #fff9ff;
+  --launch-muted: #eee5f4;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(13.75rem, 35cqw, 16.5rem);
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.83fr);
+  align-items: center;
+  gap: clamp(0.85rem, 3cqw, 1.75rem);
+  overflow: hidden;
+  padding: clamp(0.95rem, 4.1cqw, 1.8rem);
+  border: 1px solid color-mix(in oklab, var(--launch-primary), white 18%);
+  border-radius: 0.72rem;
+  background: #161020;
+  background:
+    linear-gradient(100deg, rgb(14 10 25 / 91%) 4%, rgb(18 10 27 / 70%) 42%, transparent 85%),
+    radial-gradient(ellipse at 89% 8%, color-mix(in oklab, var(--launch-primary), white 18%), transparent 69%),
+    radial-gradient(ellipse at 87% 113%, var(--launch-secondary), transparent 72%),
+    linear-gradient(142deg, #21162d, var(--launch-primary));
+  color: var(--launch-ink);
+  color-scheme: dark;
+}
+
+.spotlight::before {
+  position: absolute;
+  z-index: -1;
+  inset: -48% -26% -72% 34%;
+  border: 1px solid rgb(255 245 255 / 16%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgb(255 245 255 / 5%), 0 0 0 38px rgb(255 245 255 / 4%), 0 0 0 60px rgb(255 245 255 / 3%);
+  transform: rotate(-29deg);
+  content: '';
+  pointer-events: none;
+}
+
+.copy { min-width: 0; }
+
+.copy h3 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--launch-ink);
+  font-size: clamp(1.5rem, 5.3cqw, 2.55rem);
+  font-weight: 625;
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 26ch;
+  margin: 0.7rem 0 0.95rem;
+  color: var(--launch-muted);
+  font-size: clamp(0.76rem, 1.95cqw, 0.89rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.run {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.43rem;
+  padding: 0.34rem 0.66rem;
+  border: 1px solid transparent;
+  border-radius: 0.42rem;
+  background: #fff8ff;
+  color: #201526;
+  font: 620 0.75rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.run:hover { background: #e9dced; }
+.spotlight .run:focus-visible { outline-color: var(--launch-ink); box-shadow: none; }
+.run svg { flex: none; }
+
+.flow {
+  min-width: 0;
+  width: 100%;
+  max-width: 15.5rem;
+  justify-self: end;
+  padding: 0.55rem;
+  border: 1px solid rgb(255 248 255 / 29%);
+  border-radius: 0.66rem;
+  background: linear-gradient(165deg, rgb(31 20 42 / 81%), rgb(17 12 30 / 89%));
+  box-shadow: 0 18px 32px rgb(14 7 24 / 34%), inset 0 1px rgb(255 248 255 / 9%);
+}
+
+.flowHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  padding: 0.13rem 0.22rem 0.52rem;
+}
+
+.flowHeader h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  margin: 0;
+  color: var(--launch-ink);
+  font-size: 0.72rem;
+  font-weight: 610;
+}
+
+.flowHeader svg { flex: none; color: var(--launch-muted); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  color: var(--launch-muted);
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+.status::before { width: 0.27rem; height: 0.27rem; border-radius: 50%; background: currentColor; content: ''; }
+.spotlight[data-complete] .status { color: #a9edc6; }
+
+.steps {
+  position: relative;
+  display: grid;
+  gap: 0.36rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps::before {
+  position: absolute;
+  inset: 1rem auto 1rem 1.08rem;
+  width: 1px;
+  background: rgb(255 248 255 / 24%);
+  content: '';
+  pointer-events: none;
+}
+
+.steps li {
+  position: relative;
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.22rem 0.36rem;
+  border: 1px solid rgb(255 248 255 / 13%);
+  border-radius: 0.42rem;
+  background: rgb(37 29 49 / 94%);
+  color: var(--launch-ink);
+  font-size: 0.69rem;
+  font-weight: 545;
+  line-height: 1.2;
+}
+
+.stepIcon {
+  display: grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.28rem;
+  background: color-mix(in oklab, var(--launch-primary) 52%, #21192e);
+  color: var(--launch-ink);
+}
+
+.spotlight[data-complete] .stepIcon { background: #263d35; color: #a9edc6; }
+
+@container scene (width < 25rem) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    background:
+      linear-gradient(159deg, rgb(14 10 25 / 96%) 2%, rgb(18 10 27 / 81%) 35%, transparent 76%),
+      radial-gradient(ellipse at 100% 67%, color-mix(in oklab, var(--launch-primary), white 16%), transparent 73%),
+      linear-gradient(160deg, #21162d 16%, var(--launch-secondary));
+  }
+
+  .spotlight::before { inset: 20% -26% -63% 18%; }
+  .copy h3 { max-width: 19ch; }
+  .copy p { max-width: 34ch; }
+  .flow { max-width: none; }
+}

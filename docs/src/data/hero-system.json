@@ -1,0 +1,214 @@
+[
+  {
+    "name": "Burgundy",
+    "seed": "#78324e",
+    "scale": [
+      "#fbf3f5",
+      "#f6e2e8",
+      "#efc8d4",
+      "#e5a1b8",
+      "#cb7d99",
+      "#a15672",
+      "#78324e",
+      "#642840",
+      "#3f1727",
+      "#2a0d18",
+      "#110307"
+    ],
+    "light": {
+      "background": "#f5f5f5",
+      "surface": "#e9e7e8",
+      "text": "#000000",
+      "textSubtle": "#6d6668",
+      "border": "#d6d3d4",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#78324e",
+      "secondaryBase": "#a55850",
+      "errorBase": "#9e612f",
+      "chart": [
+        "#78324e",
+        "#1d84f5",
+        "#8a8d17",
+        "#198e94",
+        "#7f3ab6"
+      ]
+    },
+    "dark": {
+      "background": "#080707",
+      "surface": "#1a1818",
+      "text": "#ffffff",
+      "textSubtle": "#877f80",
+      "border": "#282626",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#78324e",
+      "secondaryBase": "#cd8178",
+      "errorBase": "#c88856",
+      "chart": [
+        "#78324e",
+        "#37ee94",
+        "#26a2fa",
+        "#a3941a",
+        "#e356a0"
+      ]
+    }
+  },
+  {
+    "name": "Violet",
+    "seed": "#7c3aed",
+    "scale": [
+      "#f5f4fe",
+      "#e8e4fc",
+      "#d5cdfa",
+      "#baaaf6",
+      "#9e82f2",
+      "#7c3aed",
+      "#6727cb",
+      "#491993",
+      "#2d0c5f",
+      "#1d0641",
+      "#0a011e"
+    ],
+    "light": {
+      "background": "#f5f5f6",
+      "surface": "#e8e7e9",
+      "text": "#000000",
+      "textSubtle": "#686770",
+      "border": "#d4d4d7",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#7c3aed",
+      "secondaryBase": "#b019c2",
+      "errorBase": "#d50022",
+      "chart": [
+        "#7c3aed",
+        "#b38719",
+        "#ab1c70",
+        "#1a92c0",
+        "#b71c0e"
+      ]
+    },
+    "dark": {
+      "background": "#070709",
+      "surface": "#18181c",
+      "text": "#ffffff",
+      "textSubtle": "#827f8c",
+      "border": "#26262b",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#7c3aed",
+      "secondaryBase": "#dc51ee",
+      "errorBase": "#ff5352",
+      "chart": [
+        "#7c3aed",
+        "#bcdb29",
+        "#6ecefc",
+        "#ec5480",
+        "#c564d7"
+      ]
+    }
+  },
+  {
+    "name": "Teal",
+    "seed": "#0f766e",
+    "scale": [
+      "#d8fff9",
+      "#a3fbf1",
+      "#8fe7dd",
+      "#72cac0",
+      "#52aaa0",
+      "#0f766e",
+      "#0c6962",
+      "#064a45",
+      "#022d2a",
+      "#011d1b",
+      "#000a09"
+    ],
+    "light": {
+      "background": "#f3f6f5",
+      "surface": "#e3e9e8",
+      "text": "#000000",
+      "textSubtle": "#656969",
+      "border": "#cfd6d5",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#0f766e",
+      "secondaryBase": "#257e92",
+      "errorBase": "#9e5d58",
+      "chart": [
+        "#0f766e",
+        "#7b7efa",
+        "#b38719",
+        "#b12a0d",
+        "#8338b3"
+      ]
+    },
+    "dark": {
+      "background": "#070707",
+      "surface": "#171918",
+      "text": "#ffffff",
+      "textSubtle": "#7c8381",
+      "border": "#252727",
+      "onPrimary": "#ffffff",
+      "primaryBase": "#0f766e",
+      "secondaryBase": "#52a6ba",
+      "errorBase": "#c5857f",
+      "chart": [
+        "#0f766e",
+        "#fda7fc",
+        "#fcc028",
+        "#7884fa",
+        "#7aa21a"
+      ]
+    }
+  },
+  {
+    "name": "Copper",
+    "seed": "#b96b26",
+    "scale": [
+      "#fef3eb",
+      "#fce2d0",
+      "#fac9a5",
+      "#f4a261",
+      "#d28240",
+      "#b96b26",
+      "#844a18",
+      "#5e340e",
+      "#3b1e05",
+      "#271202",
+      "#100500"
+    ],
+    "light": {
+      "background": "#f6f5f4",
+      "surface": "#eae7e6",
+      "text": "#000000",
+      "textSubtle": "#6c6763",
+      "border": "#d8d3d0",
+      "onPrimary": "#000000",
+      "primaryBase": "#b96b26",
+      "secondaryBase": "#8d6c00",
+      "errorBase": "#aa4e72",
+      "chart": [
+        "#b96b26",
+        "#4b4fcc",
+        "#1b96a8",
+        "#b21659",
+        "#a36df0"
+      ]
+    },
+    "dark": {
+      "background": "#080706",
+      "surface": "#1a1817",
+      "text": "#ffffff",
+      "textSubtle": "#86807a",
+      "border": "#282624",
+      "onPrimary": "#000000",
+      "primaryBase": "#b96b26",
+      "secondaryBase": "#ba9225",
+      "errorBase": "#d67599",
+      "chart": [
+        "#b96b26",
+        "#528efa",
+        "#2feac3",
+        "#b7c224",
+        "#e5559a"
+      ]
+    }
+  }
+]

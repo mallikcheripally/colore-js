@@ -1,0 +1,80 @@
+---
+id: nearest
+title: "nearest"
+sidebar_label: "nearest"
+seo_title: "nearest: Find the Closest Color in a List"
+description: "Find the closest color in a list of swatches or tokens in JavaScript. Colore compares colors in OKLab and gives you the match and its index."
+keywords:
+  - colore-js
+  - nearest color javascript
+  - closest palette color
+  - color matching
+  - oklab distance
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# nearest
+
+`nearest` finds the closest color in a list of swatches or design tokens. It compares colors in OKLab by default and returns the index, so you can retrieve a label or token name from the original list.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+
+const match = colore('#7c3aed').nearest(['#f00', '#7b3ae8', '#0f0']);
+
+match.color.css();            // '#7b3ae8'
+match.index;                  // 1
+match.distance.toFixed(4);    // '0.0078'
+```
+
+## Syntax
+
+```ts
+colore(target).nearest(
+  colors: (ColorInput | Color)[],
+  distanceFn?: (first: InternalColor, second: InternalColor) => number
+): NearestResult
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `target` | `ColorInput` | The color you want to match. |
+| `colors` | `(ColorInput \| Color)[]` | A list of at least one candidate. |
+| `distanceFn` | `(first: InternalColor, second: InternalColor) => number` | Optional comparator. Smaller values win. The default uses OKLab distance and ignores opacity. |
+
+### Returns
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `color` | `Color` | The winning candidate as a Color instance. |
+| `distance` | `number` | Distance from the target under the chosen measure. |
+| `index` | `number` | Zero-based position in the original list. An exact tie keeps the earlier color. |
+
+### Throws
+
+An `Error` for an empty list, or a `ColorError` for invalid color input or a non-array candidate argument.
+
+## Match an imported color to a design token
+
+```ts
+import { colore } from 'colore-js';
+
+const tokens = { inverse: '#fff', ink: '#000', muted: '#767676' };
+const keys = Object.keys(tokens);
+const token = colore('#777').nearest(Object.values(tokens));
+
+keys[token.index]; // 'muted'
+```
+
+## Related
+
+- [nearestNamed](./nearest-named) to search CSS color names
+- [deltaEOK](./delta-e-ok) for the default distance
+- [palette](../scales-and-palette/palette) to build your own candidates

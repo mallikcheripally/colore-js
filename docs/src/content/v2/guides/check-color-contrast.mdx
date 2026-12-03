@@ -1,0 +1,85 @@
+---
+id: check-color-contrast
+title: Check color contrast in JavaScript
+sidebar_label: Check color contrast
+seo_title: How to Check Color Contrast in JavaScript
+description: Check whether text passes WCAG contrast in JavaScript. Measure the color pair, repair a failing foreground, and check the result before you ship.
+keywords:
+  - wcag contrast checker javascript
+  - check color contrast
+  - apca javascript
+  - fix text contrast
+  - css variable audit
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Check color contrast in JavaScript
+
+Your muted label looks fine on white, until you run a contrast check. At 4.48:1, `#777777` falls short of the 4.5:1 WCAG AA minimum for normal text. Colore can measure the pair and find a nearby gray that passes.
+
+## Check the color against its actual background
+
+Start with [contrastRatio](/docs/api/operations/accessibility/contrast-ratio-wcag) to see how close you are to the limit. Use [isReadable](/docs/api/operations/accessibility/is-readable) for the pass or fail decision. Both take the text color and the background behind it.
+
+```ts
+import { contrastRatio, isReadable } from 'colore-js/fn';
+
+const text = '#777777';
+const background = '#ffffff';
+
+console.log(contrastRatio(text, background).toFixed(2)); // '4.48'
+console.log(isReadable(text, background)); // false
+console.log(isReadable(text, background, { intent: 'largeText' })); // true
+```
+
+Large text has a 3:1 AA minimum. Use that intent only when the text meets the [WCAG definition of large text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). For small labels and body text, keep the default text intent. Round the ratio for display after you make the decision.
+
+## Fix a failing foreground
+
+Pass the same pair to [ensureContrast](/docs/api/intelligence/ensure-contrast). It returns the color and a `satisfied` flag. Check the flag before writing the replacement, particularly if you restrict which direction the color can move.
+
+```ts
+import { ensureContrast } from 'colore-js';
+import { isReadable } from 'colore-js/fn';
+
+const result = ensureContrast('#777777', '#ffffff');
+console.log(result.satisfied); // true
+console.log(result.color.hex()); // '#767676'
+console.log(isReadable(result.color.hex(), '#ffffff')); // true
+```
+
+The difference is one step per RGB channel. At an exact cutoff, check the value you export. A color you measured before rounding can land on the other side of the threshold once you write it as hex. For a wide-gamut color, decide whether you intend to ship a wide CSS value or an sRGB fallback and check the fallback separately. If the same label appears on more than one surface, repeat the check for each background.
+
+## Check and repair a stylesheet
+
+Use [auditCssVariables](/docs/api/audit#css-custom-properties) when the colors already live in a stylesheet. It checks named pairs in each scope. [fixCssVariables](/docs/api/audit#css-custom-properties) returns the updated CSS and the issues it could not repair. Review the changes before writing them back to a file.
+
+Here is the full workflow on a stylesheet with one text pair.
+
+```ts
+import { auditCssVariables, fixCssVariables } from 'colore-js';
+
+const css = ':root { --background: #fff; --foreground: #999; }';
+const before = auditCssVariables(css);
+const after = fixCssVariables(css);
+
+console.log(before.issues[0]?.message);
+// '--foreground on --background in :root: 2.85:1, needs 4.5:1'
+console.log(after.css); // ':root { --background: #fff; --foreground: #767676; }'
+console.log(after.checked, after.issues.length); // 1 0
+```
+
+Use the pair count alongside the issue count. A stylesheet with zero recognized pairs gives you no evidence about its text.
+
+## What Colore checks for you
+
+Colore measures the foreground and background colors you provide. It composites translucent colors for the check and assumes white beneath a translucent background. If your component sits over a different page color, use the resolved background for that component. You can also read [contrastAPCA](/docs/api/operations/accessibility/contrast-apca) when your project calls for APCA. WCAG AA and AAA use the WCAG ratio.
+
+## Related
+
+- [Dark mode colors](./dark-mode-colors) for the same check in two modes
+- [Audit a palette or stylesheet](/docs/api/audit) for explicit pair configuration
+- [Precision and equality](/docs/concepts/precision-rounding-and-equality) for how hex export rounds channels

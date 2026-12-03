@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Colore JS",
+  "description": "colore-js: TypeScript color library and CLI. CSS Color 4 parsing, OKLCH manipulation, WCAG 2 and APCA contrast with minimal-change repair, gamut mapping, and accessible shadcn/ui, Tailwind v4 and DTCG themes from one brand color.",
+  "folders": ["docs/docs"],
+  "excludeFolders": ["docs/versioned_docs", "research", "skills", "tests", "benchmarks", "src"],
+  "rules": [
+    "The npm package is colore-js (not colorjs.io / Color.js). Import from 'colore-js' (Color class, colore(), generateSystem, audit) or 'colore-js/fn' (standalone functions).",
+    "colore-js/fn functions that return a color return a CSS string: hex inside sRGB, otherwise color(display-p3 …) or oklch(…). Use toHex to clip.",
+    "contrastRatio returns a number (1–21) and contrastAPCA the Lc magnitude. Every contrast API takes algorithm 'wcag2'|'apca', level 'aa'|'aaa', intent, or target.",
+    "Percent amounts are 0–100: lighten(c, 10) is 10%. Ratios for mix and interpolate are 0–1.",
+    "Untagged { r, g, b } objects are 0–255; { space: 'srgb', r, g, b } is 0–1 like CSS color(srgb). Object outputs use the alpha key.",
+    "To make a foreground pass contrast use ensureContrast(fg, bg, { level }). For a full light/dark theme use generateSystem(brand).toShadcnCss() or the CLI: npx colore-js theme <brand>.",
+    "Unknown options throw a ColorError naming the fix; do not pass options from other libraries."
+  ],
+  "previousVersions": [{ "tag": "v1.4.4" }]
+}

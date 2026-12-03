@@ -1,0 +1,82 @@
+---
+id: system-to-tailwind-css
+title: "toTailwindCss, toShadcnCss and toDTCG"
+sidebar_label: "Theme exports"
+seo_title: "Export a Theme to Tailwind v4, shadcn/ui or Tokens"
+description: "Export a generated color system to Tailwind CSS v4, shadcn/ui or DTCG design tokens. Use the same light and dark colors in your chosen format."
+keywords:
+  - colore-js
+  - tailwind v4 theme export
+  - shadcn css variables
+  - dtcg design tokens
+  - light dark css theme
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# toTailwindCss, toShadcnCss and toDTCG
+
+Use the export methods on a system from `generateSystem`. Choose `toTailwindCss()` for `@theme` variables, `toShadcnCss()` for `globals.css`, or `toDTCG()` for a design-token document.
+
+## Example
+
+```ts
+import { generateSystem } from 'colore-js';
+
+const system = generateSystem('#0f766e');
+const tailwind = system.toTailwindCss({ format: 'hex' });
+
+tailwind.includes('--color-primary-500: #0f766e;'); // true
+tailwind.includes('.dark {');                      // true
+
+system.toDTCG().$schema;
+// 'https://www.designtokens.org/schemas/2025.10/format.json'
+```
+
+## Syntax
+
+```ts
+system.toTailwindCss(options?: SystemTailwindCssOptions): string
+system.toShadcnCss(options?: ShadcnCssOptions): string
+system.toDTCG(): DTCGDocument
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| Tailwind `format` | `'hex' \| 'oklch'` | Output format. Defaults to OKLCH. |
+| Tailwind `darkMode` / `darkSelector` | `'class' \| 'media'` / `string` | Defaults to class-based dark mode and `.dark`. |
+| Tailwind `includeThemeDirective` / `prefix` | `boolean` / `string` | Defaults to an `@theme` block and `color`, which gives names such as `--color-primary-500`. |
+| shadcn `format` | `'oklch' \| 'hex' \| 'hsl-channels'` | Defaults to OKLCH. For shadcn/ui v3 HSL variables, use `'hsl-channels'`. |
+| shadcn `selector` / `darkSelector` | `string` | Default selectors are `:root` and `.dark`. |
+| shadcn `radius` | `string \| false` | Defaults to `'0.625rem'`. Use `false` to omit the radius variable. |
+
+### Returns
+
+The two CSS methods return a stylesheet string. `toDTCG` returns a design-token document object with a schema and color tokens. Serialize it as JSON to write a token file.
+
+### Throws
+
+A `ColorError` for unknown or unsupported CSS export options.
+
+## Prepare variables for shadcn/ui
+
+```ts
+import { generateSystem } from 'colore-js';
+
+const system = generateSystem('#0f766e');
+
+system.toShadcnCss().split('\n').find((line) => line.includes('--primary:'));
+// '  --primary: oklch(0.511 0.086 186.391);'
+```
+
+The shadcn exporter checks its text pairs after formatting them. The check uses the system’s configured algorithm and target level.
+
+## Related
+
+- [Tailwind v4 colors from one brand color](/docs/guides/tailwind-v4-colors) to add the CSS to a Tailwind project
+- [Generate a shadcn/ui theme](/docs/guides/shadcn-theme-from-one-color) for setup and verification
+- [generateSystem](./generate-system) to choose theme modes and roles

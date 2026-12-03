@@ -1,0 +1,69 @@
+---
+id: object-output-methods
+title: "Color object output"
+sidebar_label: "Object output"
+seo_title: "Color to Object: toRgb(), toOklch() and toArray()"
+description: "Read a color as named channels or an array for your picker, renderer or export. Keep full numeric precision by choosing the channel space you need."
+keywords:
+  - Color.toObject
+  - Color.toArray
+  - Color.toRgb
+  - color channels
+  - numeric OKLCH
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Color object output
+
+Read numeric channels when you need values for a color picker, renderer or calculation. Use `toObject(space)` to keep the space with the channels, or `toArray(space)` when the caller already knows the channel order.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+
+const blue = colore('#2563eb');
+console.log(blue.toRgb()); // { r: 37, g: 99, b: 235, alpha: 1 }
+console.log(blue.toOklch().l.toFixed(3)); // '0.546'
+```
+
+## Syntax
+
+| Method | Returns |
+| --- | --- |
+| `toRgb()` | `{ r, g, b, alpha }` with RGB channels rounded to integers |
+| `toHsl()`, `toHsv()`, `toHwb()` | Hue and the named percentage channels, with `alpha` |
+| `toLab()`, `toLch()`, `toOklab()`, `toOklch()`, `toXyz()`, `toP3()` | Named channels for the requested space and `alpha` |
+| `toObject(space?)` | A `TaggedColorObject` you can pass back to Colore |
+| `toArray(space?)` | An array of coordinates followed by alpha |
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `space` | `ColorSpace \| 'srgb-linear'` | Defaults to `'srgb'`. Encoded sRGB and P3 use 0–1, while `'srgb-linear'` gives linear-light sRGB coordinates. |
+
+### Throws
+
+A `ColorError` if the space name is unsupported.
+
+## Keep an exact copy for later calculations
+
+```ts
+import { colore } from 'colore-js';
+
+const blue = colore('#2563eb');
+const saved = blue.toObject('srgb-linear');
+console.log(colore(saved).equals(blue, 0)); // true
+```
+
+Numeric conversions can produce out-of-range values. For example, P3 red gives an sRGB red channel above 255 through `toRgb()`. Use `toGamut()` if the caller requires an in-gamut result.
+
+## Related
+
+- [Color spaces and ranges](../../concepts/color-spaces-and-ranges) for channel units
+- [Color string output](./string-output-methods) for CSS strings
+- [Precision, rounding and equality](../../concepts/precision-rounding-and-equality)

@@ -1,0 +1,71 @@
+---
+id: is-readable
+title: "isReadable"
+sidebar_label: "isReadable"
+seo_title: "isReadable: Check if Text Passes WCAG AA or AAA"
+description: "Check if text passes WCAG AA or AAA contrast in JavaScript. Choose a target for normal text, large text or UI colors and get a pass or fail."
+keywords:
+  - colore-js
+  - wcag aa contrast
+  - wcag aaa contrast
+  - readable text javascript
+  - large text contrast
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# isReadable
+
+`isReadable` checks whether a text and background pair meets a contrast target. Use it when your code needs a boolean for WCAG AA, WCAG AAA or a project-specific target.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { isReadable } from 'colore-js/fn';
+
+colore('#767676').isReadable('#fff');        // true
+isReadable('#767676', '#fff', 'aaa');        // false
+```
+
+## Syntax
+
+```ts
+colore(textColor).isReadable(background: ColorInput | Color, options?: ReadableOptions): boolean
+isReadable(textColor: ColorInput, background: ColorInput, options?: ReadableOptions): boolean
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `textColor` | `ColorInput` | The foreground color. |
+| `background` | `ColorInput` | The color behind the foreground. |
+| `options` | `ReadableOptions` | A level shorthand (`'aa'` or `'aaa'`, also accepted in uppercase) or an object with `intent`, `algorithm`, and either `level` or `target`. The default is WCAG AA for normal text. |
+
+### Returns
+
+`true` if the raw contrast reaches your target, otherwise `false`.
+
+### Throws
+
+A `ColorError` for invalid colors, unknown options, unsupported values, or an options object with both `target` and `level`.
+
+## Check contrast for large text
+
+```ts
+import { isReadable } from 'colore-js/fn';
+
+isReadable('#949494', '#fff', { intent: 'largeText' }); // true
+isReadable('#949494', '#fff');                          // false
+```
+
+WCAG AA requires 3:1 for large text and 4.5:1 for body text. With `{ algorithm: 'apca' }`, the presets are Colore thresholds expressed in Lc. Use `target` to apply a threshold from your own project.
+
+## Related
+
+- [Check color contrast in JavaScript](/docs/guides/check-color-contrast) for thresholds by use
+- [contrastRatio](./contrast-ratio-wcag) to read the score
+- [ensureContrast](../../intelligence/ensure-contrast) to find an adjusted color

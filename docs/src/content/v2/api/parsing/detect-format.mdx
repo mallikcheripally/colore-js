@@ -1,0 +1,70 @@
+---
+id: detect-format
+title: detectFormat
+sidebar_label: detectFormat
+seo_title: "detectFormat: Identify a CSS Color Format"
+description: "Identify hex, RGB, OKLCH, Display P3 and other CSS color formats in JavaScript. Use the return value to choose how to inspect or display an input."
+keywords:
+  - colore-js
+  - detect css color format
+  - identify color format javascript
+  - hex rgb oklch detection
+  - classify css color input
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# detectFormat
+
+`detectFormat` identifies the format a color string appears to use. Use it to label or group colors before you process their channels.
+
+## Example
+
+```ts
+import { detectFormat } from 'colore-js';
+
+detectFormat('#2563eb80'); // 'hex-alpha'
+detectFormat('color(display-p3 0.9 0.3 0.2)'); // 'p3'
+detectFormat('var(--brand)'); // null
+```
+
+## Syntax
+
+```ts
+detectFormat(input: string): DetectedFormat | null
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`input`** | `string` | The text to classify. The check ignores surrounding whitespace and letter case. |
+
+### Returns
+
+A name such as `hex`, `hex-alpha`, `rgb`, `rgba`, `hsl`, `hsla`, `hwb`, `lab`, `lch`, `oklab`, `oklch`, `p3`, `srgb-color`, `color-mix`, `named` or `transparent`. An unrecognized input returns `null`.
+
+### Throws
+
+None. Use `isValidColor` to check if the recognized syntax parses.
+
+## Tell a recognized format from a valid color
+
+A recognized function name can contain invalid channels. Check the value before letting it through a form or token import.
+
+```ts
+import { detectFormat, isValidColor } from 'colore-js';
+
+detectFormat('rgb(nope)'); // 'rgb'
+isValidColor('rgb(nope)'); // false
+```
+
+The parser reports the failing value if you need an error message. Format detection is useful when you already have a verified input and want to choose labels or controls for it.
+
+## Related
+
+- [isValidColor](../validation/is-valid-color) to check a value
+- [parse](./parse) to get numeric channels
+- [parseToSpace](./parse-to-space) to read the source space

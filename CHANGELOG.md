@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0](https://github.com/mallikcheripally/colore-js/compare/v1.4.4...v2.0.0) (2026-12-03)
+
+A complete rebuild around OKLCH, readable contrast and themes. The [release notes](https://colorejs.dev/docs/release/v2-release-notes) show how 1.x code maps to 2.0.
+
+
+### ⚠ BREAKING CHANGES
+
+* New API: a chainable `colore()` color plus tree-shakable functions in `colore-js/fn`. The 1.x function names (`hexToRgb`, `lightenColor`, `getContrastRatio` and the rest) are replaced.
+* Lighten, darken and saturate work in OKLCH, so the same amount gives a slightly different result than 1.x.
+* Functions in `colore-js/fn` return CSS strings: hex when the color fits sRGB, otherwise `oklch()` or `color(display-p3 …)`.
+* Invalid input and unknown options throw a `ColorError` that names the fix, instead of returning a guessed color.
+* Removed `analogousColors`, `tetradicColors`, `enhanceColor`, `generateRandomColor`, the CSS-variable DOM helpers, `BlendingModes` and `ColorFormats`.
+* Requires Node.js 20 or later.
+
+
+### Features
+
+* CSS Color 4: OKLCH, OKLab, Display P3 and more, `color-mix()`, gamut mapping with `toGamut()` and wide-gamut output with `css()`.
+* `ensureContrast` finds a readable foreground for a WCAG 2 or APCA target.
+* `audit`, `auditCssVariables` and `fixCssVariables` check and repair a palette or a `globals.css`.
+* `generateSystem` builds a full light and dark theme from one brand color and exports it as CSS variables, Tailwind CSS v4, shadcn/ui or design tokens.
+* `inspectCssTheme`, `applyThemeToCss` and `adjustCssVariables` read, rebrand and tune an existing theme file in its own format.
+* `palette` builds shade ramps that contain the brand exactly; `categoricalColors` gives chart colors that stay distinct for color-blind readers.
+* `colore-js` CLI: `inspect`, `theme`, `adjust`, `set`, `extract`, `check`, `audit`, `fix` and `preview`.
+* A Colore skill for coding agents such as Claude Code, Cursor and Codex, installed with `npx colore-js init`.
+
+
+### Documentation
+
+* New documentation site with guides, a full API reference, a color playground and Markdown exports for AI tools (`llms.txt`).
+
 ### [1.4.4](https://github.com/mallikcheripally/colore-js/compare/v1.4.3...v1.4.4) (2026-11-28)
 
 

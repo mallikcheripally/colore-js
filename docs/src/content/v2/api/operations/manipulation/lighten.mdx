@@ -1,0 +1,86 @@
+---
+id: lighten
+title: lighten
+sidebar_label: lighten
+seo_title: "lighten: Lighten a Color in JavaScript (OKLCH)"
+description: Lighten a CSS color in JavaScript or TypeScript. Move its OKLCH lightness toward white while keeping the hue for hover states and palette edits.
+keywords:
+  - colore-js
+  - lighten color javascript
+  - lighten hex color
+  - oklch lightness
+  - color manipulation
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# lighten
+
+`lighten` moves a color toward white in OKLCH while keeping its hue. Use it for a hover state or when you want a lighter version of a swatch.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { lighten } from 'colore-js/fn';
+
+colore('#2563eb').lighten(8).hex(); // '#306ff8'
+lighten('#2563eb', 8);              // '#306ff8'
+```
+
+## Syntax
+
+```ts
+colore(color).lighten(amount: number): Color
+
+lighten(color: ColorInput, amount: number): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any color Colore accepts: hex, `rgb()`, `hsl()`, `oklch()`, a named color, an object or a `Color`. |
+| **`amount`** | `number` | A percentage from `0` to `100`: how far to move toward white. `0` changes nothing and `100` gives white. |
+
+### Returns
+
+- The method returns a new `Color`. The original is not changed.
+- The function returns a CSS string: hex when the result fits sRGB, `color(display-p3 …)` or `oklch(…)` when it is more vivid than sRGB.
+
+### Throws
+
+A `ColorError` when the input is not a valid color, or when `amount` is outside `0`–`100`. A fraction such as `0.1` also throws, with a hint to pass `10` for 10%.
+
+## Lighten a color for hover states
+
+```ts
+import { colore } from 'colore-js';
+
+const button = colore('#0f766e');
+
+button.lighten(10).hex(); // '#27857c'
+```
+
+For a pale background tint, use [`mix`](./mix) with white or a [`palette`](../scales-and-palette/palette) shade instead: `lighten` keeps the chroma, so a strong lighten stays vivid.
+
+Lightening a vivid color can push it past what sRGB can show. The method's `hex()` clips the sRGB channels. The function keeps the wider color in CSS.
+
+```ts
+import { colore } from 'colore-js';
+import { lighten } from 'colore-js/fn';
+
+colore('#7c3aed').lighten(12).hex(); // '#8b4fff'
+lighten('#7c3aed', 12);              // 'color(display-p3 0.51406 0.32029 0.97004)'
+```
+
+See [Gamut and CSS output](../../../concepts/gamut-and-css-output) for when each format is used.
+
+## Related
+
+- [darken](./darken)
+- [mix](./mix)
+- [setOklch](./set-oklch) to set an exact lightness
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) to convert, mix and adjust a color

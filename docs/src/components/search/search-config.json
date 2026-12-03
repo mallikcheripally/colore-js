@@ -1,0 +1,4 @@
+{
+  "fields": ["key", "primary", "page", "body"],
+  "storeFields": ["url", "title", "heading", "excerpt"]
+}

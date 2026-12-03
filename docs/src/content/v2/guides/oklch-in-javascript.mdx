@@ -1,0 +1,96 @@
+---
+id: oklch-in-javascript
+title: Use OKLCH in JavaScript
+sidebar_label: OKLCH in JavaScript
+seo_title: "OKLCH in JavaScript: Convert, Mix and Lighten"
+description: Convert a hex color to OKLCH, change its lightness and mix it with another color in JavaScript. Keep wide colors in CSS or map them to sRGB for hex.
+keywords:
+  - oklch javascript
+  - hex to oklch
+  - oklch color mix
+  - lighten oklch
+  - oklch to hex
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Use OKLCH in JavaScript
+
+You have a brand color in hex and need a lighter hover color. With OKLCH you can move lightness while keeping the hue fixed. For `#2563eb`, an 8% move toward white gives `#306ff8`.
+
+## Convert a hex color to OKLCH
+
+Use [toOklch](/docs/api/operations/output/to-oklch) to write the color as CSS. The three values represent lightness, chroma and hue. Chroma is the color’s intensity, and hue is its angle on the color wheel.
+
+```ts
+import { toOklch } from 'colore-js/fn';
+
+console.log(toOklch('#2563eb')); // 'oklch(0.54615 0.21521 262.88)'
+```
+
+If a picker needs numbers, call `toOklch()` on a Color object. The standalone function above returns a CSS string.
+
+## Make the hover state lighter
+
+[lighten](/docs/api/operations/manipulation/lighten) takes a percentage from 0 to 100. Pass `8` for 8%. This moves the current lightness 8% of the distance toward white. If your design specifies a lightness of exactly `0.7`, use [setOklch](/docs/api/operations/manipulation/set-oklch) instead.
+
+```ts
+import { lighten, setOklch } from 'colore-js/fn';
+
+console.log(lighten('#2563eb', 8)); // '#306ff8'
+console.log(setOklch('#2563eb', { l: 0.7 })); // 'oklch(0.70000 0.21521 262.88)'
+```
+
+The exact-lightness result is wider than sRGB and Display P3, so Colore writes OKLCH. For an older renderer that accepts only hex, decide where to map the color before you export.
+
+## Mix a second color in OKLCH
+
+Choose the mixing space to control the result between two colors. Here [mix](/docs/api/operations/manipulation/mix) goes 40% of the way from brand blue to teal. The ratio is 0–1, so the same value can come directly from a slider.
+
+```ts
+import { mix } from 'colore-js/fn';
+
+console.log(mix('#2563eb', '#0f766e', 0.4, 'oklch')); // 'oklch(0.53206 0.16355 232.29)'
+console.log(mix('#2563eb', '#0f766e', 0.4, 'srgb')); // '#1c6bb9'
+```
+
+Use the OKLCH mix when you want to work along the hue and chroma of the colors. Choose sRGB when you need to match an existing sRGB blend. If the accent needs to sit on white or carry a label, check the contrast for that use before settling on either result.
+
+## Put the colors into a theme
+
+For several operations on the same input, create one [Color](/docs/api/color-class/constructor-and-inputs) and export at the end. This gives you a consistent source for the default, hover and accent colors. The stylesheet keeps the original blue in hex and writes the wider mix in OKLCH.
+
+```ts
+import { colore } from 'colore-js';
+
+const brand = colore('#2563eb');
+const hover = brand.lighten(8);
+const accent = brand.mix('#0f766e', 0.4, 'oklch');
+const css = `:root {
+  --brand: ${brand.css()};
+  --brand-hover: ${hover.css()};
+  --accent: ${accent.css()};
+}`;
+
+console.log(css);
+```
+
+```css
+:root {
+  --brand: #2563eb;
+  --brand-hover: #306ff8;
+  --accent: oklch(0.53206 0.16355 232.29);
+}
+```
+
+## What Colore checks for you
+
+Colore keeps numeric channels through a chain of edits and picks a CSS format based on the result’s gamut. Explicit `hex()` output bounds channels to sRGB. For a closer fallback, use [toGamut](/docs/api/color-class/utility-methods) with `'srgb'` before calling `hex()`. The accent from the example clips to `#0078ba` and maps to `#0077ab`. Check contrast using the fallback if that is the value your renderer will display.
+
+## Related
+
+- [Gamut and CSS output](/docs/concepts/gamut-and-css-output) for the format rules and a mapped fallback
+- [Check color contrast](./check-color-contrast) before you use the mix for text
+- [Generate Tailwind CSS v4 colors](./tailwind-v4-colors) for a full brand scale

@@ -27,9 +27,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - run: yarn install
+
+      - name: Lint source
+        run: yarn lint
+
       - run: yarn build
 
-      - name: Verify package loads with import and require
+      - name: Verify packaged types and ESM/CommonJS runtime entries
         run: yarn test:package
 
       - name: Run tests with coverage
@@ -38,7 +42,6 @@ jobs:
           CI: true
 
       - name: Upload coverage to Codecov
-        if: matrix.node-version == 20
         uses: codecov/codecov-action@v4.0.1
         with:
           files: ./coverage/lcov.info

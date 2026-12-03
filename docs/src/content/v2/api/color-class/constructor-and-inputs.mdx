@@ -1,0 +1,71 @@
+---
+id: constructor-and-inputs
+title: "Color constructor and inputs"
+sidebar_label: "Constructor and inputs"
+seo_title: "Color Class: Create Colors From CSS and Objects"
+description: "Create a Color from a CSS string, a typed object or another Color. Use tagged channels for Figma floats and inspect errors before accepting user input."
+keywords:
+  - Color constructor
+  - colore-js Color
+  - javascript color input
+  - figma RGB floats
+  - color object
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Color constructor and inputs
+
+Create a `Color` when you have a CSS string, RGB channels or a color you want to edit. `colore(input)` and `new Color(input)` accept the same values and give you the same methods.
+
+## Example
+
+```ts
+import { Color, colore } from 'colore-js';
+
+console.log(colore('rebeccapurple').hex()); // '#663399'
+console.log(new Color({ r: 37, g: 99, b: 235 }).hex()); // '#2563eb'
+```
+
+## Syntax
+
+```ts
+new Color(input: ColorInput | Color): Color
+colore(input: ColorInput | Color): Color
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `input` | `ColorInput \| Color` | A supported CSS color, a packed RGB integer, a channel object or a `Color`. |
+
+### Returns
+
+A `Color` with methods for editing, conversion and contrast. Passing an existing `Color` copies it.
+
+### Throws
+
+A `ColorError` if the value has unsupported syntax, missing channels or invalid units. For values from a form, use [Color.try](./static-factory-methods#accept-a-user-supplied-color) if a fallback is enough.
+
+## Pass normalized RGB from a picker
+
+Untagged RGB objects use 0–255. If your picker gives you 0–1 channels, mark them with `space: 'srgb'`. Use `alpha` for opacity. Untagged RGB, HSL, HSV and HWB objects also accept `a`.
+
+```ts
+import { Color } from 'colore-js';
+
+const swatch = new Color({ space: 'srgb', r: 0.5, g: 0.25, b: 1 });
+console.log(swatch.hex()); // '#8040ff'
+console.log(new Color(0x2563eb).hex()); // '#2563eb'
+```
+
+Use explicit tags for Lab, LCH, OKLab, OKLCH, XYZ and Display P3. Lab and OKLab share channel names, so the tag tells Colore which units you mean.
+
+## Related
+
+- [Color inputs and detection](../../concepts/color-inputs-and-detection) for supported syntax and input forms
+- [Color static methods](./static-factory-methods) to construct from separate channels
+- [Color object output](./object-output-methods) to pass converted coordinates back into Colore

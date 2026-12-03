@@ -1,0 +1,88 @@
+---
+id: inspect-css-theme
+title: inspectCssTheme
+sidebar_label: inspectCssTheme
+seo_title: "inspectCssTheme: Read the Colors of a CSS Theme File"
+description: Read a shadcn/ui, Tailwind CSS v4 or plain CSS theme file and get its brand color, light and dark modes, value format and missing tokens in one call.
+keywords:
+  - colore-js
+  - inspectCssTheme
+  - parse CSS variables
+  - shadcn theme
+  - Tailwind CSS v4 theme
+  - CSS theme tokens
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# inspectCssTheme
+
+`inspectCssTheme` reads a stylesheet and tells you what its color theme is made of: which kind of theme it is, which modes it covers, what the brand color is, and what a complete theme would still need. Use it before you change a theme, so the change fits the file you already have.
+
+## Example
+
+```ts
+import { inspectCssTheme } from 'colore-js';
+
+const css = `:root {
+  --bg: #ffffff;
+  --text: #17212b;
+  --brand: #4f46e5;
+}`;
+
+const theme = inspectCssTheme(css);
+
+console.log(theme.kind, theme.format, theme.modes.join(', '));
+console.log(theme.brand?.token, theme.brand?.hex, theme.brand?.look);
+console.log(theme.missing);
+```
+
+```text
+css-variables hex light
+--brand #4f46e5 common-default
+[ 'dark mode', 'success and warning colors (optional)' ]
+```
+
+The indigo matches Colore’s `common-default` category. The report also shows that the stylesheet has only a light theme.
+
+## Syntax
+
+```ts
+inspectCssTheme(css: string): ThemeReport
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`css`** | `string` | The contents of a stylesheet, such as `globals.css`. |
+
+### Returns
+
+A `ThemeReport`:
+
+| Property | Description |
+| --- | --- |
+| **`kind`** | `'shadcn'`, `'tailwind'`, `'css-variables'` or `'none'`. |
+| **`format`** | The main value format: `'oklch'`, `'hex'`, `'rgb'`, `'hsl'` or `'hsl-channels'` (shadcn/ui v3). Can also be `'other'`, `'mixed'` or `'none'`. |
+| **`modes`** | The modes the file defines: `'light'`, `'dark'` or both. |
+| **`scopes`** | The first selector that holds colors for each mode, such as `:root`, `.dark` or `@theme`. |
+| **`tokens`** | Every color token with its `name` (without `--`), its `group` and its original `values` per mode. References such as `var(--primary)` are left out. |
+| **`brand`** | The brand token, its original `light` and `dark` values, `hex` and `oklch` conversions, and a `look`. |
+| **`missing`** | What a complete theme still needs, such as dark mode or shadcn/ui chart colors. |
+
+`brand.look` is `'neutral'` for a gray brand (an untouched shadcn/ui theme), `'common-default'` for a saturated indigo to purple brand, and `'custom'` for anything else.
+
+## Usage
+
+Token groups are the same ones [`applyThemeToCss`](./apply-theme-to-css) and [`adjustCssVariables`](./adjust-css-variables) accept, so the report tells you exactly which group to change. To check contrast in the same file, use [`auditCssVariables`](../audit/audit#css-custom-properties).
+
+The [Colore CLI](../../agents) runs this check across a whole project with `colore inspect`, and also lists colors hard-coded in components.
+
+## Related
+
+- [applyThemeToCss](./apply-theme-to-css)
+- [adjustCssVariables](./adjust-css-variables)
+- [generateSystem](./generate-system)

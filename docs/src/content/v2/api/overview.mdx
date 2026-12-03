@@ -1,0 +1,35 @@
+---
+id: overview
+title: "API reference"
+sidebar_label: "Overview"
+seo_title: "Colore API Reference: Every Color Function"
+description: "Find the Colore function for parsing, mixing or converting colors. Browse references for contrast repair, palette generation and theme exports."
+keywords:
+  - colore-js API
+  - javascript color API
+  - color convert
+  - color system API
+  - contrast repair
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# API reference
+
+Find the Colore function for the job you have. The references show which input each function accepts and what it returns.
+
+Most projects start with [`generateSystem`](./system/generate-system) for a light and dark theme, [`ensureContrast`](./intelligence/ensure-contrast) to fix a color that fails contrast, or [`applyThemeToCss`](./system/apply-theme-to-css) to change a theme file you already have. To work from the terminal or a coding agent, see [Coding agents and CLI](../agents).
+
+<ApiIndex />
+
+## Pick an import
+
+Use `colore()` or `Color` when you want to chain several changes before writing the result. Standalone helpers from `colore-js/fn` handle one operation at a time. Each reference lists the available calls.
+
+## Related
+
+- [Entry points and exports](./reference/entry-points-and-exports) for the full list of names and imports
+- [Get started](../getting-started) for a first example
+- [Check color contrast](../guides/check-color-contrast) for a complete workflow

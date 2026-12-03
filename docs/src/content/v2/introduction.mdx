@@ -1,0 +1,78 @@
+---
+id: introduction
+title: Introduction
+sidebar_label: Introduction
+seo_title: "TypeScript Color Library for OKLCH and Themes"
+description: Colore (colore-js) is a zero-dependency TypeScript color library. Mix colors in OKLCH, fix contrast automatically, and build light and dark themes.
+keywords:
+  - colore-js
+  - typescript color library
+  - javascript color library
+  - oklch
+  - color contrast
+  - theme generator
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Introduction
+
+Colore (`colore-js` on npm) is a TypeScript color library for people who build interfaces. It does the everyday work (parsing, converting, mixing and lightening) in OKLCH, so results look the way you expect. And it handles the hard parts most libraries leave to you: text that stays readable, and complete light and dark themes from one brand color.
+
+```bash
+npm install colore-js
+```
+
+```bash
+yarn add colore-js
+```
+
+## What it looks like
+
+```ts
+import { colore, ensureContrast, generateSystem } from 'colore-js';
+
+colore('#0f766e').oklch();                      // 'oklch(0.51094 0.08606 186.39)'
+colore('#0f766e').mix('#f59e0b', 0.5, 'oklch').hex(); // '#759a41'
+
+// This gray is too light to pass on white.
+ensureContrast('#9ca3af', '#ffffff').color.hex(); // '#717782'
+
+generateSystem('#0f766e').toShadcnCss();
+```
+
+## What you get
+
+- Parse modern CSS colors: hex, `rgb()`, `hsl()`, `hwb()`, Lab, LCH, OKLab, OKLCH, Display P3 and `color-mix()`, with clear errors for anything invalid.
+- Lighten, darken, saturate, mix and build scales in OKLCH. Wide-gamut colors are never clipped by accident.
+- Check WCAG 2 and APCA contrast, repair a foreground that fails, simulate color blindness, and audit whole palettes and CSS files.
+- Generate light and dark themes from one brand color, with brand, surface, text, border, status and chart colors, exported as CSS variables, Tailwind CSS v4, shadcn/ui or design tokens.
+- Rebrand the theme you already have, add dark mode or make it warmer without rewriting the file.
+- Install the agent skill so Claude Code, Cursor and Codex compute colors with Colore instead of guessing them.
+- Zero dependencies, full TypeScript types, ESM and CommonJS, and tree-shakeable functions from `colore-js/fn`.
+
+## Two ways to call it
+
+```ts
+import { colore } from 'colore-js';
+import { lighten } from 'colore-js/fn';
+
+colore('#2563eb').lighten(8).hex(); // '#306ff8'
+lighten('#2563eb', 8);              // '#306ff8'
+```
+
+Both give the same result. The functions return CSS strings and keep bundles small; the `Color` object is handy when you chain several steps.
+
+## Built on the standards
+
+- [CSS Color Module Level 4](https://www.w3.org/TR/css-color-4/) for parsing, output and gamut mapping.
+- WCAG 2 contrast ratios for AA and AAA, and APCA, the draft perceptual contrast method.
+- The Design Tokens Format (DTCG 2025.10) for token export.
+
+## Next steps
+
+- [Get started](./getting-started) in five minutes.
+- [Browse the API](./api/overview).
+- [Use Colore with a coding agent](./agents).

@@ -1,0 +1,294 @@
+{
+  "v2": [
+    "introduction",
+    "getting-started",
+    "agents",
+    {
+      "label": "Guides",
+      "items": [
+        "guides/check-color-contrast",
+        "guides/shadcn-theme-from-one-color",
+        "guides/tailwind-v4-colors",
+        "guides/dark-mode-colors",
+        "guides/oklch-in-javascript",
+        "guides/chart-colors",
+        "advanced/error-handling-and-validation",
+        "advanced/performance-and-bundling"
+      ]
+    },
+    {
+      "label": "API Reference",
+      "items": [
+        "api/overview",
+        {
+          "label": "Color Class",
+          "items": [
+            "api/color-class/constructor-and-inputs",
+            "api/color-class/static-factory-methods",
+            "api/color-class/string-output-methods",
+            "api/color-class/object-output-methods",
+            "api/color-class/utility-methods"
+          ]
+        },
+        {
+          "label": "Parsing",
+          "items": [
+            "api/parsing/parse",
+            "api/parsing/parse-to-space",
+            "api/parsing/detect-format",
+            "api/parsing/from-css-mix"
+          ]
+        },
+        {
+          "label": "Validation",
+          "items": [
+            "api/validation/is-valid-color"
+          ]
+        },
+        {
+          "label": "Output",
+          "items": [
+            "api/operations/output/to-hex",
+            "api/operations/output/to-rgb",
+            "api/operations/output/to-hsl",
+            "api/operations/output/to-oklab",
+            "api/operations/output/to-oklch",
+            "api/operations/output/to-css",
+            "api/operations/output/mix-to-css"
+          ]
+        },
+        {
+          "label": "Manipulation",
+          "items": [
+            "api/operations/manipulation/lighten",
+            "api/operations/manipulation/darken",
+            "api/operations/manipulation/saturate",
+            "api/operations/manipulation/desaturate",
+            "api/operations/manipulation/adjust-hue",
+            "api/operations/manipulation/grayscale",
+            "api/operations/manipulation/invert",
+            "api/operations/manipulation/set-alpha",
+            "api/operations/manipulation/set-oklch",
+            "api/operations/manipulation/mix"
+          ]
+        },
+        {
+          "label": "Harmony",
+          "items": [
+            "api/operations/manipulation/complement",
+            "api/operations/harmony/triadic"
+          ]
+        },
+        {
+          "label": "Accessibility",
+          "items": [
+            "api/operations/accessibility/contrast-ratio-wcag",
+            "api/operations/accessibility/contrast-apca",
+            "api/operations/accessibility/luminance",
+            "api/operations/accessibility/is-readable",
+            "api/operations/accessibility/best-text-color",
+            "api/intelligence/ensure-contrast",
+            "api/operations/scales-and-palette/simulate-color-blindness",
+            "api/audit/audit"
+          ]
+        },
+        {
+          "label": "Distance",
+          "items": [
+            "api/operations/distance/delta-e",
+            "api/operations/distance/delta-e-ok",
+            "api/operations/distance/nearest",
+            "api/operations/distance/nearest-named"
+          ]
+        },
+        {
+          "label": "Scales & Interpolation",
+          "items": [
+            "api/operations/scales-and-palette/scale",
+            "api/operations/scales-and-palette/interpolate",
+            "api/operations/scales-and-palette/palette",
+            "api/operations/scales-and-palette/categorical-colors"
+          ]
+        },
+        {
+          "label": "Design System",
+          "items": [
+            "api/system/generate-system",
+            "api/system/inspect-css-theme",
+            "api/system/apply-theme-to-css",
+            "api/system/adjust-css-variables",
+            "api/system/system-to-tailwind-css",
+            "api/system/states"
+          ]
+        },
+        {
+          "label": "Reference",
+          "items": [
+            "api/reference/entry-points-and-exports",
+            "api/reference/types"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Concepts",
+      "items": [
+        "concepts/color-inputs-and-detection",
+        "concepts/color-spaces-and-ranges",
+        "concepts/gamut-and-css-output",
+        "concepts/immutability-and-chaining",
+        "concepts/precision-rounding-and-equality"
+      ]
+    },
+    "comparisons/feature-matrix",
+    {
+      "label": "Release",
+      "items": [
+        "release/v2-release-notes"
+      ]
+    },
+    "faq"
+  ],
+  "1.4.3": [
+    "introduction",
+    {
+      "label": "Getting Started",
+      "items": [
+        "getting-started/installation",
+        "getting-started/quick-start"
+      ]
+    },
+    {
+      "label": "API Reference",
+      "items": [
+        {
+          "label": "Analysis",
+          "items": [
+            "api/analysis/getContrastRatio",
+            "api/analysis/getLuminance"
+          ]
+        },
+        {
+          "label": "Conversions",
+          "items": [
+            "api/conversions/cmykToRgb",
+            "api/conversions/hexAlphaToHsla",
+            "api/conversions/hexAlphaToHsva",
+            "api/conversions/hexAlphaToRgba",
+            "api/conversions/hexToHexAlpha",
+            "api/conversions/hexToHsl",
+            "api/conversions/hexToHsv",
+            "api/conversions/hexToRgb",
+            "api/conversions/hslaToHexAlpha",
+            "api/conversions/hslaToRgba",
+            "api/conversions/hslToHex",
+            "api/conversions/hslToHsla",
+            "api/conversions/hslToRgb",
+            "api/conversions/hsvaToRgba",
+            "api/conversions/hsvToHex",
+            "api/conversions/hsvToRgb",
+            "api/conversions/labToLch",
+            "api/conversions/labToRgb",
+            "api/conversions/labToXyz",
+            "api/conversions/lchToLab",
+            "api/conversions/lchToRgb",
+            "api/conversions/rgbaToHexAlpha",
+            "api/conversions/rgbaToHsla",
+            "api/conversions/rgbaToHsva",
+            "api/conversions/rgbToCmyk",
+            "api/conversions/rgbToHex",
+            "api/conversions/rgbToHsl",
+            "api/conversions/rgbToHsv",
+            "api/conversions/rgbToLab",
+            "api/conversions/rgbToLch",
+            "api/conversions/rgbToRgba",
+            "api/conversions/rgbToXyz",
+            "api/conversions/xyzToLab",
+            "api/conversions/xyzToRgb"
+          ]
+        },
+        {
+          "label": "CSS Variables",
+          "items": [
+            "api/cssVariables/getCssVariableValue",
+            "api/cssVariables/setCssVariableValue"
+          ]
+        },
+        {
+          "label": "Generators",
+          "items": [
+            "api/generators/generateInterpolatedColors",
+            "api/generators/generateRandomColor"
+          ]
+        },
+        {
+          "label": "Harmony",
+          "items": [
+            "api/harmony/analogousColors",
+            "api/harmony/complementaryColor",
+            "api/harmony/monochromaticColors",
+            "api/harmony/tetradicColors",
+            "api/harmony/triadicColors"
+          ]
+        },
+        {
+          "label": "Manipulations",
+          "items": [
+            "api/manipulations/blendColors",
+            "api/manipulations/darkenColor",
+            "api/manipulations/desaturateColor",
+            "api/manipulations/enhanceColor",
+            "api/manipulations/invertColor",
+            "api/manipulations/lightenColor",
+            "api/manipulations/saturateColor",
+            "api/manipulations/setAlphaValue"
+          ]
+        },
+        {
+          "label": "Parser",
+          "items": [
+            "api/parser/decomposeColor",
+            "api/parser/detectColorFormat",
+            "api/parser/parseColorToRgba",
+            "api/parser/parseHex",
+            "api/parser/parseHexAlpha",
+            "api/parser/parseHsl",
+            "api/parser/parseHsla",
+            "api/parser/parseLab",
+            "api/parser/parseLch",
+            "api/parser/parseNamedColor",
+            "api/parser/parseRgb",
+            "api/parser/parseRgba",
+            "api/parser/parseXyz",
+            "api/parser/rebuildColorFromRgba",
+            "api/parser/recomposeColor"
+          ]
+        },
+        {
+          "label": "Validations",
+          "items": [
+            "api/validations/isValidHex",
+            "api/validations/isValidHexAlpha",
+            "api/validations/isValidHsl",
+            "api/validations/isValidHsla",
+            "api/validations/isValidLab",
+            "api/validations/isValidLch",
+            "api/validations/isValidNamedColor",
+            "api/validations/isValidRgb",
+            "api/validations/isValidRgba",
+            "api/validations/isValidXyz"
+          ]
+        },
+        {
+          "label": "Utils",
+          "items": [
+            "api/utils/BlendingModes",
+            "api/utils/ColorFormats"
+          ]
+        }
+      ]
+    },
+    "faq",
+    "changelog"
+  ]
+}

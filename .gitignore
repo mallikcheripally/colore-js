@@ -1,14 +1,7 @@
 node_modules/
 dist/
-coverage
-
-# Docusaurus related
-docs/.build/
-docs/.cache/
-docs/.docusaurus/
-docs/build/
-docs/coverage/
-docs/packages/
+coverage/
+local/
 
 # Logs
 logs
@@ -23,7 +16,6 @@ Thumbs.db
 .vscode/
 .idea
 
-# Other generated files
 *.tsbuildinfo
 
 # Optional npm cache directory
@@ -38,5 +30,4 @@ Thumbs.db
 tmp/
 temp/
 
-# Other
 *.bak

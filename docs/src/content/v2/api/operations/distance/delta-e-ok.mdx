@@ -1,0 +1,72 @@
+---
+id: delta-e-ok
+title: "deltaEOK"
+sidebar_label: "deltaEOK"
+seo_title: "deltaEOK: Perceptual Color Difference in OKLab"
+description: "Measure the perceptual distance between two colors in OKLab. Use the same metric Colore applies when finding the nearest color in a palette."
+keywords:
+  - colore-js
+  - oklab color distance
+  - delta e ok
+  - perceptual color difference
+  - nearest color
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# deltaEOK
+
+`deltaEOK` measures the straight-line distance between two colors in OKLab. It uses the same metric Colore applies to find the closest color in a list or the closest CSS color name.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { deltaEOK } from 'colore-js/fn';
+
+colore('#7c3aed').deltaEOK('#7b3ae8').toFixed(4); // '0.0078'
+deltaEOK('#7c3aed', '#2563eb').toFixed(4);        // '0.1239'
+```
+
+## Syntax
+
+```ts
+colore(first).deltaEOK(second: ColorInput | Color): number
+deltaEOK(first: ColorInput, second: ColorInput): number
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `first`, `second` | `ColorInput` | The colors to compare. The method can also take a `Color`. |
+
+### Returns
+
+Both APIs return a nonnegative distance. Identical OKLab coordinates give zero regardless of opacity. This number uses OKLab units. Use `deltaE` when your threshold is specified in CIEDE2000.
+
+### Throws
+
+A `ColorError` when an input cannot be parsed.
+
+## Rank possible replacements for a color
+
+```ts
+import { colore } from 'colore-js';
+
+const target = colore('#7c3aed');
+const candidates = ['#2563eb', '#7b3ae8'];
+
+candidates.map((color) => target.deltaEOK(color).toFixed(4));
+// ['0.1239', '0.0078']
+```
+
+The smaller distance identifies the closer match. Keep the numerical distances when you need to compare several candidates in a report. For the winning candidate alone, use `nearest`.
+
+## Related
+
+- [nearest](./nearest) to find the closest candidate directly
+- [deltaE](./delta-e) for a CIEDE2000 threshold
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) to convert and edit perceptual color coordinates

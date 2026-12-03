@@ -1,0 +1,64 @@
+---
+id: error-handling-and-validation
+title: "Handle invalid colors"
+sidebar_label: "Handle invalid colors"
+seo_title: "Handle Invalid Colors With ColorError or Color.try"
+description: "Validate colors from a form, file or third-party API. Catch a ColorError when you need the reason or use Color.try when a fallback is enough."
+keywords:
+  - invalid CSS color
+  - ColorError
+  - Color.try
+  - validate color
+  - user input color
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Handle invalid colors
+
+A color field can contain an unfinished hex code, a typo or a CSS variable the parser cannot resolve. Choose how to handle that input based on what you need to tell the user.
+
+## Use a fallback while someone types
+
+```ts
+import { Color } from 'colore-js';
+
+const value = Color.try('rgb(12)') ?? new Color('#2563eb');
+console.log(value.css()); // '#2563eb'
+```
+
+`Color.try()` gives you a Color or `null`. It suits a live preview whose input can be incomplete for a keystroke or two.
+
+## Show a validation message
+
+```ts
+import { ColorError, parse } from 'colore-js';
+
+try {
+  parse('not-a-color');
+} catch (error) {
+  if (!(error instanceof ColorError)) throw error;
+  console.log('Enter a supported CSS color.'); // 'Enter a supported CSS color.'
+}
+```
+
+Use a stricter path when a form submits or a file imports. You can log the error’s message and show wording that fits the field. If only a boolean is needed, call [isValidColor](../api/validation/is-valid-color).
+
+## Detect the format after validation
+
+```ts
+import { detectFormat, isValidColor } from 'colore-js';
+
+console.log(detectFormat('rgb(12)')); // 'rgb'
+console.log(isValidColor('rgb(12)')); // false
+```
+
+A recognizable function name still needs valid channels. Treat `detectFormat()` as a label for an input you have already checked.
+
+## Related
+
+- [Color constructor and inputs](../api/color-class/constructor-and-inputs)
+- [Color.try](../api/color-class/static-factory-methods#accept-a-user-supplied-color)
+- [parse](../api/parsing/parse) for strict parsing

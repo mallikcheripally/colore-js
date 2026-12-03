@@ -1,0 +1,76 @@
+---
+id: faq
+title: "FAQ"
+sidebar_label: "FAQ"
+seo_title: "Colore FAQ: OKLCH, Contrast, Themes and Agents"
+description: "Find quick answers about using Colore with OKLCH, Tailwind and shadcn/ui. See which contrast checks, color inputs and coding agents it supports."
+keywords:
+  - colore-js FAQ
+  - colore color formats
+  - tailwind themes
+  - shadcn colors
+  - agent skill
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+<FaqStructuredData />
+
+# FAQ
+
+## What does Colore do?
+
+Colore is a JavaScript and TypeScript color library. Use it to convert a CSS color, change a foreground that fails contrast, generate a light and dark theme, or edit the color variables in a stylesheet.
+
+## Can I use Colore with Tailwind CSS and shadcn/ui?
+
+Yes. A generated color system exports Tailwind CSS v4 theme variables and shadcn/ui color variables. Colore can also check foreground and background pairs in your existing `globals.css`.
+
+## Does Colore support OKLCH and Display P3?
+
+Yes. Colore reads and writes OKLCH and Display P3. Use `css()` to choose an output format, or `toGamut()` to bring a wide-gamut color into sRGB before exporting hex.
+
+## Which contrast standard does Colore use?
+
+Colore defaults to WCAG 2. Its contrast checks can use APCA when you choose that algorithm. Use WCAG 2 for an AA or AAA conformance check.
+
+## Can Colore fix a color that fails contrast?
+
+Yes. `ensureContrast(foreground, background)` returns a passing foreground and changes its lightness as little as it can, so `#777777` on white becomes `#767676`. For a whole stylesheet, `npx colore-js fix app/globals.css --write` rewrites only the failing foreground values and keeps each value's format.
+
+## Is Colore free?
+
+Yes. Colore uses the MIT license. It has zero runtime dependencies and works in browsers and in Node.js 20 or later.
+
+## Can I use Colore with a coding agent?
+
+Yes. Run `npx colore-js init` to install the Colore skill for Claude Code, Cursor or Codex. The skill gives your agent CLI commands to inspect CSS themes and check contrast.
+
+## Which Colore import should I use?
+
+Use `colore()` or `new Color()` when you want a Color object you can inspect or chain. Import from `colore-js/fn` when you need a named standalone helper, such as `toHex` or `contrastRatio`.
+
+## How do I handle invalid color input?
+
+Use `Color.try()` when you want a Color or `null`. Use `isValidColor()` for a boolean check. Use `parse()` or `new Color()` when you want a `ColorError` for an invalid value.
+
+## Can Colore read currentcolor or var()?
+
+Those values depend on the element or stylesheet they appear in. Resolve them to a color value before passing them to a standalone Colore parser. The CSS variable audit can follow supported aliases in a theme file.
+
+## What units should I use for RGB objects?
+
+Use 0–255 for untagged RGB objects. For gamma-encoded 0–1 values from a tool like Figma, add the space tag `srgb`. Use `alpha` as the opacity key in either form.
+
+## Where can I find the Colore 1.x docs?
+
+Use the version switcher to open the 1.x docs. The release notes show how common 1.x calls map to Colore 2.
+
+## Related
+
+- [Colore compared](/docs/comparison)
+- [Handle invalid colors](./advanced/error-handling-and-validation)
+- [Gamut and CSS output](./concepts/gamut-and-css-output)
+- [Colore 2.0 release notes](./release/v2-release-notes)

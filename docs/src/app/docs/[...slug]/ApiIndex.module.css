@@ -1,0 +1,130 @@
+.catalog .jump {
+  margin: 0 0 0.35rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.jump summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 5px;
+  color: var(--c-text);
+  font-size: 0.825rem;
+  font-weight: 550;
+  list-style: none;
+  cursor: pointer;
+}
+
+.jump summary::-webkit-details-marker { display: none; }
+.jump summary svg { color: var(--c-muted); }
+.jump[open] > summary svg { transform: rotate(180deg); }
+.jump summary:is(:hover, :focus-visible) { background: var(--c-raised); }
+
+.jumpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding-block-start: 0.4rem;
+}
+
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 997px) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.index .section {
+  min-width: 0;
+  margin: 0;
+  padding: 13px 8px 12px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.index .title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 2px;
+  color: var(--c-text-strong);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.title:target::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  content: '';
+}
+
+.index .description {
+  margin: 2px 0 5px;
+  color: var(--c-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+}
+
+.catalog .jumpLinks a,
+.index .functionLink {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 26px;
+  max-width: 100%;
+  padding: 0.15rem 0.2rem;
+  border-radius: 4px;
+  color: var(--c-link);
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--c-link) 52%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.catalog .jumpLinks a {
+  padding-inline: 0.5rem;
+  font-size: 0.825rem;
+}
+
+.index .functionLink {
+  color: var(--c-text);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.catalog .jumpLinks a:is(:hover, :focus-visible),
+.index .functionLink:is(:hover, :focus-visible) {
+  color: var(--c-link-hover);
+  background: var(--c-raised);
+  text-decoration-color: currentColor;
+  outline-offset: 1px;
+}
+
+.index .functionLink code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.8rem;
+}

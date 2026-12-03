@@ -1,0 +1,340 @@
+.home {
+  --c-bg: #0d0e11;
+  --c-surface: #121417;
+  --c-raised: #181a1d;
+  --c-hover: #1e2124;
+  --c-border: #282a2e;
+  --c-border-strong: #3a3d42;
+  --c-text-strong: #f4f5f7;
+  --c-text: #cfd1d5;
+  --c-muted: #9b9fa5;
+  --c-subtle: #82868e;
+  --c-link: #d393aa;
+  --c-link-hover: #e0a0b6;
+  --c-warn: #ebbb6e;
+  --c-tip: #7ad59c;
+  --c-danger: #f47b74;
+  --home-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.7;
+}
+
+.home :is(h2, h3) {
+  line-height: 1.25;
+}
+
+.hero {
+  --hero-wash-color: #78324e;
+  --hero-wash-width: 76%;
+  --hero-wash-height: 100%;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: calc(0px - var(--header-height) - 1px) 0 0;
+  background: radial-gradient(
+    ellipse var(--hero-wash-width) var(--hero-wash-height) at 23% 0%,
+    color-mix(in oklab, var(--hero-wash-color) 32%, transparent),
+    transparent 76%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-muted) 22%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black 32%, transparent 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(2rem, 4vw, 4rem);
+  row-gap: clamp(2.25rem, 5.5vw, 5.5rem);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+}
+
+.heroTitle {
+  max-inline-size: 20ch;
+  margin: 0;
+  color: var(--c-text-strong);
+  font-size: clamp(2.55rem, 4.7vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.heroSubtitle {
+  max-inline-size: 36rem;
+  margin: 1rem 0 0;
+  color: var(--c-text);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.heroActions,
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.heroActions {
+  margin-top: 1.5rem;
+}
+
+.heroMeta {
+  max-width: 39rem;
+  margin-top: 1.15rem;
+  color: var(--c-muted);
+  font-size: 0.71875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.heroMeta span {
+  display: inline-block;
+}
+
+.heroMeta span:not(:last-child) {
+  margin-inline-end: 0.85rem;
+}
+
+.systemPreview {
+  width: 100%;
+  max-width: 35rem;
+  min-width: 0;
+  justify-self: end;
+}
+
+.section {
+  padding: clamp(2.25rem, 4.5vw, 4rem) 0;
+}
+
+.sectionHeader {
+  max-width: 45rem;
+}
+
+.sectionHeader h2,
+.ctaCard h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.7vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.sectionHeader p,
+.ctaCard p {
+  margin: 0.5rem 0 0;
+  color: var(--c-muted);
+}
+
+.featureGrid,
+.usageGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.featureGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.featureCardWide {
+  grid-column: span 2;
+}
+
+.usageGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.featureCard,
+.usageCard,
+.ctaCard {
+  padding: clamp(1rem, 2vw, 1.4rem);
+  min-width: 0;
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  background: var(--c-surface);
+}
+
+.featureCard:hover,
+.usageCard:hover {
+  border-color: var(--c-border-strong);
+}
+
+.featureCard h3,
+.usageCard h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.featureCard p,
+.usageCard p {
+  margin: 0;
+  color: var(--c-muted);
+}
+
+.usageCard code {
+  display: inline-block;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0.16rem 0.42rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  background: var(--c-hover);
+  color: var(--c-text);
+  font-family: var(--home-font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.ctaSection {
+  padding: clamp(1.5rem, 3.4vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.ctaCard {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.ctaCard p {
+  max-width: 43rem;
+}
+
+.ctaActions {
+  margin-top: 1.2rem;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.btnPrimary,
+.btnPrimary:hover {
+  border-color: var(--c-action-border);
+  background: var(--c-action);
+  color: var(--c-action-text);
+  text-decoration: none;
+}
+
+.btnPrimary:hover {
+  background: var(--c-action-hover);
+}
+
+.btnSecondary,
+.btnSecondary:hover {
+  border-color: var(--c-outline-border);
+  color: var(--c-outline-text);
+  text-decoration: none;
+}
+
+.btnSecondary:hover {
+  background: var(--c-outline-hover);
+}
+
+.installWidget {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-raised);
+  font: 0.875rem var(--home-font-mono);
+}
+
+.installPrompt {
+  flex-shrink: 0;
+  color: var(--c-muted);
+  user-select: none;
+}
+
+.installCmd {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featureCardWide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 996px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .systemPreview {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    --hero-wash-width: 115%;
+    --hero-wash-height: 71%;
+    padding: 3.75rem 0 2.5rem;
+  }
+
+  .featureGrid,
+  .usageGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .heroTitle {
+    font-size: clamp(2.125rem, 10.7vw, 2.55rem);
+  }
+}

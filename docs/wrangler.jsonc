@@ -1,0 +1,12 @@
+// In Workers Builds, set the root to `docs` and the build command to `yarn build`.
+// Deploy with `npx wrangler deploy`.
+{
+  "name": "colore-js",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./out",
+    // Serve out/404.html with a 404 response for unknown routes.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

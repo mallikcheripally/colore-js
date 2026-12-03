@@ -1,0 +1,78 @@
+---
+id: nearest-named
+title: "nearestNamed"
+sidebar_label: "nearestNamed"
+seo_title: "nearestNamed: Find the Closest CSS Color Name"
+description: "Find the nearest CSS named color to a hex, RGB or OKLCH value. Colore returns the name, color and OKLab distance for a readable swatch label."
+keywords:
+  - colore-js
+  - nearest css color name
+  - hex to color name
+  - named colors
+  - oklab color matching
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# nearestNamed
+
+`nearestNamed` finds the closest CSS named color to a hex, RGB or OKLCH value. Use the name to label a swatch and keep the distance if you also want to show how close the match is.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { nearestNamed } from 'colore-js/fn';
+
+colore('#7c3aed').nearestNamed().name;   // 'blueviolet'
+nearestNamed('#7c3aed').color;          // '#8a2be2'
+nearestNamed('#7c3aed').distance.toFixed(4); // '0.0372'
+```
+
+## Syntax
+
+```ts
+colore(target).nearestNamed(
+  distanceFn?: (first: InternalColor, second: InternalColor) => number
+): NearestNamedResult
+
+nearestNamed(target: ColorInput): { name: string; color: string; distance: number }
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `target` | `ColorInput` | The color you want to name. |
+| `distanceFn` | `(first: InternalColor, second: InternalColor) => number` | Optional class comparator. By default both APIs use OKLab distance. |
+
+### Returns
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | The CSS color name. |
+| `color` | `Color \| string` | The named color as a `Color` from the method or a CSS string from the function. |
+| `distance` | `number` | Distance from the input under the chosen measure. |
+
+### Throws
+
+A `ColorError` when an input cannot be parsed.
+
+## Name a translucent swatch
+
+```ts
+import { nearestNamed } from 'colore-js/fn';
+
+nearestNamed('#0000');
+// { name: 'black', color: '#000000', distance: 0 }
+```
+
+Default matching compares the color channels regardless of opacity. Use the original alpha if it matters to your swatch or displayed CSS.
+
+## Related
+
+- [nearest](./nearest) to match against a private palette
+- [deltaEOK](./delta-e-ok) for the default distance
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) to convert a color before labeling it

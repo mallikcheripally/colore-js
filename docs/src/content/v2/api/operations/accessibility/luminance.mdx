@@ -1,0 +1,69 @@
+---
+id: luminance
+title: "luminance"
+sidebar_label: "luminance"
+seo_title: "luminance: Measure Relative Luminance in JavaScript"
+description: "Measure relative luminance for any supported sRGB color in JavaScript. Use the same channel weights as WCAG 2 to compare colors or build a checker."
+keywords:
+  - colore-js
+  - relative luminance javascript
+  - wcag luminance
+  - srgb luminance
+  - color brightness
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# luminance
+
+`luminance` measures how much light an sRGB color contributes. It uses the same channel weights as WCAG 2 contrast, so you can rank colors with the values a contrast calculation uses.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { luminance } from 'colore-js/fn';
+
+colore('#fff').luminance(); // 1
+luminance('#000');         // 0
+```
+
+## Syntax
+
+```ts
+colore(color).luminance(): number
+luminance(color: ColorInput): number
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `color` | `ColorInput` | Color to measure. Map a wide-gamut color into sRGB first when you need a value on the sRGB scale. |
+
+### Returns
+
+Both APIs return a `number`. In-gamut sRGB ranges from 0 for black to 1 for white. The result uses color channels only. For a translucent value, resolve its displayed color over the actual background before measuring.
+
+### Throws
+
+A `ColorError` when a color cannot be parsed.
+
+## Compare the luminance of RGB primaries
+
+```ts
+import { luminance } from 'colore-js/fn';
+
+['#f00', '#0f0', '#00f'].map((color) => luminance(color));
+// [0.2126, 0.7152, 0.0722]
+```
+
+The green primary contributes more luminance than red or blue. A pair’s accessibility depends on the difference in luminance between foreground and background, so use `contrastRatio` for that calculation.
+
+## Related
+
+- [contrastRatio](./contrast-ratio-wcag) to measure a pair
+- [Check color contrast in JavaScript](/docs/guides/check-color-contrast) to apply WCAG thresholds
+- [Color spaces and ranges](../../../concepts/color-spaces-and-ranges) for linear sRGB

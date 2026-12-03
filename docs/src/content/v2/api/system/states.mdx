@@ -1,0 +1,79 @@
+---
+id: states
+title: "generateStates"
+sidebar_label: "generateStates"
+seo_title: "generateStates: Hover, Active and Focus Colors"
+description: "Generate hover, active, disabled and focus colors for a button. Give Colore the background to check disabled and focus contrast after blending."
+keywords:
+  - colore-js
+  - button state colors
+  - focus ring contrast
+  - hover active colors
+  - disabled button color
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# generateStates
+
+`generateStates` creates hover, active, disabled and focus colors from a base color. Set the background to let Colore check the disabled and focus colors as they appear after opacity is applied.
+
+## Example
+
+```ts
+import { generateStates } from 'colore-js';
+
+const button = generateStates('#2563eb', { background: '#fff' });
+
+button.hover.css();     // '#0b48cf'
+button.active.css();    // 'color(display-p3 0.04512 0.18278 0.68986)'
+button.disabled.css();  // '#526c9f'
+button.focusRing.css(); // '#00298f80'
+```
+
+## Syntax
+
+```ts
+generateStates(base: ColorInput | Color, options?: StateOptions): ColorStates
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `base` | `ColorInput \| Color` | Color to derive the states from. |
+| `options.background` | `ColorInput \| Color` | Color behind the states. Defaults to `#fafafa`. Passing it enables contrast checks. |
+| `options.hoverFactor` / `options.activeFactor` | `number` | Absolute OKLCH lightness changes from 0 to 1. Defaults to 0.08 and 0.15. |
+| `options.disabledOpacity` / `options.focusOpacity` | `number` | Alpha from 0 to 1. Defaults to the base alpha and 0.5, respectively. |
+| `options.focusColor` | `ColorInput \| Color` | Custom focus color. Defaults to the base. |
+| `options.intent` / `options.algorithm` / `options.level` / `options.target` | `TargetOptions` | Set a contrast target for disabled and focus colors. Default target when checking is WCAG 2 `'ui'`, or 3:1. |
+
+### Returns
+
+`ColorStates` includes `base`, `hover`, `active`, `disabled` and `focusRing` as `Color` values. Active and hover move away from the background in lightness.
+
+### Throws
+
+A `ColorError` for invalid colors or options, or when the requested opacity prevents disabled or focus contrast from reaching the target.
+
+## Create a focus ring for dark mode
+
+```ts
+import { generateStates } from 'colore-js';
+
+const darkButton = generateStates('#2563eb', {
+  background: '#0a0a0a',
+  focusOpacity: 1,
+});
+
+darkButton.focusRing.css(); // '#2563eb'
+darkButton.focusRing.contrastRatio('#0a0a0a').toFixed(2); // '3.83'
+```
+
+## Related
+
+- [Dark mode colors](/docs/guides/dark-mode-colors) to check states against the actual background
+- [generateSystem](./generate-system) for interaction states across theme roles
+- [ensureContrast](../intelligence/ensure-contrast) to repair a single color pair

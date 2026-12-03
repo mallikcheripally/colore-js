@@ -1,0 +1,192 @@
+.campaign {
+  --chart-color: color-mix(in oklab, var(--play-primary-strong), var(--play-secondary-base) 22%);
+  --chart-highlight: color-mix(in oklab, var(--chart-color), var(--play-text) 20%);
+  --chart-muted: color-mix(in oklab, var(--chart-color), var(--scene-input) 22%);
+  --chart-line: color-mix(in oklab, var(--play-border), var(--play-muted) 18%);
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.55rem 0.7rem;
+}
+
+.metric {
+  display: grid;
+  gap: 0.26rem;
+  color: var(--play-muted);
+  font-size: 0.74rem;
+  font-weight: 520;
+}
+
+.metricValue {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.5rem;
+}
+
+.metricValue > strong {
+  color: var(--play-text);
+  font-size: clamp(1.7rem, 8cqw, 2.45rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.078em;
+  line-height: 1;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  padding: 0.16rem 0.29rem;
+  border-radius: 0.27rem;
+  background: var(--play-success-surface);
+  color: var(--play-success-text);
+  font-size: 0.67rem;
+  font-weight: 620;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.range {
+  display: inline-flex;
+  flex: none;
+  gap: 0.12rem;
+  padding: 0.17rem;
+  border: 1px solid var(--play-border);
+  border-radius: 0.5rem;
+  background: var(--scene-input);
+}
+
+.range button {
+  min-height: 1.68rem;
+  padding: 0.2rem 0.43rem;
+  border: 1px solid transparent;
+  border-radius: 0.34rem;
+  background: transparent;
+  color: var(--play-muted);
+  font-size: 0.69rem;
+  font-weight: 570;
+  cursor: pointer;
+}
+
+.range button:hover { color: var(--play-text); }
+.range button[aria-pressed='true'] { border-color: var(--play-border); background: var(--scene-surface); color: var(--play-text); }
+
+.figure {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.53rem;
+  margin: 0;
+  padding: 0.72rem 0.66rem 0.56rem;
+  border: 1px solid var(--play-border);
+  border-radius: 0.68rem;
+  background: var(--scene-input);
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  grid-template-rows: minmax(clamp(6.95rem, 25cqw, 9rem), 1fr) auto;
+  flex: 1;
+  gap: 0.32rem 0.45rem;
+}
+
+.axis,
+.axisLabels {
+  color: var(--play-muted);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.plot,
+.axisLabels {
+  display: grid;
+  grid-template-columns: repeat(var(--chart-columns), minmax(0, 1fr));
+  gap: clamp(0.15rem, 1.15cqw, 0.43rem);
+  padding-inline: 0.29rem;
+}
+
+.plot {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 80% 0%, color-mix(in oklab, var(--chart-color) 22%, transparent), transparent 75%);
+}
+
+.gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridlines span { height: 1px; background: var(--chart-line); }
+
+.barButton {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: end;
+  padding: 0;
+  border: 0;
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 0.34rem 0.34rem 0.05rem 0.05rem;
+  background: linear-gradient(180deg, var(--chart-muted), color-mix(in oklab, var(--chart-color), var(--scene-input) 53%));
+  box-shadow: inset 0 1px color-mix(in oklab, var(--play-text) 27%, transparent);
+}
+
+.barButton:hover .bar,
+.barButton[aria-pressed='true'] .bar {
+  background: linear-gradient(180deg, var(--chart-highlight), var(--chart-color));
+  box-shadow: inset 0 1px rgb(255 255 255 / 26%);
+}
+
+.barButton:focus-visible { z-index: 1; }
+.axisLabels { grid-column: 2; text-align: center; white-space: nowrap; }
+
+.detail {
+  display: flex;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 0.3rem 0.55rem;
+  padding-top: 0.38rem;
+  border-top: 1px solid var(--play-border);
+  color: var(--play-muted);
+  font-size: 0.68rem;
+}
+
+.detail strong { color: var(--play-text); font-weight: 605; }
+
+@container scene (width < 17rem) {
+  .range button { padding-inline: 0.33rem; }
+  .chart { grid-template-columns: 1.43rem minmax(0, 1fr); column-gap: 0.3rem; }
+  .axisLabels { font-size: 0.56rem; }
+}

@@ -1,498 +1,171 @@
 <div align="center">
-  <a href="https://colore.mallikcheripally.com/">
+  <a href="https://colorejs.dev/">
     <picture>
       <source srcset="https://raw.githubusercontent.com/mallikcheripally/colore-js/main/assets/images/github-poster-dark-theme.png" media="(prefers-color-scheme: dark)">
-      <img src="https://raw.githubusercontent.com/mallikcheripally/colore-js/main/assets/images/github-poster.png" alt="colore-js">
+      <img src="https://raw.githubusercontent.com/mallikcheripally/colore-js/main/assets/images/github-poster.png" alt="Colore">
     </picture>
   </a>
+
+  <h3>The color library that's right by default.</h3>
+
+  <a href="https://www.npmjs.com/package/colore-js"><img alt="npm version" src="https://img.shields.io/npm/v/colore-js.svg"></a>
+  <a href="https://github.com/mallikcheripally/colore-js/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mallikcheripally/colore-js/ci.yml?branch=main&label=Build"></a>
+  <a href="https://codecov.io/gh/mallikcheripally/colore-js"><img alt="coverage" src="https://codecov.io/gh/mallikcheripally/colore-js/branch/main/graph/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/colore-js?activeTab=dependencies"><img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen.svg?label=Dependencies"></a>
+  <a href="https://github.com/mallikcheripally/colore-js/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/npm/l/colore-js.svg?label=License"></a>
+
+  <p>
+    <a href="https://colorejs.dev/docs/getting-started">Documentation</a> ·
+    <a href="https://colorejs.dev/playground">Playground</a> ·
+    <a href="https://colorejs.dev/docs/api/overview">API</a> ·
+    <a href="https://colorejs.dev/docs/release/v2-release-notes">What's new in 2.0</a>
+  </p>
 </div>
 
-<div align="center">
-  <a href="https://www.npmjs.com/package/colore-js">
-    <img alt="npm" src="https://img.shields.io/npm/v/colore-js.svg" />
-  </a>
-    <a href="https://colore.mallikcheripally.com">
-    <img alt="documentation" src="https://img.shields.io/badge/Visit-Documentation-js.svg" />
-  </a>
-  <a href="https://github.com/mallikcheripally/colore-js/actions">
-    <img alt="build" src="https://img.shields.io/github/actions/workflow/status/mallikcheripally/colore-js/ci.yml" />
-  </a>
-  <a href="https://github.com/mallikcheripally/colore-js/blob/main/LICENSE">
-    <img alt="license" src="https://img.shields.io/npm/l/colore-js.svg" />
-  </a>
-  <a href="https://www.npmjs.com/package/colore-js">
-    <img alt="downloads" src="https://img.shields.io/npm/dm/colore-js.svg" />
-  </a>
-  <a href="https://codecov.io/gh/mallikcheripally/colore">
-    <img alt="types included" src="https://codecov.io/gh/mallikcheripally/colore/branch/main/graph/badge.svg" />
-  </a>
-</div>
- <br />
-
-<div align="center" style="font-size: 20px">
-A High-Performance JavaScript Library for Color Management.
-</div>
+Colore is a zero-dependency TypeScript color library. Convert and mix colors in OKLCH, generate on-brand palettes and themes, and keep every text color readable, automatically.
 
 ## Features
 
-### 🔄 Color Manipulations
-<p>Easily manipulate colors with functions to lighten, darken, saturate, desaturate, invert, and blend colors.</p>
+- OKLCH color math: convert, mix, lighten, darken
+- WCAG 2 and APCA contrast checks, with automatic fixes
+- Light and dark themes from one brand color
+- Exports for shadcn/ui, Tailwind CSS v4, CSS variables and design tokens
+- Rebrand, recolor or add dark mode to an existing theme file
+- Agent skill for Claude Code, Cursor and Codex
+- Every CSS Color 4 format, including Display P3 and `color-mix()`
+- CLI for contrast checks in CI
+- Zero dependencies, fully typed, ESM and CommonJS
 
-### 🌈 Color Harmony
-<p>Generate harmonious colors using monochromatic, complementary, triadic, tetradic, and more color schemes.</p>
-
-### 🔍 Color Validation
-<p>Validate color formats to ensure correct color values before applying transformations.</p>
-
-### 🎨 Color Conversions
-<p>Convert colors between all popular color formats such as RGB, HEX, HSL, LAB, LCH, and more.</p>
-
-### 📊 Accessibility
-<p>Calculate contrast ratios, luminance, and other color metrics for accessibility.</p>
-
-### 🛠 Color Parsing
-<p>Parse individual components of colors, decompose and recompose colors.</p>
-
-### 🚀 High Performance
-<p>Optimized for performance with a small footprint.</p>
-
-### ✅ No Dependencies
-<p>Designed to be lean and efficient without any external dependencies.</p>
-
-### 📦 Small Size
-<p>~10 KB gzipped.</p>
-
-
-## Installation
-
-To install the Colore library, use the follow command:
+## Install
 
 ```bash
 npm install colore-js
 ```
 
-Alternatively, if you use Yarn:
-
 ```bash
 yarn add colore-js
 ```
 
-## Getting Started
+```ts
+import { colore, ensureContrast, generateSystem } from 'colore-js';
 
-```javascript
-import { hexToRgb, lightenColor, saturateColor, setCssVariableValue } from 'colore-js';
-
-// Lightening a color
-const lightenedRgb = lightenColor('rgb(255, 0, 0)', 20);
-console.log(lightenedRgb); // Output: 'rgb(255, 51, 51)'
-
-// Saturating a color
-const saturatedRgb = saturateColor('rgb(255, 0, 0)', 50);
-console.log(saturatedRgb); // Output: 'rgb(255, 51, 51)'
-
-// Converting HEX to RGB color format
-const rgbString = hexToRgb('#ff5733');
-console.log(rgbString); // Output: 'rgb(255, 87, 51)'
-
-// Setting a new CSS Variable Value
-const element = document.querySelector('.my-element');
-setCssVariableValue(element, '--my-variable', 'blue');
-
+colore('#2563eb').lighten(8).hex();               // '#306ff8'
+ensureContrast('#9ca3af', '#ffffff').color.hex(); // '#717782', now 4.5:1 on white
+generateSystem('#0f766e').toShadcnCss();          // a light and dark shadcn/ui theme
 ```
 
+Works in Node.js 20+ and every modern browser.
 
-## API Reference
+## Use it with your coding agent
 
-### Analysis
-
-<details>
-<summary>getContrastRatio</summary>
-
-```javascript
-import { getContrastRatio } from 'colore-js';
-
-const result = getContrastRatio('#ffffff', '#000000');
-console.log(result); // Output: { ratio: 21, ratioString: "21.00:1", isAccessible: true, level: 'AAA' }
+```bash
+npx colore-js init
 ```
-</details>
 
-<details>
-<summary>getLuminance</summary>
+Then ask your agent in plain words: "use our logo color", "add dark mode", "the gray text is hard to read". Colore computes every color and checks contrast in light and dark, so the agent stops guessing hex codes. [How it works](https://colorejs.dev/docs/agents)
 
-```javascript
-import { getLuminance } from 'colore-js';
+## Convert and adjust
 
-const luminance = getLuminance('#ffffff');
-console.log(luminance); // Output: 1
+```ts
+import { Color, colore } from 'colore-js';
+
+const blue = colore('#2563eb');
+
+blue.oklch();             // 'oklch(0.54615 0.21521 262.88)'
+blue.lighten(8).hex();    // '#306ff8'
+blue.desaturate(20).hex(); // '#3769d3'
+blue.contrastAPCA('#fff'); // ≈ 74.9 Lc
+
+new Color('#2563eb').darken(8).hex(); // '#1855dc'
 ```
-</details>
 
-### Conversions
+The `Color` constructor gives you the same methods as `colore()`.
 
-<details>
-<summary>cmykToRgb</summary>
+Wide-gamut colors are never clipped by accident:
 
-```javascript
-import { cmykToRgb } from 'colore-js';
-
-const rgbString = cmykToRgb(0, 100, 100, 0);
-console.log(rgbString); // Output: "rgb(255, 0, 0)"
+```ts
+colore('oklch(0.7 0.35 20)').css(); // 'oklch(0.70000 0.35000 20.00)'
 ```
-</details>
 
-<details>
-<summary>hexAlphaToHsla</summary>
+Or import single functions to keep bundles small:
 
-```javascript
-import { hexAlphaToHsla } from 'colore-js';
+```ts
+import { lighten, contrastRatio } from 'colore-js/fn';
 
-const hslaColor = hexAlphaToHsla('#ff5733cc');
-console.log(hslaColor); // Output: "hsla(14, 100%, 60%, 0.8)"
+lighten('#2563eb', 8);              // '#306ff8'
+contrastRatio('#111827', '#ffffff'); // ≈ 17.74
 ```
-</details>
 
-<details>
-<summary>hexAlphaToHsva</summary>
+## Keep text readable
 
-```javascript
-import { hexAlphaToHsva } from 'colore-js';
+```ts
+import { colore, ensureContrast } from 'colore-js';
 
-const hsvaString = hexAlphaToHsva('#ff5733cc');
-console.log(hsvaString); // Output: "hsva(11, 0.8, 1, 0.8)"
+colore('#9ca3af').contrastRatio('#ffffff'); // ≈ 2.54, fails WCAG AA
+
+const { color } = ensureContrast('#9ca3af', '#ffffff');
+color.hex(); // '#717782', the nearest gray that passes
 ```
-</details>
 
-<details>
-<summary>hexAlphaToRgba</summary>
+Check a whole stylesheet with `auditCssVariables(css)`, or in CI:
 
-```javascript
-import { hexAlphaToRgba } from 'colore-js';
-
-const rgbaString = hexAlphaToRgba('#FF5733CC');
-console.log(rgbaString); // Output: "rgba(255, 87, 51, 0.8)"
+```bash
+npx colore-js audit app/globals.css   # exits 1 if any text and background pair fails
 ```
-</details>
 
-<details>
-<summary>hexToHexAlpha</summary>
+## Generate a theme
 
-```javascript
-import { hexToHexAlpha } from 'colore-js';
+```ts
+import { generateSystem } from 'colore-js';
 
-const hexWithAlpha = hexToHexAlpha('#ff0000', 0.5);
-console.log(hexWithAlpha); // Output: '#ff000080'
+const theme = generateSystem('#0f766e');
+
+theme.toShadcnCss();   // globals.css for shadcn/ui
+theme.toTailwindCss(); // an @theme block for Tailwind CSS v4
+theme.toCSS();         // plain CSS variables
+theme.toDTCG();        // design tokens
 ```
-</details>
-<p>See all <a href="https://colore.mallikcheripally.com/docs/api/conversions/cmykToRgb">Conversions</a>.</p>
 
-### CSS Variables
+Your brand color stays exact. [Try it in the playground](https://colorejs.dev/playground).
 
-<details>
-<summary>getCssVariableValue</summary>
+## Edit an existing theme
 
-```javascript
-import { getCssVariableValue } from 'colore-js';
+```ts
+import { applyThemeToCss, adjustCssVariables, generateSystem } from 'colore-js';
 
-const element = document.querySelector('.my-element');
-const variableValue = getCssVariableValue(element, '--my-variable');
-console.log(variableValue); // Output: 'your-css-variable-value'
+// New brand color, plus a dark mode if the file has none
+const rebranded = applyThemeToCss(css, generateSystem('#0f766e'), { add: true });
+
+// Warmer background and card colors
+const warmer = adjustCssVariables(rebranded.css, { groups: ['surfaces'], hue: 70, chroma: 0.008 });
 ```
-</details>
 
-<details>
-<summary>setCssVariableValue</summary>
+## Command line
 
-```javascript
-import { setCssVariableValue } from 'colore-js';
+Run with `npx colore-js <command>`. Edits are previews until you add `--write`.
 
-const element = document.querySelector('.my-element');
-setCssVariableValue(element, '--my-variable', 'blue');
-```
-</details>
+| Command | What it does |
+| --- | --- |
+| `inspect` | Reports a project's theme, brand, contrast issues and hard-coded colors. |
+| `theme <brand>` | Prints a full light and dark theme. |
+| `theme <brand> --apply <file>` | Rebrands an existing theme file. |
+| `adjust <file>` | Makes tokens lighter, darker, warmer or calmer. |
+| `set <file> primary=#0f766e` | Sets exact token values. |
+| `extract <logo>` | Gets brand colors from an SVG or PNG. |
+| `preview <file>` | Shows the theme on sample UI in light and dark. |
+| `check <fg> <bg>` | Checks one pair and suggests a passing color. |
+| `audit <file>` / `fix <file>` | Checks or repairs a whole stylesheet. |
 
-### Generators
+## Documentation
 
-<details>
-<summary>generateInterpolatedColors</summary>
+Guides and the full API are at [colorejs.dev](https://colorejs.dev). AI tools can read [`llms.txt`](https://colorejs.dev/llms.txt).
 
-```javascript
-import { generateInterpolatedColors } from 'colore-js';
+Upgrading from 1.x? See the [2.0 release notes](https://colorejs.dev/docs/release/v2-release-notes).
 
-const color1 = '#ff0000';
-const color2 = '#00ff00';
-const steps = 5;
+## Contributing
 
-const interpolatedColorsStrings = generateInterpolatedColors(color1, color2, steps);
-console.log(interpolatedColorsStrings);
-```
-</details>
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/mallikcheripally/colore-js/blob/main/CONTRIBUTING.md).
 
-<details>
-<summary>generateRandomColor</summary>
+## License
 
-```javascript
-import { generateRandomColor, ColorFormats } from 'colore-js';
-
-const randomHexColor = generateRandomColor(ColorFormats.HEX);
-console.log(randomHexColor); // Output: "#a1b2c3" (example)
-```
-</details>
-
-### Harmony
-
-<details>
-<summary>analogousColors</summary>
-
-```javascript
-import { analogousColors } from 'colore-js';
-
-const analogous = analogousColors('#ff0000');
-console.log(analogous); // Output: ['#ff8000', '#ff0080']
-```
-</details>
-
-<details>
-<summary>complementaryColor</summary>
-
-```javascript
-import { complementaryColor } from 'colore-js';
-
-const complementary = complementaryColor('#ff0000');
-console.log(complementary); // Output: '#00ffff'
-```
-</details>
-
-<details>
-<summary>monochromaticColors</summary>
-
-```javascript
-import { monochromaticColors } from 'colore-js';
-
-const monochromatic = monochromaticColors('#ff0000');
-console.log(monochromatic); // Output: ['#4c0000', '#b20000', '#ff0000', '#ff4c4c', '#ff9999']
-```
-</details>
-
-<details>
-<summary>tetradicColors</summary>
-
-```javascript
-import { tetradicColors } from 'colore-js';
-
-const tetradic = tetradicColors('#ff0000');
-console.log(tetradic); // Output: ['#00ff00', '#0000ff', '#ff00ff']
-```
-</details>
-
-<details>
-<summary>triadicColors</summary>
-
-```javascript
-import { triadicColors } from 'colore-js';
-
-const triadic = triadicColors('#ff0000');
-console.log(triadic); // Output: ['#00ff00', '#0000ff']
-```
-</details>
-
-### Manipulations
-
-<details>
-<summary>blendColors</summary>
-
-```javascript
-import { blendColors, BlendingModes } from 'colore-js';
-
-const blended = blendColors('#ff0000', '#0000ff', BlendingModes.MULTIPLY);
-console.log(blended); // Output: '#000000'
-```
-</details>
-
-<details>
-<summary>darkenColor</summary>
-
-```javascript
-import { darkenColor } from 'colore-js';
-
-const darkened = darkenColor('#ff0000', 20);
-console.log(darkened); // Output: '#cc0000'
-```
-</details>
-
-<details>
-<summary>desaturateColor</summary>
-
-```javascript
-import { desaturateColor } from 'colore-js';
-
-const desaturated = desaturateColor('#ff0000', 50);
-console.log(desaturated); // Output: '#804040'
-```
-</details>
-
-<details>
-<summary>invertColor</summary>
-
-```javascript
-import { invertColor } from 'colore-js';
-
-const invertedColor = invertColor("#ff5733");
-console.log(invertedColor); // Output: "#00a8cc"
-```
-</details>
-
-<details>
-<summary>lightenColor</summary>
-
-```javascript
-import { lightenColor } from 'colore-js';
-
-const lightened = lightenColor('#ff0000', 20);
-console.log(lightened); // Output: '#ff6666'
-```
-</details>
-
-<p>See all <a href="https://colore.mallikcheripally.com/docs/api/manipulations/blendColors">Manipulations</a>.</p>
-
-### Parser
-
-<details>
-<summary>decomposeColor</summary>
-
-```javascript
-import { decomposeColor } from 'colore-js';
-
-const decomposedHex = decomposeColor('#ff0000');
-console.log(decomposedHex); // Output: { r: 255, g: 0, b: 0 }
-```
-</details>
-
-<details>
-<summary>detectColorFormat</summary>
-
-```javascript
-import { detectColorFormat } from 'colore-js';
-
-const formatHex = detectColorFormat('#ff0000');
-console.log(formatHex); // Output: 'HEX'
-```
-</details>
-
-<details>
-<summary>parseColorToRgba</summary>
-
-```javascript
-import { parseColorToRgba } from 'colore-js';
-
-const rgbaHex = parseColorToRgba('#ff0000');
-console.log(rgbaHex); // Output: { r: 255, g: 0, b: 0 }
-```
-</details>
-
-<details>
-<summary>parseHex</summary>
-
-```javascript
-import { parseHex } from 'colore-js';
-
-const rgb = parseHex('#ff0000');
-console.log(rgb); // Output: { r: 255, g: 0, b: 0 }
-```
-</details>
-
-<details>
-<summary>parseHexAlpha</summary>
-
-```javascript
-import { parseHexAlpha } from 'colore-js';
-
-const rgba = parseHexAlpha('#ff000080');
-console.log(rgba); // Output: { r: 255, g: 0, b: 0, a: 0.502 }
-```
-</details>
-
-<p>See all <a href="https://colore.mallikcheripally.com/docs/api/parser/decomposeColor">Parsers</a>.</p>
-
-### Validations
-
-<details>
-<summary>isValidHex</summary>
-
-```javascript
-import { isValidHex } from 'colore-js';
-
-console.log(isValidHex('#ff0000')); // Output: true
-```
-</details>
-
-<details>
-<summary>isValidHexAlpha</summary>
-
-```javascript
-import { isValidHexAlpha } from 'colore-js';
-
-console.log(isValidHexAlpha('#ff0000ff')); // Output: true
-```
-</details>
-
-<details>
-<summary>isValidHsl</summary>
-
-```javascript
-import { isValidHsl } from 'colore-js';
-
-console.log(isValidHsl('hsl(120, 100%, 50%)')); // Output: true
-```
-</details>
-
-<details>
-<summary>isValidHsla</summary>
-
-```javascript
-import { isValidHsla } from 'colore-js';
-
-console.log(isValidHsla('hsla(120, 100%, 50%, 0.5)')); // Output: true
-```
-</details>
-
-<details>
-<summary>isValidLab</summary>
-
-```javascript
-import { isValidLab } from 'colore-js';
-
-console.log(isValidLab('lab(50% 0% 0%)')); // Output: true
-```
-</details>
-
-<p>See all <a href="https://colore.mallikcheripally.com/docs/api/validations/isValidHex">Validations</a>.</p>
-
-> #### See **[Documentation](https://colore.mallikcheripally.com)** for complete API reference.
-
-### Supported Color Formats
-
-| Format    | As String | As Object |
-|-----------|------------------|-----------|
-| Hex       | ✅ Yes            | ❌ No      |
-| Hex Alpha | ✅ Yes            | ❌ No      |
-| HSL       | ✅ Yes            | ✅ Yes     |
-| HSLA      | ✅ Yes            | ✅ Yes     |
-| HSV       | ✅ Yes            | ✅ Yes     |
-| LAB       | ✅ Yes            | ✅ Yes     |
-| LCH       | ✅ Yes            | ✅ Yes     |
-| Named     | ✅ Yes            | ✅ Yes     |
-| RGB       | ✅ Yes            | ✅ Yes     |
-| RGBA      | ✅ Yes            | ✅ Yes     |
-| XYZ       | ✅ Yes            | ✅ Yes     |
-
-### Contributing
-
-We welcome contributions from the community to make Colore better. If you find any issues or have suggestions for improvements, feel free to contribute or open an issue on our [GitHub Repository](https://github.com/mallikcheripally/colore-js).
-
-### License
-
-This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
-
-### Something Missing?
-
-If you find any issues or have suggestions for improvements, feel free to contribute or open an issue on our [GitHub Repository](https://github.com/mallikcheripally/colore-js). We welcome contributions from the community to make Colore better.
+[MIT](https://github.com/mallikcheripally/colore-js/blob/main/LICENSE) © [Mallik Cheripally](https://mallikcheripally.com)

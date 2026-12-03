@@ -1,0 +1,72 @@
+---
+id: to-rgb
+title: toRgb
+sidebar_label: toRgb
+seo_title: "toRgb: Convert a Color to RGB in JavaScript"
+description: "Convert hex, HSL or another supported color to RGB in JavaScript. Get a modern CSS rgb() string with integer sRGB channels and optional alpha."
+keywords:
+  - colore-js
+  - hex to rgb javascript
+  - css rgb converter
+  - hex alpha to rgb
+  - rgb values javascript
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# toRgb
+
+`toRgb` converts a color to a CSS `rgb()` string. The result uses integer sRGB channels and includes an alpha value when the input is translucent.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { toRgb } from 'colore-js/fn';
+
+colore('#2563eb').rgb(); // 'rgb(37 99 235)'
+toRgb('#2563eb'); // 'rgb(37 99 235)'
+```
+
+## Syntax
+
+```ts
+colore(color).rgb(): string
+toRgb(color: ColorInput): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+
+### Returns
+
+A CSS string with three integer channels from `0` to `255`. If alpha is less than `1`, the output includes a slash and alpha rounded to at most four decimal places. Colors outside sRGB are clipped.
+
+### Throws
+
+A `ColorError` if the input is invalid.
+
+## Convert a transparent hex token to CSS or numbers
+
+Use the string for a CSS declaration. The class method named `toRgb()` gives you numeric channels and the full alpha value for use in application code.
+
+```ts
+import { colore } from 'colore-js';
+import { toRgb } from 'colore-js/fn';
+
+toRgb('#2563eb80'); // 'rgb(37 99 235 / 0.502)'
+colore('#2563eb80').toRgb(); // {r: 37, g: 99, b: 235, alpha: 0.5019607843137255}
+```
+
+The class object channels are rounded to integers but can extend beyond the sRGB range. Use `toObject('srgb')` when you need floating-point channels.
+
+## Related
+
+- [toHex](./to-hex) for compact sRGB output
+- [toCss](./to-css) to preserve wide-gamut colors
+- [Object output methods](../../color-class/object-output-methods) for numbers in other color spaces

@@ -1,0 +1,71 @@
+---
+id: is-valid-color
+title: isValidColor
+sidebar_label: isValidColor
+seo_title: "isValidColor: Validate a CSS Color in JavaScript"
+description: "Check whether Colore can parse a CSS color string in JavaScript. Get a boolean for form fields, design tokens or colors copied from a stylesheet."
+keywords:
+  - colore-js
+  - validate css color javascript
+  - check valid hex color
+  - css color form validation
+  - validate oklch string
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# isValidColor
+
+`isValidColor` checks if Colore can parse a CSS color string. Use it for a yes-or-no answer in a form, token import or stylesheet tool.
+
+## Example
+
+```ts
+import { isValidColor } from 'colore-js';
+
+isValidColor('#2563eb80'); // true
+isValidColor('oklch(0.7 0.18 280)'); // true
+isValidColor('hsl(nope)'); // false
+```
+
+## Syntax
+
+```ts
+isValidColor(input: string): boolean
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`input`** | `string` | A string you want to check against Colore’s supported color formats. |
+
+### Returns
+
+`true` when Colore can parse the string and `false` otherwise. `currentColor` and `var()` need CSS context, so they return `false` here.
+
+### Throws
+
+None. For an error that explains why parsing failed, call `parse`.
+
+## Validate a user-entered color
+
+Guard user input before you use it to build a style. Colore accepts modern formats such as Display P3 and explicit-space `color-mix()` expressions, so you can keep wide-gamut input.
+
+```ts
+import { colore, isValidColor } from 'colore-js';
+
+const input = 'color(display-p3 0 1 0)';
+isValidColor(input) ? colore(input).css() : '#2563eb'; // 'color(display-p3 0.00000 1.00000 0.00000)'
+isValidColor('var(--brand)'); // false
+```
+
+Use `Color.try()` if you need the parsed color on success. It returns the object or `null` in one call.
+
+## Related
+
+- [detectFormat](../parsing/detect-format) to identify the input syntax
+- [parse](../parsing/parse) to read numeric channels
+- [Color static methods](../color-class/static-factory-methods) for `Color.try()`

@@ -1,0 +1,155 @@
+---
+id: feature-matrix
+slug: comparison
+title: "Colore compared"
+sidebar_label: "Comparison"
+seo_title: "Colore vs Culori, Chroma.js and Color.js"
+description: "Compare Colore with Culori, Chroma.js and Color.js. Pick the library that fits your color conversions, data scales, contrast checks or CSS themes."
+keywords:
+  - javascript color library comparison
+  - colore vs culori
+  - colore vs chroma js
+  - colore vs colorjs
+  - color theme library
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+export const supportedIcon = { color: 'var(--c-tip)', fontWeight: 700 };
+export const partialIcon = { color: 'var(--c-warn)' };
+export const unavailableIcon = { color: 'var(--c-subtle)' };
+
+<StructuredData />
+
+# Colore compared
+
+Colore can [repair a low-contrast color](../api/intelligence/ensure-contrast), [generate light and dark themes](../api/system/generate-system) for shadcn/ui and Tailwind CSS v4, and [update the theme file you already have](../api/system/apply-theme-to-css). Its [coding-agent skill](../agents) gives your editor access to the same theme and contrast commands.
+
+> Checked December 3, 2026.
+
+✓ Supported · ◐ Partial support · — Unavailable
+
+The grid covers built-in features. Each library can also mix colors in code.
+
+## Feature matrix
+
+<table className="feature-matrix-table">
+  <colgroup>
+    <col className="feature-matrix__capability-col" />
+    <col className="feature-matrix__status-col" />
+    <col className="feature-matrix__status-col" />
+    <col className="feature-matrix__status-col" />
+    <col className="feature-matrix__status-col" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th scope="col">Capability</th>
+      <th scope="col">Colore v2</th>
+      <th scope="col">Color.js</th>
+      <th scope="col">Culori</th>
+      <th scope="col">Chroma.js</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Read and write OKLCH CSS <br /><small>Including wide-gamut colors</small></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Clips to sRGB</td>
+    </tr>
+    <tr>
+      <td>Read and write Display-P3 CSS</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Evaluate CSS <code>color-mix()</code></td>
+      <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Two colors, explicit space</td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Measure WCAG 2 contrast</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+    </tr>
+    <tr>
+      <td>Measure APCA contrast</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+    </tr>
+    <tr>
+      <td>Adjust a color to meet a contrast target</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>ensureContrast()</code></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Simulate color-vision deficiencies <br /><small>Including achromatopsia</small></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Protan, deutan, tritan</td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Import selected functions or features</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>/fn</code></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>/fn</code></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>/fn</code></td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>/light</code> and deep imports</td>
+    </tr>
+    <tr>
+      <td>Generate a light and dark UI theme from one color</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>generateSystem()</code></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Rebrand or extend an existing CSS theme file</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>applyThemeToCss()</code></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Check and fix contrast from the command line</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>colore audit</code>, <code>fix</code></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+    <tr>
+      <td>Skill for coding agents</td>
+      <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span> <code>npx colore-js init</code></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+    </tr>
+  </tbody>
+</table>
+
+## Which library fits your work?
+
+**Choose Colore** if you need to fix a text color, generate a theme from a brand color, or edit the color variables in an existing stylesheet.
+
+**Choose Culori** if you work across many color spaces and want to register only the ones your app uses.
+
+**Choose Chroma.js** if your project centers on color scales for maps or charts and you want built-in ColorBrewer palettes.
+
+**Choose Color.js** if you need conversions across spaces such as Rec. 2020 or ProPhoto RGB, or need to choose a chromatic adaptation method.
+
+## Library references
+
+[Colore API](../api/overview) · [Culori 4.0.2](https://github.com/danburzo/culori/tree/v4.0.2) · [Chroma.js 3.3.0](https://gka.github.io/chroma.js/#3-3-0) · [Color.js 0.7.1](https://github.com/color-js/color.js/tree/v0.7.1)
+
+[Chroma.js OKLCH parsing source](https://github.com/gka/chroma.js/blob/v3.3.0/src/io/css/css2rgb.js#L210-L218)

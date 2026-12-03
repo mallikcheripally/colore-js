@@ -1,0 +1,72 @@
+---
+id: contrast-apca
+title: "contrastAPCA"
+sidebar_label: "contrastAPCA"
+seo_title: "contrastAPCA: Check APCA Contrast in JavaScript"
+description: "Measure the APCA lightness contrast of text on a background in JavaScript. Colore returns an Lc magnitude you can compare with your target."
+keywords:
+  - colore-js
+  - apca contrast javascript
+  - lightness contrast
+  - apca lc
+  - text accessibility
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# contrastAPCA
+
+`contrastAPCA` measures lightness contrast for text against a background using the sRGB APCA 0.0.98G-4g calculation. Colore returns the magnitude of Lc, so you can apply the same comparison in light and dark modes.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { contrastAPCA } from 'colore-js/fn';
+
+colore('#111').contrastAPCA('#fff').toFixed(2); // '105.36'
+contrastAPCA('#fff', '#111').toFixed(2);        // '107.38'
+```
+
+## Syntax
+
+```ts
+colore(textColor).contrastAPCA(background: ColorInput | Color): number
+contrastAPCA(textColor: ColorInput, background: ColorInput): number
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `textColor` | `ColorInput` | The foreground color. |
+| `background` | `ColorInput` | The color behind the text. |
+
+### Returns
+
+Both APIs return the absolute Lc score. APCA assigns opposite signs to light-on-dark and dark-on-light text. Colore drops the sign, while swapping the inputs can still change the score. Use in-gamut sRGB colors for this calculation.
+
+### Throws
+
+A `ColorError` when a color cannot be parsed.
+
+## Check translucent text against an Lc target
+
+```ts
+import { contrastAPCA } from 'colore-js/fn';
+
+const lc = contrastAPCA('rgb(0 0 0 / 0.5)', '#fff');
+
+lc.toFixed(2); // '67.13'
+lc >= 60;      // true
+```
+
+Colore composites translucent colors in sRGB and assumes white beneath a translucent background. Resolve layers over the actual canvas if it differs. Choose an APCA target for your project; WCAG 2 uses [contrast ratios](./contrast-ratio-wcag).
+
+## Related
+
+- [Check color contrast in JavaScript](/docs/guides/check-color-contrast) to choose a contrast measure
+- [isReadable](./is-readable) to apply Colore’s Lc presets
+- [APCA reference implementation](https://github.com/Myndex/apca-w3)

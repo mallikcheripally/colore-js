@@ -1,0 +1,73 @@
+---
+id: interpolate
+title: "interpolate"
+sidebar_label: "interpolate"
+seo_title: "interpolate: Sample a Color Between Gradient Stops"
+description: "Sample a color between gradient stops in JavaScript. Choose the position and interpolation space, and keep wide-gamut results as CSS values."
+keywords:
+  - colore-js
+  - gradient color javascript
+  - color interpolation
+  - gradient position
+  - oklab gradient
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# interpolate
+
+`interpolate` samples a color at a position between two or more stops. Pass endpoints for a two-color blend, or add intermediate stops for a gradient that follows a specific path.
+
+## Example
+
+```ts
+import { Color } from 'colore-js';
+import { interpolate } from 'colore-js/fn';
+
+const stops = ['#ef4444', '#f59e0b', '#10b981'];
+
+Color.interpolate(stops, 0.5, 'oklch').css(); // '#f59e0b'
+interpolate(stops, 0.25);                     // '#f47635'
+```
+
+## Syntax
+
+```ts
+Color.interpolate(colors: (ColorInput | Color)[], t: number, space?: InterpolationColorSpace): Color
+interpolate(colors: ColorInput[], t: number, space?: InterpolationColorSpace): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `colors` | `ColorInput[]` | Ordered list of at least two stops. The class method also accepts Color objects. |
+| `t` | `number` | Position from `0` (first stop) to `1` (last stop). Stops divide the range evenly. |
+| `space` | `InterpolationColorSpace` | Defaults to `'oklab'`. Also accepts `'oklch'`, `'srgb'`, `'p3'`, `'hsl'`, `'lab'` and `'lch'`. |
+
+### Returns
+
+A `Color` from the class method or a CSS string from the function. The function uses Display P3 or OKLCH when an output falls outside sRGB.
+
+### Throws
+
+A `ColorError` for invalid colors, fewer than two stops, an unsupported color space, or a position outside `0–1`.
+
+## Sample a wide-gamut gradient
+
+```ts
+import { interpolate } from 'colore-js/fn';
+
+interpolate(['color(display-p3 1 0 0)', 'color(display-p3 0 1 0)'], 0.5);
+// 'color(display-p3 0.78602 0.67702 0.01518)'
+```
+
+Each segment follows the chosen interpolation space. The function picks a CSS serialization that can hold the resulting color.
+
+## Related
+
+- [scale](./scale) for an array of evenly spaced colors
+- [mix](../manipulation/mix) to blend two colors
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) to choose a space for a color blend

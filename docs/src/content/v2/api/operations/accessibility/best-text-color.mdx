@@ -1,0 +1,70 @@
+---
+id: best-text-color
+title: "bestTextColor"
+sidebar_label: "bestTextColor"
+seo_title: "bestTextColor: Pick Black or White Text in JavaScript"
+description: "Pick black or white text for a background in JavaScript, or supply your own candidates. Colore ranks the choices by absolute APCA contrast."
+keywords:
+  - colore-js
+  - black or white text
+  - text color javascript
+  - background contrast
+  - apca contrast
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# bestTextColor
+
+`bestTextColor` picks black or white text for a background. Pass an array of approved colors to choose from that set instead. Colore compares the candidates using absolute APCA contrast.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { bestTextColor } from 'colore-js/fn';
+
+colore('#7c3aed').bestTextColor().css(); // '#ffffff'
+bestTextColor('#7c3aed');                // '#ffffff'
+```
+
+## Syntax
+
+```ts
+colore(background).bestTextColor(candidates?: ColorInput[]): Color
+bestTextColor(background: ColorInput, candidates?: ColorInput[]): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `background` | `ColorInput` | The color behind the text. |
+| `candidates` | `ColorInput[]` | Allowed foreground colors. Defaults to black and white. |
+
+### Returns
+
+The method returns the winning candidate as a `Color`. The function returns it as CSS. It uses hex if the winner fits sRGB, Display P3 if it fits that wider gamut, and OKLCH otherwise. Check `isReadable` when you also require a specific minimum.
+
+### Throws
+
+A `ColorError` for invalid colors or an empty candidate list.
+
+## Choose from a brand palette
+
+```ts
+import { bestTextColor } from 'colore-js/fn';
+
+bestTextColor('#000', ['#aaa', 'color(display-p3 0 1 0)']);
+// 'color(display-p3 0.00000 1.00000 0.00000)'
+```
+
+For contrast checks with a wide-gamut candidate, map the candidate to sRGB before measuring an sRGB threshold.
+
+## Related
+
+- [Check color contrast in JavaScript](/docs/guides/check-color-contrast) to verify the chosen color
+- [isReadable](./is-readable) to apply a minimum
+- [ensureContrast](../../intelligence/ensure-contrast) to adjust a color when the candidates fall short

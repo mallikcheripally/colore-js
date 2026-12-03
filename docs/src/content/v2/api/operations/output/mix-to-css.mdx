@@ -1,0 +1,73 @@
+---
+id: mix-to-css
+title: mixToCss
+sidebar_label: mixToCss
+seo_title: "mixToCss: Generate a CSS color-mix() Expression"
+description: "Generate a CSS color-mix() expression in JavaScript from two colors. Pick the interpolation space and the second color’s weight for browser output."
+keywords:
+  - colore-js
+  - generate css color mix
+  - color-mix javascript
+  - color mix interpolation space
+  - css color mix expression
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# mixToCss
+
+`mixToCss` generates a CSS `color-mix()` expression for two colors. The browser evaluates it in the interpolation space you choose.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { mixToCss } from 'colore-js/fn';
+
+colore('red').mixToCss('blue', { space: 'srgb' }); // 'color-mix(in srgb, color(srgb 1 0 0), color(srgb 0 0 1))'
+mixToCss('red', 'blue', { space: 'srgb' }); // 'color-mix(in srgb, color(srgb 1 0 0), color(srgb 0 0 1))'
+```
+
+## Syntax
+
+```ts
+colore(color).mixToCss(other: ColorInput | Color, options?: MixToCssOptions): string
+mixToCss(color: ColorInput, other: ColorInput, options?: MixToCssOptions): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+| **`other`** | `ColorInput` | The second color in the expression. |
+| **`options.weight`** | `number` | Share of the second color from `0` to `1`. Defaults to `0.5`. |
+| **`options.space`** | `CssColorMixSpace` | Interpolation space, defaulting to `oklab`. See the supported spaces in `parseColorMix`. |
+
+### Returns
+
+A CSS expression with two serialized color operands. The operands keep more channel precision than ordinary CSS output. Equal weights omit the percentages.
+
+### Throws
+
+A `ColorError` if a color is invalid, the options are invalid or contain an unknown key, or a weight or space is unsupported.
+
+## Write a muted color into a stylesheet
+
+Mix an accent with white and give white a quarter of the weight. In the expression, the accent occupies the remaining 75%.
+
+```ts
+import { mixToCss } from 'colore-js/fn';
+
+mixToCss('blue', 'white', { space: 'oklab', weight: 0.25 }); // 'color-mix(in oklab, color(srgb 0 0 1) 75%, color(srgb 1 1 1))'
+```
+
+Use `mix` when you want a concrete color in JavaScript. Use `parseColorMix` to evaluate a supported `color-mix()` string you already have.
+
+## Related
+
+- [mix](../manipulation/mix) for a computed JavaScript result
+- [parseColorMix](../../parsing/from-css-mix) to resolve an existing CSS expression
+- [OKLCH in JavaScript](/docs/guides/oklch-in-javascript) for choosing a mixing space

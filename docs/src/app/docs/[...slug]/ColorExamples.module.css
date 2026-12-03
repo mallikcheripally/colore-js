@@ -1,0 +1,181 @@
+.swatches,
+.contrastRow,
+.contrastPair {
+  margin: 0 0 1.25rem;
+}
+
+.row,
+.strip {
+  display: flex;
+}
+
+.row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.row[data-preview-background],
+.strip[data-preview-background] {
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.row .swatch {
+  min-width: 40px;
+  max-width: 18ch;
+}
+
+.strip .swatch {
+  flex: 1 1 0;
+}
+
+.swatchButton,
+.contrastTile {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+.swatchButton {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: copy;
+}
+
+.swatchButton:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.row .swatchButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.strip .swatchButton {
+  width: 100%;
+  height: 44px;
+}
+
+.strip .swatch:first-child .swatchButton {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.strip .swatch:last-child .swatchButton {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.swatchLabel,
+.contrastLabel {
+  margin-top: 6px;
+  color: var(--c-subtle);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.swatchLabel,
+.contrastRatio {
+  font-family: var(--font-mono, ui-monospace);
+}
+
+/* Use a darker caption on white previews. */
+[data-preview-background='#ffffff' i] .swatchLabel {
+  color: var(--c-border-strong);
+}
+
+.copyFeedback {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 6px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 5px;
+  background: var(--c-raised);
+  color: var(--c-text-strong);
+  font-size: 11.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contrastRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.contrastComparison {
+  display: grid;
+  grid-template-columns: minmax(0, 132px) auto minmax(0, 132px);
+  align-items: start;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.contrastComparison .contrastPair {
+  margin: 0;
+}
+
+.contrastPair {
+  width: 132px;
+  max-width: 100%;
+}
+
+.contrastTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 64px;
+  border-radius: 10px;
+}
+
+.contrastSample {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.contrastRatio {
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.contrastArrow {
+  display: grid;
+  height: 64px;
+  place-items: center;
+  color: var(--c-muted);
+}
+
+@media (max-width: 600px) {
+  .strip .swatch:nth-child(even):not(:last-child) .swatchLabel {
+    visibility: hidden;
+  }
+}

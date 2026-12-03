@@ -1,0 +1,61 @@
+---
+id: color-inputs-and-detection
+title: "Color inputs and detection"
+sidebar_label: "Color inputs"
+seo_title: "Supported Color Formats and Input Detection"
+description: "Pass CSS strings, packed integers or tagged channel objects to Colore. Choose the right RGB units and see when the original input format is available."
+keywords:
+  - supported color formats
+  - rgb object
+  - coded color
+  - detect color format
+  - tagged color input
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Color inputs and detection
+
+A stylesheet gives you strings. A color picker may give you numbers. Colore accepts both, as long as it knows which space and units your numbers use.
+
+## Pass a CSS color or a packed integer
+
+Colore accepts hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color(srgb …)`, `color(display-p3 …)`, named CSS colors, `transparent` and supported [color-mix() expressions](../api/parsing/from-css-mix). An integer packs red, green and blue into `0xRRGGBB`.
+
+```ts
+import { colore } from 'colore-js';
+
+console.log(colore('rebeccapurple').hex()); // '#663399'
+console.log(colore(0x2563eb).hex()); // '#2563eb'
+```
+
+## Label the units you pass
+
+Plain `{ r, g, b }` objects use RGB channels from 0 to 255. Add `space: 'srgb'` for encoded 0–1 channels. The `space: 'srgb-linear'` tag means linear-light channels instead. Use `alpha` to represent opacity.
+
+```ts
+import { colore } from 'colore-js';
+
+const color = colore({ space: 'srgb', r: 0.5, g: 0.25, b: 1 });
+console.log(color.hex()); // '#8040ff'
+```
+
+Check [color spaces and ranges](./color-spaces-and-ranges) for the other object tags.
+
+## Check a string before using it
+
+[detectFormat](../api/parsing/detect-format) recognizes the syntax. [isValidColor](../api/validation/is-valid-color) also checks the contents. Use [parse](../api/parsing/parse) for numeric channels or [Color.try](../api/color-class/static-factory-methods#accept-a-user-supplied-color) to get a Color with a fallback path.
+
+```ts
+import { detectFormat, isValidColor } from 'colore-js';
+
+console.log(detectFormat('rgb(12)')); // 'rgb'
+console.log(isValidColor('rgb(12)')); // false
+```
+
+## Related
+
+- [Color constructor and inputs](../api/color-class/constructor-and-inputs)
+- [Handle invalid colors](../advanced/error-handling-and-validation)

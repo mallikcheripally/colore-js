@@ -1,0 +1,68 @@
+---
+id: string-output-methods
+title: "Color string output"
+sidebar_label: "String output"
+seo_title: "Color to String: hex(), rgb(), oklch() and css()"
+description: "Export a Color as hex, RGB, OKLCH or another CSS string. Use css() to keep wide-gamut colors, or choose one format when a file or API requires it."
+keywords:
+  - Color string output
+  - colore-js hex
+  - serialize p3
+  - css output
+  - Color.toString
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Color string output
+
+Use `css()` to write a color to a stylesheet. Choose a specific method like `hex()` or `oklch()` when your output needs that format.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+
+const blue = colore('#2563eb80');
+console.log(blue.hex()); // '#2563eb80'
+console.log(blue.rgb()); // 'rgb(37 99 235 / 0.502)'
+```
+
+## Syntax
+
+| Method | Returns |
+| --- | --- |
+| `hex()` | Six-digit RGB hex, or eight-digit hex for alpha |
+| `rgb()`, `hsl()`, `hwb()` | The selected CSS function with sRGB channels |
+| `lab()`, `lch()` | CSS Lab or LCH coordinates |
+| `oklab()`, `oklch()` | CSS OKLab or OKLCH coordinates |
+| `p3()` | A `color(display-p3 …)` string |
+| `css()`, `toString()`, `toJSON()` | A CSS string chosen by gamut |
+
+### Parameters
+
+These methods take no arguments. For named numeric channels, use [Color object output](./object-output-methods).
+
+### Returns
+
+A string. `css()` uses hex when the color fits sRGB, Display P3 when it fits there, and OKLCH for wider colors. An explicit sRGB format such as `hex()` clips channels when the color is outside sRGB.
+
+## Keep a wide-gamut color in a stylesheet
+
+```ts
+import { colore } from 'colore-js';
+
+const red = colore('color(display-p3 1 0 0)');
+console.log(red.css()); // 'color(display-p3 1.00000 0.00000 0.00000)'
+console.log(red.toGamut('srgb').hex()); // '#ff0b0c'
+```
+
+Use the CSS string on a surface that can display P3. Call `toGamut('srgb')` first when you need a hex fallback that stays closer to the original appearance.
+
+## Related
+
+- [toCss](../operations/output/to-css) for a standalone formatter
+- [toHex](../operations/output/to-hex) for an sRGB hex string
+- [Gamut and CSS output](../../concepts/gamut-and-css-output) for the choice between formats

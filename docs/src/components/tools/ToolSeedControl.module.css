@@ -1,0 +1,122 @@
+.controls {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  color: var(--c-muted);
+  font-size: 0.75rem;
+  font-weight: 570;
+  line-height: 1.25;
+}
+
+.seedField {
+  display: flex;
+  width: 8.75rem;
+  min-height: 2.55rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.38rem 0.55rem;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 8px;
+  background: var(--c-bg);
+}
+
+.seedField:focus-within { border-color: var(--c-accent); }
+.seedField[data-invalid='true'] { border-color: var(--c-danger); }
+
+.picker {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.22rem;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+}
+
+.picker::-webkit-color-swatch-wrapper { padding: 0; }
+.picker::-webkit-color-swatch {
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 4px;
+}
+.picker::-moz-color-swatch {
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 4px;
+}
+
+.hex {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-strong);
+  font: 0.855rem var(--font-mono);
+}
+
+.hex:focus-visible { outline: none; }
+
+.presets {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dots {
+  display: flex;
+  min-height: 2.55rem;
+  gap: 0.16rem;
+  align-items: center;
+}
+
+.preset {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0.19rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.preset span {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 50%;
+}
+
+.preset:hover { border-color: var(--c-border-strong); }
+.preset[aria-pressed='true'] { border-color: var(--c-text-strong); }
+
+.error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--c-danger);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  .controls { column-gap: 0.65rem; }
+  .seedField { width: 7.75rem; }
+  .preset { width: 1.8rem; height: 1.8rem; }
+}
+
+@media (max-width: 360px) {
+  .controls { column-gap: 0.5rem; }
+  .seedField { width: 6.75rem; }
+  .dots { column-gap: 0.05rem; }
+  .preset { width: 1.6rem; height: 1.6rem; }
+}

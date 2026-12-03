@@ -1,0 +1,70 @@
+---
+id: simulate-color-blindness
+title: "simulate"
+sidebar_label: "simulate"
+seo_title: "simulate: Preview Color Blindness in JavaScript"
+description: "Preview how a CSS color may look under different forms of color vision deficiency. Use the simulated colors to review chart series and UI states."
+keywords:
+  - colore-js
+  - simulate color blindness javascript
+  - color vision deficiency
+  - deuteranopia simulation
+  - accessible charts
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# simulate
+
+`simulate` previews how a color might appear with color vision deficiency. Compare chart or UI colors under the same simulation to find pairs that may be hard to tell apart.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { simulate } from 'colore-js/fn';
+
+colore('#ef4444').simulate('protanopia').css(); // '#7a7a42'
+simulate('#ef4444', 'protanopia');              // '#7a7a42'
+```
+
+## Syntax
+
+```ts
+colore(color).simulate(type: ColorBlindnessType): Color
+simulate(color: ColorInput, type: ColorBlindnessType): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `color` | `ColorInput` | The original color. Its alpha carries through to the result. |
+| `type` | `ColorBlindnessType` | `'protanopia'`, `'protanomaly'`, `'deuteranopia'`, `'deuteranomaly'`, `'tritanopia'`, `'tritanomaly'`, `'achromatopsia'` or `'achromatomaly'`. |
+
+### Returns
+
+The method returns a `Color`. The function returns a CSS string, using hex when the result fits sRGB.
+
+### Throws
+
+A `ColorError` for invalid colors or an unsupported simulation type.
+
+## Compare red and green chart series
+
+```ts
+import { simulate } from 'colore-js/fn';
+
+simulate('#ef4444', 'deuteranopia'); // '#9a9a35'
+simulate('#10b981', 'deuteranopia'); // '#9b9b85'
+```
+
+These colors move closer in hue under the simulation. Add labels or change the line pattern when distinguishing the two series matters.
+
+## Related
+
+- [Accessible chart colors](/docs/guides/chart-colors) to build and check a dashboard palette
+- [categoricalColors](./categorical-colors) to generate distinct series colors
+- [audit](/docs/api/audit) to check named colors together

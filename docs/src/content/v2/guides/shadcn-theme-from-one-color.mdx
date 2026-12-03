@@ -1,0 +1,102 @@
+---
+id: shadcn-theme-from-one-color
+title: Generate a shadcn/ui theme from one color
+sidebar_label: shadcn/ui theme
+seo_title: Generate a shadcn/ui Theme from One Color
+description: Generate light and dark shadcn/ui colors from one brand hex. Replace the color tokens in globals.css and check contrast in the exported theme.
+keywords:
+  - colore-js
+  - shadcn theme generator
+  - shadcn custom colors
+  - shadcn globals.css
+  - shadcn light dark theme
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Generate a shadcn/ui theme from one color
+
+Your shadcn/ui app has a brand color, but the cards, buttons and dark theme still use the starter palette. Start with `#0f766e` and you get teal primary buttons with white text, tinted light surfaces, and a separate dark palette. Components can keep using the token names they already know.
+
+## Generate light and dark tokens
+
+Pass the brand to [`generateSystem`](../api/system/generate-system). Use the [`.toShadcnCss()` exporter](../api/system/system-to-tailwind-css) with `radius: false` to keep your app's existing corner radius. This guide uses a shadcn/ui project on Tailwind CSS v4 with CSS variables enabled.
+
+```js
+import { generateSystem } from 'colore-js';
+
+const css = generateSystem('#0f766e').toShadcnCss({ radius: false });
+console.log(css);
+```
+
+Here are the primary and page colors from the generated stylesheet. The rest of the output includes tokens for cards, muted surfaces, charts and more.
+
+```css
+:root {
+  --background: oklch(0.971 0.003 174.483);
+  --foreground: oklch(0.13 0.002 186.391);
+  --primary: oklch(0.511 0.086 186.391);
+  --primary-foreground: oklch(1 0 0);
+}
+
+.dark {
+  --background: oklch(0.129 0 0);
+  --foreground: oklch(0.97 0.003 186.391);
+  --primary: oklch(0.511 0.086 186.391);
+  --primary-foreground: oklch(1 0 0);
+}
+```
+
+## Put the colors in your app
+
+In `globals.css`, replace matching color declarations inside the existing `:root` and `.dark` blocks. If you need to add a block, use the generated declarations for that mode. Keep the Tailwind import, `@theme inline` aliases, radius and any custom variables. The aliases connect the underlying color tokens to utility classes. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
+
+For example, a primary button can use the two tokens as a pair. Once the CSS is loaded, it gets the theme's background and text in either mode.
+
+```html
+<button type="button" class="bg-primary text-primary-foreground">
+  Save changes
+</button>
+```
+
+The dark block applies when your theme switch adds `.dark` to an ancestor such as `<html>`. If your app already has a switch, check that it uses the same selector. [shadcn/ui dark mode](https://ui.shadcn.com/docs/dark-mode/next)
+
+If a primary action stays gray after you swap the tokens, inspect its classes. A fixed utility such as `bg-zinc-900` bypasses the primary token. Change that action to `bg-primary` and pair it with `text-primary-foreground` so both colors respond to your theme.
+
+## Export a checked stylesheet
+
+Save this as `generate-shadcn-theme.mjs`. [`auditCssVariables`](../api/audit/audit#css-custom-properties) reads the exported CSS. The script sends the check count to stderr and writes CSS to stdout, so you can save it to a separate file and review the changes before applying them.
+
+```js
+import { auditCssVariables, generateSystem } from 'colore-js';
+
+const css = generateSystem('#0f766e', { level: 'aa' }).toShadcnCss({ radius: false });
+const report = auditCssVariables(css, { level: 'aa' });
+
+console.error(`${report.checked} pairs checked, ${report.issues.length} issues`);
+if (!report.passed) {
+  throw new Error('The generated theme has contrast issues');
+}
+
+process.stdout.write(css + '\n');
+```
+
+```bash
+node generate-shadcn-theme.mjs > shadcn-colors.css
+```
+
+```text
+24 pairs checked, 0 issues
+```
+
+## What Colore checks for you
+
+The generator chooses foregrounds for the surfaces it creates. The shadcn/ui exporter checks those pairs again after rounding the values for CSS, and the audit checks recognized pairs in the resulting stylesheet. If you change a token or use a foreground on a different surface, check the pair your component actually renders.
+
+## Related
+
+- [Change the colors in an existing theme](../api/system/apply-theme-to-css)
+- [Generate Tailwind CSS v4 brand colors](./tailwind-v4-colors)
+- [Build dark mode colors that pass contrast](./dark-mode-colors)

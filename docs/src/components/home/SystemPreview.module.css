@@ -1,0 +1,814 @@
+@property --campaign-art-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-art-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-art-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-chart {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-chart-secondary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-tint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --campaign-scene-tint-edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.preview {
+  container-type: inline-size;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.0625rem;
+}
+
+.brandField,
+.brandInput,
+.modes,
+.periods {
+  display: flex;
+  align-items: center;
+}
+
+.brandField {
+  gap: 0.625rem;
+}
+
+.brandField > label {
+  color: var(--c-text);
+  font-size: 0.75rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.brandInput {
+  gap: 0.375rem;
+  padding: 0.1875rem 0.375rem 0.1875rem 0.1875rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+}
+
+.colorPicker {
+  position: relative;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.3125rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+  color: white;
+}
+
+.colorPicker svg {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 70%));
+}
+
+.colorPicker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.brandInput input[type='text'] {
+  width: 4.25rem;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font: 500 0.6875rem / 1 var(--home-font-mono);
+  letter-spacing: 0.03em;
+}
+
+.modes,
+.periods {
+  gap: 0.1875rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--c-border);
+  border-radius: 0.5rem;
+  background: var(--c-surface);
+}
+
+.preview button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.modes button,
+.periods button {
+  display: grid;
+  min-width: 1.8125rem;
+  height: 1.5rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3125rem;
+  background: transparent;
+  color: var(--c-muted);
+}
+
+.modes button[aria-pressed='true'],
+.modes button:hover {
+  background: var(--c-hover);
+  color: var(--c-text-strong);
+}
+
+.modes button {
+  display: inline-flex;
+  height: 1.625rem;
+  justify-content: center;
+  gap: 0.3125rem;
+  padding-inline: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 550;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-block: 0.625rem 0.75rem;
+}
+
+.presets button {
+  display: flex;
+  min-height: 2.125rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  padding-inline: 0.125rem;
+  border: 1px solid transparent;
+  border-radius: 0.4375rem;
+  background: color-mix(in oklab, var(--c-surface) 78%, transparent);
+  color: var(--c-muted);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.presets button:hover {
+  background: var(--c-surface);
+  color: var(--c-text);
+}
+
+.presets button[aria-pressed='true'] {
+  border-color: color-mix(in oklab, var(--c-border-strong), var(--swatch-color) 40%);
+  background: color-mix(in oklab, var(--c-raised) 82%, var(--swatch-color));
+  color: var(--c-text-strong);
+}
+
+.swatch {
+  width: 0.9rem;
+  height: 0.65rem;
+  flex: none;
+  border-radius: 0.1875rem;
+  background: linear-gradient(135deg, color-mix(in oklab, var(--swatch-color) 53%, #f4e4ee), var(--swatch-color) 70%);
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--campaign-art-light) 22%, var(--campaign-scene-edge));
+  border-radius: 1rem;
+  background: var(--campaign-scene-bg);
+  color: var(--campaign-scene-text);
+  box-shadow: 0 1.5rem 3rem -1.65rem rgb(0 0 0 / 83%);
+}
+
+.scene[data-blend-brand] {
+  transition-property:
+    --campaign-art-light, --campaign-art-ink, --campaign-art-deep,
+    --campaign-scene-bg, --campaign-scene-surface, --campaign-scene-edge,
+    --campaign-scene-primary, --campaign-scene-hover, --campaign-scene-chart,
+    --campaign-scene-chart-secondary, --campaign-scene-tint, --campaign-scene-tint-edge;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.2, 0.72, 0.22, 1);
+}
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 11.125rem;
+  align-items: end;
+  overflow: hidden;
+  padding: 1rem 1.125rem 1.1875rem;
+  background: radial-gradient(ellipse at 79% 22%, var(--campaign-art-ink), transparent 85%), var(--campaign-art-deep);
+  color: #fff;
+}
+
+.cover::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--campaign-art-deep) 74%, transparent), transparent 76%);
+  content: '';
+}
+
+.art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orbitFar,
+.orbitNear {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.orbitFar,
+.orbitNear {
+  --orbit-hi: color-mix(in oklab, var(--campaign-art-light) 77%, #fff4e8);
+  --orbit-low: color-mix(in oklab, var(--campaign-scene-primary) 62%, var(--campaign-art-ink));
+  width: 76%;
+  height: 110%;
+  transform: rotate(-41deg);
+  background:
+    repeating-radial-gradient(ellipse at 51% 52%, transparent 0 2px, rgb(255 255 255 / 9%) 3px, transparent 4px 6px),
+    conic-gradient(from 104deg at 51% 52%, var(--orbit-low) 4%, var(--campaign-art-light) 18%, var(--orbit-hi) 23%, var(--orbit-low) 34%, var(--campaign-art-deep) 53%, var(--orbit-low) 65%, var(--campaign-art-light) 78%, var(--campaign-art-deep) 95%);
+  mask-image: radial-gradient(ellipse at 51% 52%, transparent 0 38%, black 39% 67%, transparent 71%);
+}
+
+.orbitFar {
+  right: -12%;
+  top: -62%;
+  transform: rotate(-29deg);
+  opacity: 0.56;
+}
+
+.orbitNear {
+  right: -8%;
+  top: 13%;
+  transform: rotate(-38deg);
+}
+
+.ribbonLight {
+  position: absolute;
+  top: -62%;
+  right: 4%;
+  width: 36%;
+  height: 225%;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--campaign-art-light) 40%, white), transparent);
+  mask-image: radial-gradient(ellipse, black 6%, transparent 66%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.coverCopy {
+  position: relative;
+  width: fit-content;
+}
+
+.coverCopy p {
+  margin: 0 0 0.375rem;
+  color: color-mix(in oklab, var(--campaign-art-light), white 54%);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+}
+
+.cover .coverCopy h2 {
+  margin: 0 0 0.875rem;
+  color: inherit;
+  font-size: clamp(2.15rem, 8.9cqw, 3.4rem);
+  font-weight: 580;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.cover button.launch {
+  display: flex;
+  min-height: 2.0625rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.625rem 0.3rem 0.6875rem;
+  border: 1px solid color-mix(in oklab, var(--campaign-scene-primary) 75%, #fff);
+  border-radius: 0.4375rem;
+  background: var(--campaign-scene-primary);
+  color: var(--campaign-scene-on-primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  box-shadow: inset 0 1px rgb(255 255 255 / 13%), 0 0.1875rem 0.5rem rgb(0 0 0 / 12%);
+}
+
+.cover button.launch:hover {
+  background: var(--campaign-scene-hover);
+}
+
+.cover button.launch[aria-disabled='true'] {
+  border-color: color-mix(in oklab, var(--campaign-art-light) 48%, transparent);
+  background: color-mix(in oklab, var(--campaign-art-deep) 68%, transparent);
+  color: white;
+  cursor: default;
+}
+
+.performance {
+  padding: 0.75rem 1.125rem 0.8125rem;
+  background:
+    linear-gradient(120deg, color-mix(in oklab, var(--campaign-scene-tint) 58%, var(--campaign-scene-bg)), transparent 74%),
+    var(--campaign-scene-bg);
+}
+
+.performanceHeading {
+  display: flex;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.1875rem;
+}
+
+.performance .performanceHeading h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.periods {
+  border-color: var(--campaign-scene-edge);
+  background: var(--campaign-scene-surface);
+}
+
+.periods button {
+  height: 1.25rem;
+  border: 1px solid transparent;
+  color: var(--campaign-scene-muted);
+  font-size: 0.6875rem;
+}
+
+.periods button[aria-pressed='true'],
+.periods button:hover {
+  border-color: var(--campaign-scene-tint-edge);
+  background: var(--campaign-scene-tint);
+  color: var(--campaign-scene-on-tint);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 1fr) minmax(0, 3.1fr);
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.metricsDetail {
+  display: grid;
+  gap: 0.1875rem;
+  padding-block: 0.125rem;
+  color: var(--campaign-scene-muted);
+  font-size: 0.6875rem;
+}
+
+.metricsDetail strong {
+  color: var(--campaign-scene-text);
+  font-size: clamp(1.375rem, 5.2cqw, 1.8125rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+}
+
+.seriesName {
+  margin-top: 0.125rem;
+  color: var(--campaign-scene-chart);
+}
+
+.chart {
+  min-width: 0;
+  color: var(--campaign-scene-chart);
+}
+
+.chartPlot {
+  position: relative;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: clamp(3.4375rem, 15cqw, 4.1875rem);
+  overflow: visible;
+}
+
+.chartLine,
+.chartGrid,
+.chartGuide {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.chartGrid {
+  stroke: color-mix(in oklab, var(--campaign-scene-primary) 20%, var(--campaign-scene-edge));
+  stroke-width: 0.75;
+}
+
+.chartLine {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.chartGuide {
+  stroke: currentColor;
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+
+.chartEnd {
+  fill: currentColor;
+  stroke: var(--campaign-scene-bg);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chartScrubber {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+}
+
+.chartPlot:has(.chartScrubber:focus-visible) {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--scene-focus);
+  outline-offset: 3px;
+}
+
+.chartReadout {
+  position: absolute;
+  top: 0;
+  left: clamp(3.5rem, var(--plot-x), calc(100% - 3.5rem));
+  transform: translateX(-50%);
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--campaign-scene-tint-edge);
+  border-radius: 0.3125rem;
+  background: var(--campaign-scene-surface);
+  color: var(--campaign-scene-text);
+  font-size: 0.625rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chartLabels {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 0.125rem;
+  color: var(--campaign-scene-muted);
+  font-size: 0.6875rem;
+}
+
+.breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.875rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--campaign-scene-edge) 84%, var(--campaign-scene-chart));
+}
+
+.breakdown h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.breakdownHeading {
+  display: flex;
+  min-height: 1.125rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+}
+
+.preview .allChannels,
+.preview .plotOrders {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--campaign-scene-chart);
+  font-size: 0.6875rem;
+  text-align: start;
+}
+
+.preview .allChannels[aria-pressed='true'] {
+  color: var(--campaign-scene-muted);
+}
+
+.preview :is(.allChannels, .plotOrders):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+.channelBar {
+  display: flex;
+  height: 0.375rem;
+  overflow: hidden;
+  gap: 0.125rem;
+  margin-block: 0.4375rem 0.375rem;
+  border-radius: 0.375rem;
+}
+
+.channels [data-channel='direct'] { --channel-color: var(--campaign-scene-chart); }
+.channels [data-channel='email'] { --channel-color: var(--campaign-scene-chart-secondary); }
+.channels [data-channel='social'] { --channel-color: color-mix(in oklab, var(--campaign-scene-chart), var(--campaign-scene-bg) 40%); }
+
+.channelBar span {
+  background: var(--channel-color);
+  transition: opacity 150ms ease;
+}
+
+.channelBar [data-muted='true'] {
+  opacity: 0.35;
+}
+
+.channelButtons {
+  display: grid;
+  gap: 0.0625rem;
+}
+
+.channelButtons button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.19rem 0.28rem;
+  border: 1px solid transparent;
+  border-radius: 0.3125rem;
+  background: transparent;
+  color: var(--campaign-scene-muted);
+  font-size: 0.6875rem;
+  text-align: start;
+}
+
+.channelButtons button::before {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--channel-color);
+  content: '';
+}
+
+.channelButtons button strong {
+  color: var(--campaign-scene-text);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+.channelButtons button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--campaign-scene-tint-edge);
+  background: var(--campaign-scene-tint);
+  color: var(--campaign-scene-on-tint);
+}
+
+.conversions {
+  padding: 0.0625rem 0 0 0.875rem;
+  border-left: 1px solid var(--campaign-scene-edge);
+}
+
+.conversionStat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.625rem 0.5rem;
+}
+
+.conversionStat > div {
+  display: grid;
+  gap: 0.1875rem;
+}
+
+.conversionStat strong {
+  font-size: 1.125rem;
+  font-weight: 630;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.conversionStat div span {
+  color: var(--campaign-scene-muted);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.conversionRing {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--campaign-scene-chart) var(--conversion-fill), color-mix(in oklab, var(--campaign-scene-chart) 27%, var(--campaign-scene-bg)) 0);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 0.3125rem), black calc(100% - 0.25rem));
+}
+
+.preview :focus-visible {
+  outline: 2px solid var(--scene-focus, var(--c-link));
+  outline-offset: 2px;
+}
+
+.colorPicker:has(input:focus-visible) {
+  outline: 2px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.previewFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.125rem 0;
+  color: var(--c-muted);
+  font-size: 0.6875rem;
+}
+
+.previewFoot a {
+  display: flex;
+  min-height: 1.5rem;
+  align-items: center;
+  gap: 0.1875rem;
+  color: var(--c-text);
+}
+
+.previewFoot a:hover {
+  color: var(--c-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.previewFoot > span {
+  align-content: center;
+}
+
+@container (max-width: 365px) {
+  .toolbar { gap: 0.5rem; }
+  .brandField { gap: 0.375rem; }
+  .modes button { padding-inline: 0.375rem; }
+
+  .cover,
+  .performance {
+    padding-inline: 0.75rem;
+  }
+
+  .presets button {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.3125rem 0.0625rem;
+    font-size: 0.625rem;
+  }
+
+  .cover {
+    min-height: 9.5rem;
+  }
+
+  .metrics {
+    gap: 0.375rem;
+  }
+
+  .breakdown {
+    gap: 0.5rem;
+  }
+
+  .conversions {
+    padding-left: 0.5rem;
+  }
+
+  .allChannels span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 330px) {
+  .brandField > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-width: 300px) {
+  .presets {
+    grid-template-columns: 1.28fr repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .brandInput input[type='text'] {
+    min-height: 2.125rem;
+    width: calc(7ch + 0.5rem);
+    font-size: 1rem;
+  }
+
+  .colorPicker {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .presets button {
+    min-height: 2.75rem;
+  }
+
+  .modes button,
+  .periods button {
+    height: 2rem;
+    min-width: 2.125rem;
+  }
+
+  .cover button.launch {
+    min-height: 2.75rem;
+  }
+
+  .channelButtons button {
+    min-height: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene[data-blend-brand],
+  .presets button,
+  .channelBar span {
+    transition: none;
+  }
+}

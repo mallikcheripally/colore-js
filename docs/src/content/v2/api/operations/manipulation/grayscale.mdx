@@ -1,0 +1,71 @@
+---
+id: grayscale
+title: grayscale
+sidebar_label: grayscale
+seo_title: "grayscale: Convert a Color to Gray in JavaScript"
+description: "Convert any supported CSS color to gray in JavaScript. Colore removes OKLCH chroma while preserving lightness and opacity for a matching neutral."
+keywords:
+  - colore-js
+  - grayscale color javascript
+  - hex color to grayscale
+  - oklch grayscale
+  - remove color chroma
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# grayscale
+
+`grayscale` turns a color into a neutral gray at the same OKLCH lightness. It keeps the color’s opacity, which is handy when the original is a translucent overlay.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { grayscale } from 'colore-js/fn';
+
+colore('#0f766e').grayscale().css(); // '#666666'
+grayscale('#0f766e'); // '#666666'
+```
+
+## Syntax
+
+```ts
+colore(color).grayscale(): Color
+grayscale(color: ColorInput): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+
+### Returns
+
+The method returns a new `Color`. The standalone function returns the gray as a CSS string. With ordinary sRGB colors, the result is hex.
+
+### Throws
+
+A `ColorError` if the input is an invalid color.
+
+## Make a transparent overlay neutral
+
+Use the same lightness and opacity on a neutral overlay. The last two digits of the hex result encode the original alpha rounded to one byte.
+
+```ts
+import { grayscale } from 'colore-js/fn';
+
+grayscale('#2563eb80'); // '#70707080'
+grayscale('rgb(37 99 235 / 25%)'); // '#70707040'
+```
+
+For an accent that still has some color, use `desaturate` with a percentage below `100`.
+
+## Related
+
+- [desaturate](./desaturate) to keep some chroma
+- [setAlpha](./set-alpha) to change the opacity
+- [Color spaces and ranges](../../../concepts/color-spaces-and-ranges) for OKLCH units

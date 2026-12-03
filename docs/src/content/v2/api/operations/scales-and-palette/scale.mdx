@@ -1,0 +1,72 @@
+---
+id: scale
+title: "scale"
+sidebar_label: "scale"
+seo_title: "scale: Build a Color Scale for Data and Gradients"
+description: "Build a stepped color scale between two colors in JavaScript. Choose the number of stops and the color space to use for the colors between them."
+keywords:
+  - colore-js
+  - color scale javascript
+  - color gradient stops
+  - sequential color scale
+  - oklab interpolation
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# scale
+
+`scale` builds a color scale between two endpoints. Use it for a stepped gradient or ordered data. The default OKLab interpolation gives you stops spaced evenly along the path in that space.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { scale } from 'colore-js/fn';
+
+colore('#ef4444').scale('#3b82f6', { steps: 3 }).map((color) => color.css());
+scale('#ef4444', '#3b82f6', { steps: 3 });
+// ['#ef4444', '#a775a5', '#3b82f6'] from either line
+```
+
+## Syntax
+
+```ts
+colore(from).scale(to: ColorInput | Color, options?: ScaleOptions): Color[]
+scale(from: ColorInput, to: ColorInput, options?: ScaleOptions): string[]
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `from`, `to` | `ColorInput` | Start and end colors. The method can take a `Color`. |
+| `options.steps` | `number` | The number of output colors, including endpoints. Defaults to 5. |
+| `options.space` | `InterpolationColorSpace` | `'oklab'` by default. Also accepts `'oklch'`, `'srgb'`, `'p3'`, `'hsl'`, `'lab'` and `'lch'`. |
+
+### Returns
+
+The method returns `Color[]`. The function returns CSS strings, including Display P3 or OKLCH when a color falls outside sRGB.
+
+### Throws
+
+A `ColorError` for an invalid color, unsupported space, unknown option, or step count under two or with a fractional part.
+
+## Create seven stops for an ordered chart
+
+```ts
+import { scale } from 'colore-js/fn';
+
+scale('#ef4444', '#3b82f6', { steps: 7 });
+// ['#ef4444', '#d85c69', '#c16b88', '#a775a5', '#8b7cc0', '#6a80db', '#3b82f6']
+```
+
+<ColorSwatches variant="strip" colors={['#ef4444','#d85c69','#c16b88','#a775a5','#8b7cc0','#6a80db','#3b82f6']} />
+
+## Related
+
+- [interpolate](./interpolate) to sample at one position
+- [palette](./palette) for shades from one base
+- [Chart colors](/docs/guides/chart-colors) for distinct series in unordered charts

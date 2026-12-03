@@ -1,0 +1,115 @@
+---
+id: adjust-css-variables
+title: adjustCssVariables
+sidebar_label: adjustCssVariables
+seo_title: "adjustCssVariables: Tune CSS Theme Colors in OKLCH"
+description: Make a CSS theme warmer, softer or darker by shifting OKLCH lightness, chroma or hue for chosen tokens and modes. Works with shadcn/ui and Tailwind.
+keywords:
+  - colore-js
+  - adjustCssVariables
+  - adjust CSS variables
+  - OKLCH theme
+  - warmer theme colors
+  - shadcn theme colors
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# adjustCssVariables
+
+`adjustCssVariables` changes how a theme feels without rebuilding it. Pick the tokens (surfaces, borders, the brand), pick a mode, and move their lightness, chroma or hue in OKLCH. Every other value in the file stays exactly as it was.
+
+## Example
+
+Warm and lift the dark-mode surfaces:
+
+```ts
+import { adjustCssVariables } from 'colore-js';
+
+const css = `:root {
+  --surface: oklch(0.94 0 0);
+  --brand: #0f766e;
+}
+.dark {
+  --surface: oklch(0.2 0 0);
+}`;
+
+const result = adjustCssVariables(css, {
+  groups: ['surfaces'],
+  modes: ['dark'],
+  lightness: '+0.03',
+  chroma: 0.015,
+  hue: 65,
+});
+
+console.log(result.css);
+```
+
+```css
+:root {
+  --surface: oklch(0.94 0 0);
+  --brand: #0f766e;
+}
+.dark {
+  --surface: oklch(0.23 0.015 65);
+}
+```
+
+## Syntax
+
+```ts
+adjustCssVariables(css: string, options: AdjustThemeOptions): ThemeEditResult
+```
+
+### Options
+
+Choose at least one group or token, and at least one channel.
+
+| Option | Type | Description |
+| --- | --- | --- |
+| **`groups`** | `ThemeGroup[]` | The [token groups](#token-groups) to change. |
+| **`tokens`** | `string[]` | Token names, with or without `--`. Combined with `groups`. |
+| **`modes`** | `ThemeMode[]` | The modes to change. Defaults to `['light', 'dark']`. |
+| **`lightness`** | `ChannelChange` | OKLCH lightness, kept between `0` and `1`. |
+| **`chroma`** | `ChannelChange` | OKLCH chroma, kept at `0` or above. |
+| **`hue`** | `ChannelChange` | OKLCH hue in degrees, wrapped around the color wheel. |
+
+A `ChannelChange` is a number to set the channel (`0.015`), a signed string to add or subtract (`'+0.03'`, `'-10'`), or `'x'` and a factor to scale it (`'x0.8'`). Grays have no hue, so give them some chroma when you tint them.
+
+Results stay in the gamut the color started in, sRGB or Display P3.
+
+### Returns
+
+A `ThemeEditResult` with the updated `css` and the list of `changes`, the same shape as [`applyThemeToCss`](./apply-theme-to-css#returns).
+
+## Token groups
+
+| Group | Typical tokens |
+| --- | --- |
+| **`surfaces`** | `background`, `card`, `popover`, `muted`, `secondary`, `sidebar` |
+| **`text`** | `foreground`, `muted-foreground` and every other `-foreground` |
+| **`brand`** | `primary`, `ring`, `sidebar-primary` |
+| **`accent`** | `accent` |
+| **`borders`** | `border`, `input` |
+| **`status`** | `destructive`, `success`, `warning` |
+| **`charts`** | `chart-1` to `chart-5` |
+| **`other`** | Anything else |
+
+## Recipes
+
+| Request | Options |
+| --- | --- |
+| Warmer neutrals | `{ groups: ['surfaces', 'borders'], hue: 70, chroma: 0.008 }` |
+| Calmer accent | `{ groups: ['accent'], chroma: 'x0.6' }` |
+| Darker buttons in light mode | `{ tokens: ['primary'], modes: ['light'], lightness: '-0.04' }` |
+| Softer dark mode | `{ groups: ['surfaces'], modes: ['dark'], lightness: '+0.03' }` |
+
+An adjustment can lower contrast. Check the result with [`auditCssVariables`](../audit/audit#css-custom-properties) and repair it with `fixCssVariables`, or use `colore adjust` from the [CLI](../../agents), which repairs and audits for you.
+
+## Related
+
+- [applyThemeToCss](./apply-theme-to-css)
+- [inspectCssTheme](./inspect-css-theme)
+- [setOklch](../operations/manipulation/set-oklch)

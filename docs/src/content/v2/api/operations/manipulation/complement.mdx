@@ -1,0 +1,73 @@
+---
+id: complement
+title: complement
+sidebar_label: complement
+seo_title: "complement: Find a Color's Complementary Color"
+description: "Find a color’s complement in JavaScript by rotating its OKLCH hue by 180 degrees. Colore reduces chroma when needed to keep the result in gamut."
+keywords:
+  - colore-js
+  - complementary color javascript
+  - find opposite hue
+  - hex complementary color
+  - oklch complement
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# complement
+
+`complement` finds the hue opposite a color on the OKLCH wheel. It keeps lightness and fits chroma to the source gamut for an sRGB or Display P3 input.
+
+## Example
+
+```ts
+import { colore } from 'colore-js';
+import { complement } from 'colore-js/fn';
+
+colore('#7c3aed').complement().css(); // '#707600'
+complement('#7c3aed'); // '#707600'
+```
+
+## Syntax
+
+```ts
+colore(color).complement(): Color
+complement(color: ColorInput): string
+```
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| **`color`** | `ColorInput` | Any supported CSS color, tagged color object, `Color` instance or packed RGB number. |
+
+### Returns
+
+The method returns a new `Color`. The function returns a CSS string. A partner may fit sRGB even when the input was written in Display P3.
+
+### Throws
+
+A `ColorError` if the input color is invalid.
+
+## Find a partner for a brand color
+
+Start with a brand hue and use its opposite as a candidate accent. A color wheel pairing can give you a palette direction. Check the accent against the background where it will appear.
+
+```ts
+import { colore } from 'colore-js';
+
+const blue = colore('blue');
+blue.complement().css(); // '#6e5000'
+blue.complement().isInGamut('srgb'); // true
+blue.adjustHue(180).isInGamut('srgb'); // false
+```
+
+`adjustHue(180)` keeps the original chroma through the rotation. Use it if you want to keep that chroma and choose an output gamut later.
+
+## Related
+
+- [adjustHue](./adjust-hue) for an unfitted rotation
+- [triadic](../harmony/triadic) for three hues spaced evenly
+- [Gamut and CSS output](../../../concepts/gamut-and-css-output) to choose a display format

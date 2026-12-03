@@ -1,41 +1,27 @@
-# Website
+# Colore documentation
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+The site uses the Next.js App Router and exports plain files to `out/`. Cloudflare Workers serves that directory as static assets and applies the generated `_redirects` and `_headers` files.
 
-### Installation
+## Local development
 
-```
-$ yarn
-```
-
-### Local Development
-
-```
-$ yarn start
+```sh
+cd docs
+corepack yarn install --immutable
+corepack yarn dev
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Use Node.js 22 locally to match the Cloudflare build (`.node-version`). Corepack selects the Yarn release pinned in `package.json`. The development command builds the search indexes from MDX before starting Next. To refresh them after a content edit, run `corepack yarn node scripts/build-search.mjs --dev`.
 
-### Build
+To preview the production site with its generated search index and Markdown exports, run `corepack yarn build` and serve `out/` with a static host that supports extensionless HTML URLs. For example, run `corepack yarn dlx serve out`.
 
-```
-$ yarn build
-```
+## Deploy
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+`wrangler.jsonc` configures the site. In the Cloudflare dashboard, connect the repository in Workers Builds with the root directory `docs` and the build command `yarn build`; the default deploy command `npx wrangler deploy` uploads `out/`. The Worker name in the dashboard must match `name` in `wrangler.jsonc`. A missing URL returns `404.html` with status 404.
 
-### Deployment
+## Content and UI
 
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+- Edit current pages in `src/content/v2/`. The v1.4.4 docs use the frozen snapshot in `src/content/1.4.3/`.
+- Define the documentation order in `src/content/sidebars.json` and the version labels and URL prefixes in `src/content/versions.json`.
+- The docs route compiles Markdown and MDX at build time. Theme tokens live in `src/app/globals.css`. The site header, search, homepage demo, and docs UI each keep their own component styles.
+- After static export, the build scripts generate the Markdown endpoints, sitemap, legacy redirects, and per-version search indexes. To check the export, run `yarn test:docs:links` from the repository root.
+- To regenerate the homepage system demos, run `yarn build` from the repository root, followed by `node docs/scripts/hero-data.mjs`.

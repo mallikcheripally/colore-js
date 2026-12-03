@@ -1,0 +1,24 @@
+{
+    "id": "lgc025-pre-change-wcag-light-2026-07-12",
+    "purpose": "Same-machine release gate for the pre-LGC-025 default hue path",
+    "portable": false,
+    "environment": {
+        "platform": "darwin",
+        "arch": "arm64",
+        "cpuModel": "Apple M4 Pro",
+        "nodeMajor": 24
+    },
+    "scenario": {
+        "foreground": "#94a3b8",
+        "background": "#f8fafc",
+        "options": {
+            "direction": "darken"
+        }
+    },
+    "metricsMs": {
+        "median": 0.00515,
+        "p95": 0.00965
+    },
+    "maximumRegression": 0.1,
+    "evidence": "Captured from the built pre-change implementation on this workstation before LGC-025 implementation. Rebaseline only from that implementation on matching hardware."
+}
