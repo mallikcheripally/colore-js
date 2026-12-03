@@ -65,7 +65,7 @@ The results differ, and that's the second difference. tinycolor2 does most of it
 | tinycolor2 | Colore | Result |
 | --- | --- | --- |
 | `tinycolor(x).isValid()` | `isValidColor(x)` | Same for formats tinycolor2 reads. Colore also reads OKLCH, Lab, `color()` and `color-mix()`. |
-| `.toHexString()` | `toHex(x)` | Same |
+| `.toHexString()` | `toHex(x)` | Same for opaque colors. With alpha, Colore returns 8 digits, `#2563eb80`, where tinycolor2 drops the alpha. |
 | `.toRgbString()` | `toRgb(x)` | Same values, written `rgb(37 99 235)` instead of `rgb(37, 99, 235)` |
 | `.toHslString()` | `toHsl(x)` | Same values, written `hsl(221 83% 53%)` |
 | `.setAlpha(0.5)` | `setAlpha(x, 0.5)` | Same color. Colore returns `#2563eb80`. |
@@ -80,7 +80,7 @@ The results differ, and that's the second difference. tinycolor2 does most of it
 | `.greyscale()` | `grayscale(x)` | Different. Colore keeps the color's perceived lightness: `#707070` for `#2563eb`, where tinycolor2 gives `#888888`. |
 | `.complement()` | `complement(x)` | Different, OKLCH hue: `#906900` for `#2563eb`, where tinycolor2 gives `#ebad25` |
 | `.triad()` | `triadic(x)` | Different, OKLCH hue |
-| `tinycolor.mix(a, b, 50)` | `mix(a, b, 0.5)` | Close. Colore mixes in OKLab and takes 0 to 1. |
+| `tinycolor.mix(a, b, 50)` | `mix(a, b, 0.5)` | Different. tinycolor2 mixes sRGB values and Colore mixes in OKLab, so `#2563eb` and `#facc15` give `#909880` and `#90a3ad`. Pass `'srgb'` as the fourth argument to get tinycolor2's result. Colore takes 0 to 1. |
 | `.analogous()`, `.tetrad()`, `.splitcomplement()`, `.monochromatic()` | None in 2.0 | For shades of one color, use [`palette`](../api/operations/scales-and-palette/palette). |
 
 All the Colore names in the middle column are exports of `colore-js/fn` except `isDark` and `isLight`, which are methods on the `Color` class.
@@ -119,7 +119,7 @@ Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)`
 
 ## When to stay on tinycolor2
 
-If you only read hex and RGB strings and lighten or darken them, tinycolor2 is smaller. Its whole package is 5.4 kB gzipped ([bundlephobia](https://bundlephobia.com/package/tinycolor2@1.6.0)). One Colore function from `colore-js/fn` is about 10 KiB gzipped and the `Color` class about 18 KiB, measured with Rollup and Terser ([details](../advanced/performance-and-bundling)).
+If you only read hex and RGB strings and lighten or darken them, tinycolor2 is smaller. Its whole package is 5.4 kB gzipped ([bundlephobia](https://bundlephobia.com/package/tinycolor2@1.6.0)). `toHex` alone from `colore-js/fn` is about 10 KiB gzipped, because it brings the parser with it, and the `Color` class is about 18 KiB, measured with Rollup and Terser ([details](../advanced/performance-and-bundling)).
 
 If designers signed off on colors that tinycolor2 calculated, switching changes them. Generate both sets and compare before you replace stored values.
 

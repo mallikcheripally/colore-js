@@ -3,7 +3,7 @@ id: chroma-js
 slug: comparison/chroma-js
 title: "Colore and chroma.js compared"
 sidebar_label: "Chroma.js"
-seo_title: "Chroma.js Alternative: Colore Compared on OKLCH, Contrast and Themes"
+seo_title: "Chroma.js Alternative with OKLCH, Contrast and Themes"
 description: "Run the same five tasks in chroma.js and Colore. See how each handles OKLCH and Display P3 colors, contrast and themes, and when chroma.js is the better pick."
 keywords:
   - chroma.js alternative
@@ -48,6 +48,7 @@ import { colore } from 'colore-js';
 
 const green = colore('oklch(72.3% 0.219 149.579)');
 green.isInGamut('srgb');      // false
+green.oklch();                // 'oklch(0.72300 0.21900 149.58)'
 green.toString();             // 'color(display-p3 0.30873 0.77475 0.37431)'
 green.hex();                  // '#00c950', clipped
 green.toGamut('srgb').hex();  // '#00c950', gamut-mapped
@@ -136,7 +137,7 @@ Pick chroma.js for data visualization that maps numbers to colors: scales with d
 
 Pick Colore when your colors come from modern CSS, such as Tailwind CSS v4 or shadcn/ui themes, or when you need contrast repair or generated themes.
 
-On size, chroma.js is 16.7 kB gzipped as a whole package ([bundlephobia](https://bundlephobia.com/package/chroma-js@3.3.0)). One Colore function from `colore-js/fn` is about 10 KiB gzipped, the `Color` class about 18 KiB and `generateSystem` about 33 KiB ([measurements](../advanced/performance-and-bundling)).
+On size, chroma.js is 16.7 kB gzipped as a whole package ([bundlephobia](https://bundlephobia.com/package/chroma-js@3.3.0)). `toHex` alone from `colore-js/fn` is about 10 KiB gzipped, the `Color` class about 18 KiB and `generateSystem` about 33 KiB ([measurements](../advanced/performance-and-bundling)).
 
 ## Related
 
