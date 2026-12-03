@@ -1,0 +1,66 @@
+name: IndexNow
+
+# After a docs change on main is live on colorejs.dev, tell IndexNow which pages changed.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in the sitemap'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          package-manager-cache: false
+          node-version: 24
+
+      - name: Install docs dependencies
+        run: corepack enable && yarn install --immutable
+
+      - name: Wait for Cloudflare to deploy this commit
+        run: |
+          for attempt in $(seq 1 60); do
+            if [ "$(curl -fsS https://colorejs.dev/build.txt 2>/dev/null)" = "$GITHUB_SHA" ]; then
+              echo "colorejs.dev is serving $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::warning::colorejs.dev/build.txt never showed $GITHUB_SHA after 15 minutes. Submitting anyway."
+
+      - name: Submit changed pages
+        env:
+          SUBMIT_ALL: ${{ inputs.all }}
+          BASE: ${{ github.event.before || 'HEAD~1' }}
+        run: |
+          if [ "$SUBMIT_ALL" = "true" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            node scripts/indexnow.mjs "$BASE" "$GITHUB_SHA"
+          fi

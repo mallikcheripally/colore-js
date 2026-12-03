@@ -155,4 +155,8 @@ const sitemap = ['/', '/playground', '/palette', ...liveRoutes].sort()
 await writeFile(exportFile('/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`,
 );
+// Workers Builds sets WORKERS_CI_COMMIT_SHA. The IndexNow workflow waits for this file to show its commit.
+if (process.env.WORKERS_CI_COMMIT_SHA) {
+  await writeFile(exportFile('/build.txt'), `${process.env.WORKERS_CI_COMMIT_SHA}\n`);
+}
 console.log(`Exported ${ordered.length} Markdown pages and ${redirects.length} redirects`);
