@@ -94,7 +94,7 @@ tinycolor.mostReadable('#3b82f6', ['#000000', '#ffffff']).toHexString(); // '#00
 bestTextColor('#3b82f6');                                                // '#ffffff'
 ```
 
-Across a grid of 4,096 background colors (16 levels per RGB channel), they picked differently between black and white on 1,151, about 28%. If your project must meet WCAG 2, compare the WCAG ratios yourself with `contrastRatio`, or check the pick with `isReadable` and repair it with [`ensureContrast`](../api/intelligence/ensure-contrast).
+Across a grid of 4,096 background colors (16 levels per RGB channel), they picked differently between black and white on 1,151, about 28%. If your project must meet WCAG 2, compare the WCAG ratios yourself with `contrastRatio`, or check the pick with `isReadable` and repair it with [`ensureContrast`](../api/intelligence/ensure-contrast). [Black or white text](../guides/black-or-white-text) compares the two methods on every Tailwind 500 shade.
 
 ### isDark uses a different cutoff
 
@@ -102,7 +102,7 @@ tinycolor2 calls a color dark when its perceived brightness is under 128 out of 
 
 ## What changes when you lighten and darken
 
-tinycolor2 adds points of HSL lightness. HSL lightness doesn't match what you see, so a lightened yellow drifts toward green and loses its strength. Colore moves OKLCH lightness and keeps the hue and chroma.
+tinycolor2 adds points of HSL lightness. HSL lightness doesn't match what you see, so a lightened yellow drifts toward green and loses its strength. Colore moves OKLCH lightness and keeps the hue and chroma while the result fits in sRGB.
 
 ```js
 tinycolor('#eab308').lighten(20).toHexString(); // '#fad45e'
@@ -115,7 +115,7 @@ In OKLCH terms, the start color has hue 86.0 and chroma 0.162. tinycolor2's resu
 
 The same amount moves the color a different distance in each library, so don't copy the numbers across. Pick new amounts by eye, or replace hand-picked hover colors with [`generateStates`](../api/system/states).
 
-Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)` returns `oklch(0.63619 0.16167 86.05)`, because the darker yellow at that chroma doesn't fit in hex. Current browsers render it. When you need hex, call `.hex()` on the `Color` class or [`toHex`](../api/operations/output/to-hex), and expect that color to shift a little, since hex can't hold all of it. See [Gamut and CSS output](../concepts/gamut-and-css-output).
+Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)` returns `oklch(0.63619 0.16167 86.05)`, because the darker yellow at that chroma doesn't fit in hex. Current browsers render it. When you need hex, call `.hex()` on the `Color` class or [`toHex`](../api/operations/output/to-hex), Hex can't hold this color, so it lands at `#b68100`, with hue 79.6 instead of 86.0. `.toGamut('srgb').hex()` gives `#b38200` (hue 81.9), which is closer. See [Gamut and CSS output](../concepts/gamut-and-css-output).
 
 ## When to stay on tinycolor2
 

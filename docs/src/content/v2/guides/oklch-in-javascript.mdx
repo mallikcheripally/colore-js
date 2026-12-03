@@ -102,7 +102,7 @@ console.log(css);
 
 ## Convert OKLCH back to hex
 
-Use [toHex](/docs/api/operations/output/to-hex) when a design token, email template or older tool needs hex. Colors inside sRGB convert exactly. The accent from the mix above is outside sRGB, so hex can't hold it. You can clip it, which is what `toHex` does, or map it into sRGB with [toGamut](/docs/api/color-class/utility-methods) first, which keeps its lightness and hue closer and gives up some chroma.
+Use [toHex](/docs/api/operations/output/to-hex) when a design token, email template or older tool needs hex. Colors inside sRGB convert without clipping. The accent from the mix above is outside sRGB, so hex can't hold it. You can clip it, which is what `toHex` does, or map it into sRGB with [toGamut](/docs/api/color-class/utility-methods) first, which keeps its lightness and hue closer and gives up some chroma.
 
 ```ts
 import { colore } from 'colore-js';

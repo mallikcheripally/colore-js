@@ -80,7 +80,7 @@ See [Gamut and CSS output](../../../concepts/gamut-and-css-output) for when each
 
 ## Lightening in RGB or HSL instead
 
-Two hand-written approaches are common. One adds the same amount to each RGB channel. The other converts to HSL and raises its lightness, which is what tinycolor2 and many Sass-era snippets do. Neither keeps the hue you see, and yellows show it most. Here is `#eab308` lightened by 20% three ways:
+Two hand-written approaches are common. One adds the same amount to each RGB channel. The other converts to HSL and raises its lightness, which is what tinycolor2 and Sass's `lighten()` do. The same number means a different step in each. Here is `#eab308` with 20 passed to each:
 
 ```js
 // Add 51 (20% of 255) to each RGB channel
@@ -94,7 +94,7 @@ lighten('#eab308', 20); // '#f8c02a'
 
 <ColorSwatches colors={['#eab308', '#ffe63b', '#fad45e', '#f8c02a']} labels={['Start', 'RGB', 'HSL', 'lighten']} />
 
-Measured in OKLCH, the start color has hue 86.0. The RGB version moves to 100.5, toward green, and the HSL version to 91.3 with less chroma. `lighten` keeps hue 85.8 and the original chroma. The [tinycolor2 comparison](/docs/comparison/tinycolor2) lists the other methods that change when you switch.
+Measured in OKLCH, the start color has lightness 0.795, hue 86.0 and chroma 0.162. The RGB version jumps to 0.918 and its hue moves to 100.5, toward green. The HSL version reaches 0.881, at hue 91.3 with chroma 0.141. `lighten` moves 20% of the way to white, to 0.836, and keeps hue 85.8 and chroma 0.162. HSL steps also depend on the hue: tinycolor2's `lighten(20)` raises OKLCH lightness by 0.09 on this yellow and by 0.23 on violet-500. The [tinycolor2 comparison](/docs/comparison/tinycolor2) lists the other methods that change when you switch.
 
 ## Related
 

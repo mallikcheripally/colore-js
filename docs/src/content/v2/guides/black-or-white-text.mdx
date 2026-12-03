@@ -35,7 +35,7 @@ npm install colore-js
 yarn add colore-js
 ```
 
-Which answer is right depends on the contrast method you follow, and on mid-tone colors the common methods disagree. Tailwind's blue-500 above is the best-known case.
+Which answer is right depends on the contrast method you follow, and on mid-tone colors the common methods disagree. Tailwind's blue-500 above is one of them.
 
 ## Three ways to choose
 
@@ -65,9 +65,17 @@ function textColorByWcag(background) {
 }
 ```
 
+Black and white have equal WCAG 2 ratios on a color with a relative luminance of about 0.179. Colore's `isDark()` uses that cutoff, so this one line gives the same answer except for colors right at the crossover:
+
+```ts
+import { colore } from 'colore-js';
+
+colore('#3b82f6').isDark() ? '#ffffff' : '#000000'; // '#000000'
+```
+
 ### APCA
 
-APCA is a newer contrast method, developed as a possible replacement for the WCAG 2 formula. It isn't part of a published WCAG standard yet. `bestTextColor` uses it.
+APCA is a newer contrast method, developed as a possible replacement for the WCAG 2 formula. It isn't part of WCAG 2, which is the version audits and accessibility laws refer to. `bestTextColor` uses it.
 
 ```ts
 import { bestTextColor } from 'colore-js/fn';
@@ -77,7 +85,7 @@ bestTextColor('#3b82f6'); // '#ffffff'
 
 ## Where they disagree
 
-These are Tailwind CSS 3's 500 shades. The last two columns are the WCAG 2 ratios of white and black text on each one.
+These are Tailwind CSS 3's 500 shades. Slate stands in for the five grays, which all pick white. The last two columns are the WCAG 2 ratios of white and black text on each one.
 
 | Color | Background | Brightness | WCAG 2 | APCA | White | Black |
 | --- | --- | --- | --- | --- | ---: | ---: |
@@ -100,7 +108,7 @@ These are Tailwind CSS 3's 500 shades. The last two columns are the WCAG 2 ratio
 | rose | `#f43f5e` | white | black | white | 3.67 | 5.72 |
 | slate | `#64748b` | white | white | white | 4.76 | 4.41 |
 
-WCAG 2 picks black on every color except slate. APCA picks white on eleven of them, and on ten of those eleven, white is below the 4.5:1 that WCAG 2 AA needs for normal text. The brightness formula lands in between and agrees with neither.
+WCAG 2 picks black on every color except slate. APCA picks white on eleven of them, and on ten of those eleven, white is below the 4.5:1 that WCAG 2 AA needs for normal text. The brightness formula matches APCA on 14 of the 18 and WCAG 2 on 12, so it fails WCAG 2 on six of them.
 
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
   <ContrastPair fg="#000000" bg="#3b82f6" ratio="5.71:1" label="WCAG 2 pick" />
@@ -126,12 +134,12 @@ When it fails, you have two options. Use the WCAG 2 pick from `textColorByWcag` 
 ```ts
 import { contrastRatio, ensureContrast } from 'colore-js/fn';
 
-const fixed = ensureContrast('#3b82f6', '#ffffff');
+const fixed = ensureContrast('#3b82f6', '#ffffff'); // adjusts the first color, the background here
 // { color: '#2c72e5', satisfied: true, iterations: 1 }
 contrastRatio('#ffffff', fixed.color); // 4.52055373235116
 ```
 
-For a full theme, [`generateSystem`](../api/system/generate-system) chooses each text color this way for you, and you can try it on your own brand color in the [theme generator](/playground).
+For a full theme, [`generateSystem`](../api/system/generate-system) checks every text and background pair. By default it follows WCAG 2, so on `#3b82f6` it keeps the blue and uses black text. Pass `{ algorithm: 'apca' }` to choose by APCA. You can try it on your own brand color in the [theme generator](/playground).
 
 ## Related
 
