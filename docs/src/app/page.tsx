@@ -53,7 +53,7 @@ const structuredData = {
       ],
       programmingLanguage: ['JavaScript', 'TypeScript'],
       runtimePlatform: 'Node.js 20 or later',
-      softwareVersion: '2.0.0',
+      softwareVersion: '2.0.1',
       license: 'https://opensource.org/licenses/MIT',
       author: { '@id': `${siteUrl}/#person` },
       maintainer: { '@id': `${siteUrl}/#person` },

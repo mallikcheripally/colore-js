@@ -1,6 +1,6 @@
 {
     "name": "colore-js",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Zero-dependency TypeScript color library. Convert and mix colors in OKLCH, generate on-brand palettes and themes, and keep every text color readable, automatically.",
     "repository": {
         "type": "git",

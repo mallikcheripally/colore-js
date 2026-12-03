@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.0.1](https://github.com/mallikcheripally/colore-js/compare/v2.0.0...v2.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* Dark mode chart colors keep the same hue as the light ones, so a series stays recognizable across modes. This applies to `generateSystem` and to `theme --apply --add` (`applyThemeToCss`), which now keeps a file's own light chart colors in dark mode and only lightens them as far as 3:1 against the dark background needs.
+* `inspect` (`inspectCssTheme`) reports shadcn/ui's Slate and Gray default primaries as `neutral` instead of `custom`, so the skill and the CLI treat them as an app with no brand color yet. A chosen dark navy brand still reads as `custom`.
+
 ## [2.0.0](https://github.com/mallikcheripally/colore-js/compare/v1.4.4...v2.0.0) (2026-12-03)
 
 A complete rebuild around OKLCH, readable contrast and themes. The [release notes](https://colorejs.dev/docs/release/v2-release-notes) show how 1.x code maps to 2.0.
