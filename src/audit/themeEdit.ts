@@ -84,7 +84,7 @@ export interface ThemeReport {
     oklch: { l: number; c: number; h: number };
     hex: string;
     /**
-     * `neutral`: the near-black or near-white shadcn/ui default.
+     * `neutral`: a near-black or near-white primary, or a shadcn/ui base color default (Slate and Gray included).
      * `common-default`: an indigo, violet, or purple primary.
      */
     look: 'neutral' | 'common-default' | 'custom';
@@ -116,6 +116,22 @@ function colorTokens(css: string) {
   const { decls, blocks } = scanCss(css);
   const colors = decls.filter(decl => scopeMode(decl.scope) !== undefined && isDeclColor(decl));
   return { decls, blocks, colors };
+}
+
+/**
+ * Light-mode primaries of the shadcn/ui base colors (Neutral, Zinc, Stone, Gray, Slate,
+ * Mauve, Olive, Mist, Taupe), as ui.shadcn.com/r/colors lists them. Gray and Slate are
+ * tinted enough to pass the chroma check, so they are matched by value instead; a
+ * hand-picked near-black navy still reads as a brand.
+ */
+const SHADCN_DEFAULT_PRIMARIES = [
+  'oklch(0.205 0 0)', 'oklch(0.21 0.006 285.885)', 'oklch(0.216 0.006 56.043)',
+  'oklch(0.21 0.034 264.665)', 'oklch(0.208 0.042 265.755)', 'hsl(220.9 39.3% 11%)', 'hsl(222.2 47.4% 11.2%)',
+  'oklch(0.212 0.019 322.12)', 'oklch(0.228 0.013 107.4)', 'oklch(0.218 0.008 223.9)', 'oklch(0.214 0.009 43.1)',
+].map(value => new Color(value));
+
+function isShadcnDefaultPrimary(color: Color): boolean {
+  return SHADCN_DEFAULT_PRIMARIES.some(known => color.deltaEOK(known) < 0.003);
 }
 
 /**
@@ -161,7 +177,8 @@ export function inspectCssTheme(css: string): ThemeReport {
     const color = parseColorValue(token.values.light ?? token.values.dark!)!;
     const o = color.toOklch();
     const h = Number.isFinite(o.h) ? o.h : 0;
-    const look = o.c < 0.03 ? 'neutral' : (h >= 255 && h <= 310 && o.c > 0.1 ? 'common-default' : 'custom');
+    const look = o.c < 0.03 || isShadcnDefaultPrimary(color) ? 'neutral'
+      : (h >= 255 && h <= 310 && o.c > 0.1 ? 'common-default' : 'custom');
     brand = {
       token: `--${brandName}`,
       ...(token.values.light ? { light: token.values.light } : {}),

@@ -162,6 +162,29 @@ describe('inspectCssTheme', () => {
     expect(report.brand).toMatchObject({ token: '--color-brand-600', look: 'common-default' });
   });
 
+  it('flags every shadcn/ui base color primary as neutral, Slate and Gray included', () => {
+    const withPrimary = (value: string) => inspectCssTheme(SHADCN.replace('--primary: oklch(0.205 0 0);', `--primary: ${value};`)).brand?.look;
+    const v3WithPrimary = (value: string) => inspectCssTheme(SHADCN_V3.replace('--primary: 221.2 83.2% 53.3%;', `--primary: ${value};`)).brand?.look;
+    const defaults = {
+      neutral: 'oklch(0.205 0 0)', zinc: 'oklch(0.21 0.006 285.885)', stone: 'oklch(0.216 0.006 56.043)',
+      gray: 'oklch(0.21 0.034 264.665)', slate: 'oklch(0.208 0.042 265.755)', mauve: 'oklch(0.212 0.019 322.12)',
+      olive: 'oklch(0.228 0.013 107.4)', mist: 'oklch(0.218 0.008 223.9)', taupe: 'oklch(0.214 0.009 43.1)',
+    };
+    for (const [base, value] of Object.entries(defaults)) expect([base, withPrimary(value)]).toEqual([base, 'neutral']);
+    for (const value of ['222.2 47.4% 11.2%', '220.9 39.3% 11%', '240 5.9% 10%', '24 9.8% 10%']) {
+      expect([value, v3WithPrimary(value)]).toEqual([value, 'neutral']);
+    }
+    // Tailwind's slate-900 and gray-900, which apps also use as the shadcn primary.
+    expect(withPrimary('#0f172a')).toBe('neutral');
+    expect(withPrimary('#111827')).toBe('neutral');
+  });
+
+  it('keeps a chosen dark navy or slate brand as custom', () => {
+    for (const value of ['#0b1f4d', '#14213d', '#1e293b']) {
+      expect([value, inspectCssTheme(SHADCN.replace('--primary: oklch(0.205 0 0);', `--primary: ${value};`)).brand?.look]).toEqual([value, 'custom']);
+    }
+  });
+
   it('returns an empty report for CSS without a theme', () => {
     expect(inspectCssTheme('.a { color: red; }')).toMatchObject({ kind: 'none', tokens: [], modes: [] });
   });
