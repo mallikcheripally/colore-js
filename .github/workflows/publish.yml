@@ -44,7 +44,6 @@ jobs:
         with:
           package-manager-cache: false
           node-version: 24
-          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
@@ -61,6 +60,8 @@ jobs:
       - name: Verify the packed package
         run: yarn test:package
 
-      # Trusted publishing needs npm 11.5.1 or later.
+      # Trusted publishing needs npm 11.5.1 or later. It gets its token through
+      # OIDC, so setup-node needs no registry-url (its .npmrc would make yarn
+      # fail on the unset NODE_AUTH_TOKEN).
       - name: Publish to npm
         run: npx -y npm@12 publish --access public
