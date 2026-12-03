@@ -38,10 +38,11 @@ toHex('rgb(37 99 235)'); // '#2563eb'
 import { toHex } from 'colore-js/fn';
 
 toHex('oklch(0.6 0.15 250)'); // '#2784d5'
+toHex('hsl(221 83% 53%)'); // '#2463eb'
 toHex('oklch(0.62 0.19 260 / 0.5)'); // '#3a81f680'
 ```
 
-Some OKLCH colors, such as a high-chroma accent from a Tailwind CSS v4 theme, are outside sRGB, so hex can't hold them exactly. `toHex` clips each channel. Map the color into sRGB first if you want a closer match.
+Some OKLCH colors, such as a high-chroma accent from a Tailwind CSS v4 theme, are outside sRGB, so hex can't hold them exactly. `toHex` clips each channel. Map the color into sRGB first to keep its lightness and hue closer to the original. It gives up some chroma instead.
 
 ```ts
 import { colore } from 'colore-js';

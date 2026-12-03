@@ -182,7 +182,7 @@ const cards = [
   },
   {
     eyebrow: 'DATA VIZ',
-    title: 'Charts everyone can read',
+    title: 'Chart series that stay distinct',
     href: '/docs/guides/chart-colors',
     copy: 'Series colors picked to stay distinct for readers with red-green color blindness, which affects about 1 in 12 men.',
     style: styles.chartCard,
