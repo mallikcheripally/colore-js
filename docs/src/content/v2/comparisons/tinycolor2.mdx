@@ -102,21 +102,20 @@ tinycolor2 calls a color dark when its perceived brightness is under 128 out of 
 
 ## What changes when you lighten and darken
 
-tinycolor2 adds points of HSL lightness. HSL lightness doesn't match what you see, so yellows wash out when you lighten them and turn olive when you darken them. Colore moves OKLCH lightness and keeps the hue.
+tinycolor2 adds points of HSL lightness. HSL lightness doesn't match what you see, so a lightened yellow drifts toward green and loses its strength. Colore moves OKLCH lightness and keeps the hue and chroma.
 
 ```js
 tinycolor('#eab308').lighten(20).toHexString(); // '#fad45e'
 lighten('#eab308', 20);                         // '#f8c02a'
-
-tinycolor('#eab308').darken(20).toHexString();  // '#876805'
-colore('#eab308').darken(20).hex();             // '#b68100'
 ```
 
-<ColorSwatches colors={['#eab308', '#fad45e', '#f8c02a', '#876805', '#b68100']} labels={['Start', 'tinycolor2 lighten', 'Colore lighten', 'tinycolor2 darken', 'Colore darken']} />
+<ColorSwatches colors={['#eab308', '#fad45e', '#f8c02a']} labels={['Start', 'tinycolor2', 'Colore']} />
+
+In OKLCH terms, the start color has hue 86.0 and chroma 0.162. tinycolor2's result has hue 91.3 and chroma 0.141. Colore's has hue 85.8 and chroma 0.162.
 
 The same amount moves the color a different distance in each library, so don't copy the numbers across. Pick new amounts by eye, or replace hand-picked hover colors with [`generateStates`](../api/system/states).
 
-Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)` returns `oklch(0.63619 0.16167 86.05)`, because the darker yellow at that chroma doesn't fit in hex. Current browsers render it. Call `.hex()` on the `Color` class, or [`toHex`](../api/operations/output/to-hex), when you need hex. See [Gamut and CSS output](../concepts/gamut-and-css-output).
+Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)` returns `oklch(0.63619 0.16167 86.05)`, because the darker yellow at that chroma doesn't fit in hex. Current browsers render it. When you need hex, call `.hex()` on the `Color` class or [`toHex`](../api/operations/output/to-hex), and expect that color to shift a little, since hex can't hold all of it. See [Gamut and CSS output](../concepts/gamut-and-css-output).
 
 ## When to stay on tinycolor2
 

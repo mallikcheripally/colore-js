@@ -7,6 +7,7 @@
       "label": "Guides",
       "items": [
         "guides/check-color-contrast",
+        "guides/black-or-white-text",
         "guides/shadcn-theme-from-one-color",
         "guides/tailwind-v4-colors",
         "guides/dark-mode-colors",

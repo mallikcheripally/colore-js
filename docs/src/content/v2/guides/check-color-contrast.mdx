@@ -45,6 +45,49 @@ console.log(isReadable(text, background, { intent: 'largeText' })); // true
 
 Large text has a 3:1 AA minimum. Use that intent only when the text meets the [WCAG definition of large text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). For small labels and body text, keep the default text intent. Round the ratio for display after you make the decision.
 
+## WCAG contrast thresholds
+
+| What you're checking | AA | AAA | Colore option |
+| --- | --- | --- | --- |
+| Normal text | 4.5:1 | 7:1 | Default, or `'aaa'` |
+| Large text: 24px, or 18.66px bold | 3:1 | 4.5:1 | `{ intent: 'largeText' }` |
+| Icons, input borders and other UI parts | 3:1 | None | `{ intent: 'ui' }` |
+
+For AAA large text, pass `{ intent: 'largeText', level: 'aaa' }`. Sources: WCAG 2.2 [contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [enhanced contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+
+## How the ratio is calculated
+
+WCAG 2 compares the relative luminance of the two colors. If your colors are always six-digit hex, you can write it yourself in a few lines:
+
+```js
+function channel(value) {
+  const c = value / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a, b) {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+contrast('#777777', '#ffffff'); // 4.478089453577214
+```
+
+It returns `NaN` as soon as a color arrives in another form: `'#fff'`, `'oklch(0.6 0.2 260)'` from a Tailwind CSS v4 theme, or a translucent `rgb(0 0 0 / 50%)`. `contrastRatio` reads any CSS color and composites translucent ones over the background first:
+
+```ts
+import { contrastRatio } from 'colore-js/fn';
+
+contrastRatio('#777777', '#fff');                 // 4.478089453577214
+contrastRatio('oklch(0.6 0.2 260)', '#ffffff');   // 4.060703177675777
+contrastRatio('rgb(0 0 0 / 50%)', '#ffffff');     // 3.97665302491244
+```
+
 ## Fix a failing foreground
 
 Pass the same pair to [ensureContrast](/docs/api/intelligence/ensure-contrast). It returns the color and a `satisfied` flag. Check the flag before writing the replacement, particularly if you restrict which direction the color can move.
@@ -89,5 +132,6 @@ Colore measures the foreground and background colors you provide. It composites 
 ## Related
 
 - [Dark mode colors](./dark-mode-colors) for the same check in two modes
+- [Black or white text](./black-or-white-text) to pick a label color for any background
 - [Audit a palette or stylesheet](/docs/api/audit) for explicit pair configuration
 - [Precision and equality](/docs/concepts/precision-rounding-and-equality) for how hex export rounds channels

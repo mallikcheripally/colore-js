@@ -1,0 +1,140 @@
+---
+id: black-or-white-text
+title: Pick black or white text for a background color
+sidebar_label: Black or white text
+seo_title: Black or White Text Based on Background Color in JavaScript
+description: Choose black or white text for any background color in JavaScript. Compare the brightness, WCAG 2 and APCA methods, and see where they pick differently.
+keywords:
+  - text color based on background color javascript
+  - black or white text based on background
+  - contrast text color javascript
+  - font color based on background color
+  - apca vs wcag
+---
+
+import StructuredData from '@site/src/components/StructuredData';
+
+<StructuredData />
+
+# Pick black or white text for a background color
+
+A badge, avatar or tag takes its background from user data, and the label on it has to be black or white. [`bestTextColor`](../api/operations/accessibility/best-text-color) gives you the answer in one call:
+
+```ts
+import { bestTextColor } from 'colore-js/fn';
+
+bestTextColor('#3b82f6'); // '#ffffff'
+bestTextColor('#facc15'); // '#000000'
+```
+
+```bash
+npm install colore-js
+```
+
+```bash
+yarn add colore-js
+```
+
+Which answer is right depends on the contrast method you follow, and on mid-tone colors the common methods disagree. Tailwind's blue-500 above is the best-known case.
+
+## Three ways to choose
+
+### Perceived brightness
+
+Many answers online weight the RGB channels into a brightness value from 0 to 255 and switch at 128. The weights come from the YIQ color model used for analog TV.
+
+```js
+function textColorByBrightness(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness >= 128 ? '#000000' : '#ffffff';
+}
+```
+
+It's short, but it predates the WCAG 2 contrast formula, and it reads only six-digit hex.
+
+### WCAG 2 contrast ratio
+
+Pick whichever of black and white has the higher WCAG 2 ratio. This is the method behind the 4.5:1 rule that accessibility audits check.
+
+```ts
+import { contrastRatio } from 'colore-js/fn';
+
+function textColorByWcag(background) {
+  return contrastRatio('#ffffff', background) >= contrastRatio('#000000', background) ? '#ffffff' : '#000000';
+}
+```
+
+### APCA
+
+APCA is a newer contrast method, developed as a possible replacement for the WCAG 2 formula. It isn't part of a published WCAG standard yet. `bestTextColor` uses it.
+
+```ts
+import { bestTextColor } from 'colore-js/fn';
+
+bestTextColor('#3b82f6'); // '#ffffff'
+```
+
+## Where they disagree
+
+These are Tailwind CSS 3's 500 shades. The last two columns are the WCAG 2 ratios of white and black text on each one.
+
+| Color | Background | Brightness | WCAG 2 | APCA | White | Black |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| red | `#ef4444` | white | black | white | 3.76 | 5.58 |
+| orange | `#f97316` | black | black | white | 2.80 | 7.49 |
+| amber | `#f59e0b` | black | black | black | 2.15 | 9.78 |
+| yellow | `#eab308` | black | black | black | 1.92 | 10.95 |
+| lime | `#84cc16` | black | black | black | 1.98 | 10.63 |
+| green | `#22c55e` | black | black | black | 2.28 | 9.22 |
+| emerald | `#10b981` | black | black | black | 2.54 | 8.28 |
+| teal | `#14b8a6` | black | black | black | 2.49 | 8.44 |
+| cyan | `#06b6d4` | black | black | black | 2.43 | 8.65 |
+| sky | `#0ea5e9` | white | black | white | 2.77 | 7.58 |
+| blue | `#3b82f6` | white | black | white | 3.68 | 5.71 |
+| indigo | `#6366f1` | white | black | white | 4.47 | 4.70 |
+| violet | `#8b5cf6` | white | black | white | 4.23 | 4.96 |
+| purple | `#a855f7` | black | black | white | 3.96 | 5.31 |
+| fuchsia | `#d946ef` | black | black | white | 3.46 | 6.07 |
+| pink | `#ec4899` | black | black | white | 3.53 | 5.95 |
+| rose | `#f43f5e` | white | black | white | 3.67 | 5.72 |
+| slate | `#64748b` | white | white | white | 4.76 | 4.41 |
+
+WCAG 2 picks black on every color except slate. APCA picks white on eleven of them, and on ten of those eleven, white is below the 4.5:1 that WCAG 2 AA needs for normal text. The brightness formula lands in between and agrees with neither.
+
+<div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+  <ContrastPair fg="#000000" bg="#3b82f6" ratio="5.71:1" label="WCAG 2 pick" />
+  <ContrastPair fg="#ffffff" bg="#3b82f6" ratio="3.68:1" label="APCA pick" />
+</div>
+
+Designers often choose white on colors like this blue, even though its WCAG 2 ratio is lower. That mismatch on saturated mid-tones is one of the problems APCA was designed to address.
+
+## If you have to pass WCAG 2
+
+If an audit checks WCAG 2, an APCA pick can fail it. Check the pick with [`isReadable`](../api/operations/accessibility/is-readable), which uses WCAG 2 AA by default:
+
+```ts
+import { bestTextColor, isReadable } from 'colore-js/fn';
+
+const background = '#3b82f6';
+const text = bestTextColor(background); // '#ffffff'
+isReadable(text, background);           // false
+```
+
+When it fails, you have two options. Use the WCAG 2 pick from `textColorByWcag` above. Or keep white text and let [`ensureContrast`](../api/intelligence/ensure-contrast) darken the background just enough to pass:
+
+```ts
+import { contrastRatio, ensureContrast } from 'colore-js/fn';
+
+const fixed = ensureContrast('#3b82f6', '#ffffff');
+// { color: '#2c72e5', satisfied: true, iterations: 1 }
+contrastRatio('#ffffff', fixed.color); // 4.52055373235116
+```
+
+For a full theme, [`generateSystem`](../api/system/generate-system) chooses each text color this way for you, and you can try it on your own brand color in the [theme generator](/playground).
+
+## Related
+
+- [Check color contrast in JavaScript](./check-color-contrast) for the WCAG thresholds and how the ratio is calculated
+- [bestTextColor](../api/operations/accessibility/best-text-color) to choose from your own candidate colors
+- [contrastAPCA](../api/operations/accessibility/contrast-apca) to read the APCA value directly

@@ -18,7 +18,7 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Use OKLCH in JavaScript
 
-You have a brand color in hex and need a lighter hover color. With OKLCH you can move lightness while keeping the hue fixed. For `#2563eb`, an 8% move toward white gives `#306ff8`.
+`toOklch('#2563eb')` returns `oklch(0.54615 0.21521 262.88)`. Once a color is in OKLCH you can move its lightness and keep its hue, which is what you want for a hover color: an 8% move toward white turns `#2563eb` into `#306ff8`. This guide converts a hex color, lightens it, mixes it and turns the result back into hex.
 
 ```bash
 npm install colore-js
@@ -38,7 +38,14 @@ import { toOklch } from 'colore-js/fn';
 console.log(toOklch('#2563eb')); // 'oklch(0.54615 0.21521 262.88)'
 ```
 
-If a picker needs numbers, call `toOklch()` on a Color object. The standalone function above returns a CSS string.
+If a picker or a calculation needs numbers, call `toOklch()` on a `Color` object. The standalone function above returns a CSS string.
+
+```ts
+import { colore } from 'colore-js';
+
+colore('#2563eb').toOklch();
+// { l: 0.5461497233109911, c: 0.21520774805039064, h: 262.88091714087415, alpha: 1 }
+```
 
 ## Make the hover state lighter
 
@@ -93,9 +100,25 @@ console.log(css);
 }
 ```
 
+## Convert OKLCH back to hex
+
+Use [toHex](/docs/api/operations/output/to-hex) when a design token, email template or older tool needs hex. Colors inside sRGB convert exactly. The accent from the mix above is outside sRGB, so hex can't hold it. You can clip it, which is what `toHex` does, or map it into sRGB with [toGamut](/docs/api/color-class/utility-methods) first, which keeps its lightness and hue closer and gives up some chroma.
+
+```ts
+import { colore } from 'colore-js';
+import { toHex } from 'colore-js/fn';
+
+const accent = 'oklch(0.53206 0.16355 232.29)';
+toHex(accent);                         // '#0078ba', clipped
+colore(accent).toGamut('srgb').hex();  // '#0077ab', gamut-mapped
+colore(accent).isInGamut('srgb');      // false
+```
+
+Check contrast against the hex value if that's what your renderer will display. To compare a shade's hex and OKLCH values, open the color in the [palette generator](/palette?seed=%232563eb).
+
 ## What Colore checks for you
 
-Colore keeps numeric channels through a chain of edits and picks a CSS format based on the result’s gamut. Explicit `hex()` output bounds channels to sRGB. For a closer fallback, use [toGamut](/docs/api/color-class/utility-methods) with `'srgb'` before calling `hex()`. The accent from the example clips to `#0078ba` and maps to `#0077ab`. Check contrast using the fallback if that is the value your renderer will display.
+Colore keeps numeric channels through a chain of edits and picks a CSS format based on the result’s gamut, so a wide color isn't clipped until you ask for hex.
 
 ## Related
 

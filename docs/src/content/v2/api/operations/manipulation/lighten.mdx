@@ -78,6 +78,24 @@ lighten('#7c3aed', 12);              // 'color(display-p3 0.51406 0.32029 0.9700
 
 See [Gamut and CSS output](../../../concepts/gamut-and-css-output) for when each format is used.
 
+## Lightening in RGB or HSL instead
+
+Two hand-written approaches are common. One adds the same amount to each RGB channel. The other converts to HSL and raises its lightness, which is what tinycolor2 and many Sass-era snippets do. Neither keeps the hue you see, and yellows show it most. Here is `#eab308` lightened by 20% three ways:
+
+```js
+// Add 51 (20% of 255) to each RGB channel
+'#ffe63b'
+
+// Add 20 points of HSL lightness, as tinycolor2's lighten(20) does
+'#fad45e'
+
+lighten('#eab308', 20); // '#f8c02a'
+```
+
+<ColorSwatches colors={['#eab308', '#ffe63b', '#fad45e', '#f8c02a']} labels={['Start', 'RGB', 'HSL', 'lighten']} />
+
+Measured in OKLCH, the start color has hue 86.0. The RGB version moves to 100.5, toward green, and the HSL version to 91.3 with less chroma. `lighten` keeps hue 85.8 and the original chroma. The [tinycolor2 comparison](/docs/comparison/tinycolor2) lists the other methods that change when you switch.
+
 ## Related
 
 - [darken](./darken)
