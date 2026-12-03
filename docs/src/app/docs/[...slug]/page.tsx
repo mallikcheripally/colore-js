@@ -52,7 +52,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       url: doc.route,
       type: 'article',
       siteName: 'Colore JS',
-      images: ['/img/social-card.png'],
+      images: [{ url: '/img/social-card-v2.png', width: 1200, height: 630, alt: 'Colore JS: the color library that’s right by default' }],
     },
     twitter: { card: 'summary_large_image', title: doc.seoTitle, description: doc.description },
   };
