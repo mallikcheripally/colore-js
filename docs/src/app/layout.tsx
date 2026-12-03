@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import { getVersionLinks } from '@/lib/docs.mjs';
@@ -14,6 +15,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
+// Google Analytics 4, property "Colore". Loaded only in production builds.
+const gaId = 'G-N7DZEKLZNY';
+const analytics = process.env.NODE_ENV === 'production';
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
@@ -22,6 +27,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader versionLinks={getVersionLinks()} />
         {children}
         <SiteFooter />
+        {analytics && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );
