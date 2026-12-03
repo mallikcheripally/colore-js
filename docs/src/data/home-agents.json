@@ -191,9 +191,9 @@
         "muted-foreground": "#888f8d",
         "border": "#252727",
         "destructive": "#d97972",
-        "chart-1": "#0f766e",
-        "chart-2": "#fda7fc",
-        "chart-3": "#fdc027"
+        "chart-1": "#f54900",
+        "chart-2": "#009689",
+        "chart-3": "#2b647a"
       },
       "hasDark": true,
       "passed": true
@@ -261,9 +261,9 @@
         "muted-foreground": "#8c9391",
         "border": "#2b251f",
         "destructive": "#d97972",
-        "chart-1": "#36726c",
-        "chart-2": "#f1b1f0",
-        "chart-3": "#f0c466"
+        "chart-1": "#df6331",
+        "chart-2": "#349187",
+        "chart-3": "#3b6273"
       },
       "hasDark": true,
       "passed": true
@@ -325,9 +325,9 @@
         "success-foreground": "#000000",
         "warning": "#bd9122",
         "warning-foreground": "#000000",
-        "chart-1": "#36726c",
-        "chart-2": "#f1b1f0",
-        "chart-3": "#f0c466"
+        "chart-1": "#df6331",
+        "chart-2": "#349187",
+        "chart-3": "#3b6273"
       },
       "hasDark": true,
       "passed": true

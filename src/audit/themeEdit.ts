@@ -7,7 +7,7 @@
 import { Color } from '../core/Color';
 import { ColorError } from '../core/types';
 import type { ColorSystem, RoleColors, SemanticRole, ThemeMode } from '../system/types';
-import { SHADCN_VARIABLES } from '../system/shadcn';
+import { SHADCN_VARIABLES, chartOnBackground } from '../system/shadcn';
 import { assertOptions } from '../utils/options';
 import {
   ROOT_SELECTOR,
@@ -359,6 +359,7 @@ export function applyThemeToCss(css: string, system: ColorSystem, options: Apply
     return Boolean(base && only.has(tokenGroup(base[1])));
   };
 
+  const replacedLight = new Set<string>();
   for (const decl of options.replace === false ? [] : colors) {
     const mode = scopeMode(decl.scope)!;
     if (!modes.has(mode) || !selected(decl.name)) continue;
@@ -368,7 +369,18 @@ export function applyThemeToCss(css: string, system: ColorSystem, options: Apply
     if (to === decl.value) continue;
     edits.push({ at: decl.start, end: decl.end, text: to });
     changes.push({ scope: decl.scope, variable: `--${decl.name}`, from: decl.value, to });
+    if (mode === 'light') replacedLight.add(bareName(decl.name));
   }
+
+  // A dark chart color starts from the file's own light one when this edit keeps it,
+  // so each series keeps its hue when the mode changes.
+  const darkChart = (name: string, background: Color | undefined): Color | undefined => {
+    const n = bareName(name);
+    if (!/^chart-\d+$/.test(n) || replacedLight.has(n) || !background) return undefined;
+    const light = colors.find(d => scopeMode(d.scope) === 'light' && bareName(d.name) === n);
+    const color = light && parseColorValue(light.value);
+    return color ? chartOnBackground(color, background) : undefined;
+  };
 
   if (options.add && report.kind !== 'none') {
     const added = new Set<string>();
@@ -387,7 +399,10 @@ export function applyThemeToCss(css: string, system: ColorSystem, options: Apply
           // An existing color without a foreground (shadcn/ui v4's destructive) stays as the file has it.
           const base = /^(.+)-foreground$/.exec(name);
           if (base && present.has(base[1])) continue;
-          const color = systemValue(name, mode, system, maps);
+          const fileBackground = decls.find(d => d.scope === block.scope && bareName(d.name) === 'background');
+          const darkBackground = (fileBackground && parseColorValue(fileBackground.value))
+            || systemValue('background', 'dark', system, maps);
+          const color = (mode === 'dark' && darkChart(name, darkBackground)) || systemValue(name, mode, system, maps);
           if (!color) continue;
           const to = serialize(color, undefined, fileFormat);
           lines.push(`${indent}--${prefix}${name}: ${to};`);
@@ -415,7 +430,7 @@ export function applyThemeToCss(css: string, system: ColorSystem, options: Apply
         ];
         for (const { name, sample } of names) {
           if (!selected(name)) continue;
-          const color = systemValue(name, 'dark', system, maps);
+          const color = darkChart(name, systemValue('background', 'dark', system, maps)) || systemValue(name, 'dark', system, maps);
           if (!color) continue;
           const to = serialize(color, sample, fileFormat);
           // Light and dark share scale steps. Emit each role so dark mode has all its own values.

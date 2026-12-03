@@ -53,6 +53,22 @@ function chartColors(primary: Color, background: Color): Color[] {
     .map((color, index) => (index === 0 ? primary : new Color({ space: 'srgb-linear', ...color })));
 }
 
+/**
+ * The same chart color for another background: hue kept, lightness moved only
+ * as far as the chart target (3:1) needs. Series keep their color across modes.
+ */
+export function chartOnBackground(color: Color, background: Color): Color {
+  if (color.contrastRatio(background) >= 3) return color;
+  return ensureContrast(color, background, { target: 3 + roundingMargin('wcag2') }).color;
+}
+
+/** Dark charts follow the light ones, so a series keeps its hue when the mode changes. */
+function darkChartColors(system: ColorSystem, primary: Color, background: Color): Color[] {
+  const light = system.theme('light');
+  const lightCharts = chartColors(light.primary?.base ?? light.primaryBase, new Color(light.background.hex()));
+  return [primary, ...lightCharts.slice(1).map(color => chartOnBackground(color, background))];
+}
+
 export interface ShadcnCssOptions {
   /** Value format for every variable. Default: `'oklch'` (shadcn/ui v4). */
   format?: 'oklch' | 'hex' | 'hsl-channels';
@@ -146,7 +162,7 @@ export function systemToShadcnTheme(system: ColorSystem, mode: ThemeMode): Shadc
   const destructive = theme.error?.base ?? theme.errorBase;
   const destructiveForeground = readable(theme.error?.onBase ?? new Color('#ffffff'), [destructive]);
   const ring = primary?.baseFocusRing ?? primaryBase;
-  const charts = chartColors(primaryBase, background);
+  const charts = dark && system.light ? darkChartColors(system, primaryBase, background) : chartColors(primaryBase, background);
 
   const vars: ShadcnTheme = {
     background,

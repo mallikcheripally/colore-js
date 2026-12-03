@@ -245,6 +245,42 @@ describe('applyThemeToCss', () => {
     expect(auditCssVariables(fixCssVariables(css).css).passed).toBe(true);
   });
 
+  describe('dark chart colors for a file that keeps its own light charts', () => {
+    // shadcn/ui v4 default chart colors, in :root only.
+    const CHARTS = [
+      'oklch(0.646 0.222 41.116)',
+      'oklch(0.6 0.118 184.704)',
+      'oklch(0.398 0.07 227.392)',
+      'oklch(0.828 0.189 84.429)',
+      'oklch(0.769 0.188 70.08)',
+    ];
+    const withCharts = SHADCN.replace('  --ring: oklch(0.708 0 0);\n}', `  --ring: oklch(0.708 0 0);\n${CHARTS.map((c, i) => `  --chart-${i + 1}: ${c};`).join('\n')}\n}`);
+    const lightOnly = withCharts.slice(0, withCharts.indexOf('.dark {')) + withCharts.slice(withCharts.indexOf('@layer base'));
+    const hueGap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180);
+
+    const expectDarkChartsFollowLight = (css: string) => {
+      const background = new Color(modeValues(css, 'background')!.dark!);
+      CHARTS.forEach((light, i) => {
+        const dark = new Color(modeValues(css, `chart-${i + 1}`)!.dark!);
+        expect(hueGap(dark.toOklch().h, new Color(light).toOklch().h)).toBeLessThan(5);
+        // The stock navy chart-3 already fails 3:1 on the light background; dark mode still lifts it to 3:1.
+        expect(dark.contrastRatio(background)).toBeGreaterThanOrEqual(3);
+      });
+    };
+
+    it('adds dark charts to an existing dark block', () => {
+      const { css } = applyThemeToCss(withCharts, teal, { add: true, replace: false });
+      expect(modeValues(css, 'chart-1')!.light).toBe(CHARTS[0]);
+      expectDarkChartsFollowLight(css);
+    });
+
+    it('adds dark charts in a new dark block', () => {
+      const { css } = applyThemeToCss(lightOnly, teal, { add: true, replace: false });
+      expect(inspectCssTheme(css).modes).toEqual(['light', 'dark']);
+      expectDarkChartsFollowLight(css);
+    });
+  });
+
   it('produces a theme that passes the audit', () => {
     const { css } = applyThemeToCss(SHADCN, generateSystem('#78324e'), { add: true });
     expect(auditCssVariables(fixCssVariables(css).css).passed).toBe(true);
@@ -312,6 +348,19 @@ describe('generated themes', () => {
     const system = generateSystem('#171717');
     for (const role of ['error', 'success', 'warning', 'info'] as const) {
       expect(system.light![role]!.base.toOklch().c).toBeGreaterThan(0.1);
+    }
+  });
+
+  it('keeps each chart series the same hue in light and dark mode', () => {
+    for (const seed of ['#0f766e', '#7c3aed', '#171717', '#f59e0b']) {
+      const css = generateSystem(seed).toShadcnCss({ format: 'oklch' });
+      const background = new Color(modeValues(css, 'background')!.dark!);
+      for (let i = 2; i <= 5; i++) {
+        const { light, dark } = modeValues(css, `chart-${i}`)!;
+        const gap = Math.abs(((new Color(light!).toOklch().h - new Color(dark!).toOklch().h + 540) % 360) - 180);
+        expect(gap).toBeLessThan(5);
+        expect(new Color(dark!).contrastRatio(background)).toBeGreaterThanOrEqual(3);
+      }
     }
   });
 
