@@ -116,11 +116,62 @@ await writeFile(exportFile('/llms.txt'), index.join('\n\n') + '\n');
 await writeFile(exportFile('/llms-full.txt'), full.join('\n\n---\n\n') + '\n');
 
 const liveRoutes = new Set(current.map((doc) => doc.route));
-const legacyRedirects = getDocPages()
+// Old 1.x URLs go to the 2.0 page that replaced them (see the upgrade table in the 2.0 release notes).
+// 1.x pages with no 2.0 equivalent keep pointing at their archived copy.
+const movedTo = {
+  'getting-started/installation': 'getting-started',
+  'getting-started/quick-start': 'getting-started',
+  'api/analysis/getContrastRatio': 'api/operations/accessibility/contrast-ratio-wcag',
+  'api/analysis/getLuminance': 'api/operations/accessibility/luminance',
+  'api/conversions/hexToHexAlpha': 'api/operations/manipulation/set-alpha',
+  'api/generators/generateInterpolatedColors': 'api/operations/scales-and-palette/scale',
+  'api/harmony/complementaryColor': 'api/operations/manipulation/complement',
+  'api/harmony/triadicColors': 'api/operations/harmony/triadic',
+  'api/harmony/monochromaticColors': 'api/operations/scales-and-palette/palette',
+  'api/manipulations/blendColors': 'api/operations/manipulation/mix',
+  'api/manipulations/darkenColor': 'api/operations/manipulation/darken',
+  'api/manipulations/desaturateColor': 'api/operations/manipulation/desaturate',
+  'api/manipulations/invertColor': 'api/operations/manipulation/invert',
+  'api/manipulations/lightenColor': 'api/operations/manipulation/lighten',
+  'api/manipulations/saturateColor': 'api/operations/manipulation/saturate',
+  'api/manipulations/setAlphaValue': 'api/operations/manipulation/set-alpha',
+  'api/parser/decomposeColor': 'api/parsing/parse-to-space',
+  'api/parser/detectColorFormat': 'api/parsing/detect-format',
+};
+function legacyTarget(page) {
+  if (movedTo[page]) return movedTo[page];
+  const [, group, name = ''] = page.match(/^api\/(\w+)\/(\w+)$/) ?? [];
+  if (group !== 'conversions' && /Xyz$/.test(name)) return undefined; // 2.0 doesn't parse xyz() strings
+  if (group === 'validations') return 'api/validation/is-valid-color';
+  if (group === 'parser' && /^parse/.test(name)) return 'api/parsing/parse';
+  if (group === 'conversions' && !/cmyk/i.test(name)) {
+    const to = name.replace(/^.*To/, '');
+    if (/^Rgba?$/.test(to)) return 'api/operations/output/to-rgb';
+    if (/^Hex(Alpha)?$/.test(to)) return 'api/operations/output/to-hex';
+    if (/^Hsla?$/.test(to)) return 'api/operations/output/to-hsl';
+    if (/^(Lab|Lch)$/.test(to)) return 'api/color-class/string-output-methods';
+    if (/^(Hsva?|Xyz)$/.test(to)) return 'api/color-class/object-output-methods';
+  }
+  return undefined;
+}
+// Google indexed many 1.x URLs in lowercase, and redirects match case and trailing slashes exactly.
+const urlVariants = (from) => [...new Set([from, from.toLowerCase()])].flatMap((url) => [url, `${url}/`]);
+const legacyPages = getDocPages()
   .filter((doc) => doc.version === legacy.id)
-  .map((doc) => [doc.route.replace(`${legacyRoot}/`, '/docs/'), doc.route])
+  .map((doc) => doc.route.slice(`${legacyRoot}/`.length));
+for (const page of Object.keys(movedTo)) {
+  if (!legacyPages.includes(page)) throw new Error(`movedTo names an unknown 1.x page: ${page}`);
+}
+const legacyRedirects = legacyPages
+  .map((page) => {
+    const target = legacyTarget(page);
+    if (target && !liveRoutes.has(`/docs/${target}`)) throw new Error(`Legacy redirect target is not a live page: ${target}`);
+    return [`/docs/${page}`, `/docs/${target ?? `${legacy.segment}/${page}`}`];
+  })
   .filter(([from]) => !liveRoutes.has(from))
-  .map(([from, to]) => `${from} ${to} 301`);
+  .flatMap(([from, to]) => urlVariants(from)
+    .filter((url) => !liveRoutes.has(url.replace(/\/$/, '')))
+    .map((url) => `${url} ${to} 301`));
 const versionRedirects = versions.flatMap(({ segment, aliases = [] }) => segment ? [
   `/docs/${segment} /docs/${segment}/introduction 301`,
   `/docs/${segment}/ /docs/${segment}/introduction 301`,
@@ -129,12 +180,15 @@ const versionRedirects = versions.flatMap(({ segment, aliases = [] }) => segment
     `/docs/${alias}/* /docs/${segment}/:splat 301`,
   ]),
 ] : []);
+// Cloudflare wants static rules before dynamic (splat) ones.
+const isDynamic = (rule) => rule.split(' ')[0].includes('*');
 const redirects = [
   '/docs /docs/getting-started 301',
   '/docs/ /docs/getting-started 301',
   '/theme-builder /playground 301',
-  ...versionRedirects,
+  ...versionRedirects.filter((rule) => !isDynamic(rule)),
   ...legacyRedirects,
+  ...versionRedirects.filter(isDynamic),
 ];
 await writeFile(exportFile('/_redirects'), redirects.join('\n') + '\n');
 
