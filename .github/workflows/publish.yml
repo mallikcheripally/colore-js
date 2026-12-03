@@ -1,8 +1,7 @@
 name: Publish
 
-# Stages each release on npm with trusted publishing (OIDC), so no npm token
-# is stored in the repository. A maintainer approves the staged version on
-# npmjs.com with 2FA before it goes live. npm adds a provenance statement
+# Publishes each GitHub release to npm with trusted publishing (OIDC), so no
+# npm token is stored in the repository. npm adds a provenance statement
 # linking the package to this workflow run.
 
 on:
@@ -61,6 +60,6 @@ jobs:
       - name: Verify the packed package
         run: yarn test:package
 
-      # npm 12 adds staged publishing.
-      - name: Stage the release on npm
-        run: npx -y npm@12 stage publish --access public
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Publish to npm
+        run: npx -y npm@12 publish --access public
