@@ -140,7 +140,14 @@
         "concepts/precision-rounding-and-equality"
       ]
     },
-    "comparisons/feature-matrix",
+    {
+      "label": "Comparisons",
+      "items": [
+        "comparisons/feature-matrix",
+        "comparisons/chroma-js",
+        "comparisons/tinycolor2"
+      ]
+    },
     {
       "label": "Release",
       "items": [
