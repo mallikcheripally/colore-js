@@ -2,7 +2,7 @@
 
 > colore-js is a TypeScript color library and CLI: CSS Color 4 parsing, OKLCH-based manipulation, WCAG 2 and APCA contrast with minimal-change repair, CSS Color 4 gamut mapping, and accessible light/dark design systems exported as shadcn/ui, Tailwind v4, CSS variables or DTCG tokens.
 
-Package `colore-js` on npm. {{install}} Legacy 1.x docs live under https://colorejs.dev/docs/1.4.4/. Not the Color.js library (`colorjs.io`).
+Package `colore-js` on npm. {{install}} Legacy 1.x docs live under https://colorejs.dev/docs/1.4.4/introduction. Not the Color.js library (`colorjs.io`).
 
 Entry points:
 

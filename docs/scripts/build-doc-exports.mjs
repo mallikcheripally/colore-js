@@ -123,6 +123,7 @@ const legacyRedirects = getDocPages()
   .map(([from, to]) => `${from} ${to} 301`);
 const versionRedirects = versions.flatMap(({ segment, aliases = [] }) => segment ? [
   `/docs/${segment} /docs/${segment}/introduction 301`,
+  `/docs/${segment}/ /docs/${segment}/introduction 301`,
   ...aliases.flatMap((alias) => [
     `/docs/${alias} /docs/${segment}/introduction 301`,
     `/docs/${alias}/* /docs/${segment}/:splat 301`,
@@ -130,6 +131,7 @@ const versionRedirects = versions.flatMap(({ segment, aliases = [] }) => segment
 ] : []);
 const redirects = [
   '/docs /docs/getting-started 301',
+  '/docs/ /docs/getting-started 301',
   '/theme-builder /playground 301',
   ...versionRedirects,
   ...legacyRedirects,
