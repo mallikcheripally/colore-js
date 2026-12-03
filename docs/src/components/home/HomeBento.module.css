@@ -94,6 +94,46 @@
   text-wrap: balance;
 }
 
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The title link covers the whole card. */
+.cardLink::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+
+.card:has(.cardLink:hover) {
+  border-color: color-mix(in oklab, var(--c-border) 60%, var(--c-text));
+}
+
+.card:has(.cardLink:hover) .cardLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.sectionHeading p a {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
 .cardCopy .description {
   max-width: 37rem;
   margin: 0.48rem 0 0;

@@ -2,8 +2,8 @@
 id: to-hex
 title: toHex
 sidebar_label: toHex
-seo_title: "toHex: Convert a Color to Hex in JavaScript"
-description: "Convert a supported CSS color to hex in JavaScript. Get lowercase six-digit sRGB hex, or eight digits when the color carries a nonopaque alpha."
+seo_title: "toHex: Convert OKLCH, RGB or HSL to Hex in JavaScript"
+description: "Convert OKLCH, RGB, HSL or any CSS color to hex in JavaScript. Get six-digit sRGB hex, or eight digits with alpha, and map wide colors first."
 keywords:
   - colore-js
   - color to hex javascript
@@ -28,6 +28,27 @@ import { toHex } from 'colore-js/fn';
 
 colore('rgb(37 99 235)').hex(); // '#2563eb'
 toHex('rgb(37 99 235)'); // '#2563eb'
+```
+
+## Convert OKLCH to hex
+
+`toHex` reads `oklch()` the same way as any other CSS color. Alpha below `1` adds two more digits.
+
+```ts
+import { toHex } from 'colore-js/fn';
+
+toHex('oklch(0.6 0.15 250)'); // '#2784d5'
+toHex('oklch(0.62 0.19 260 / 0.5)'); // '#3a81f680'
+```
+
+Some OKLCH colors, such as a high-chroma accent from a Tailwind CSS v4 theme, are outside sRGB, so hex can't hold them exactly. `toHex` clips each channel. Map the color into sRGB first if you want a closer match.
+
+```ts
+import { colore } from 'colore-js';
+
+const accent = colore('oklch(0.7 0.3 150)');
+accent.hex(); // '#00cb00', clipped
+accent.toGamut('srgb').hex(); // '#00c248', gamut-mapped
 ```
 
 ## Syntax

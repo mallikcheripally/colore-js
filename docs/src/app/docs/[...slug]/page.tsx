@@ -11,6 +11,7 @@ import remarkGfm from 'remark-gfm';
 import type { Element, ElementContent, Root } from 'hast';
 import { visit } from 'unist-util-visit';
 
+import { baseOpenGraph } from '@/lib/open-graph';
 import { getDoc, getDocById, getDocPages, getSidebar, getSidebarPages, getVersionLink, resolveDocHref } from '@/lib/docs.mjs';
 
 import ApiIndex from './ApiIndex';
@@ -46,14 +47,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
     keywords: doc.version === 'v2' ? undefined : doc.keywords,
     alternates: { canonical: doc.route },
     robots: doc.version !== 'v2' ? { index: false, follow: true } : undefined,
-    openGraph: {
-      title: doc.seoTitle,
-      description: doc.description,
-      url: doc.route,
-      type: 'article',
-      siteName: 'Colore JS',
-      images: [{ url: '/img/social-card-v2.png', width: 1200, height: 630, alt: 'Colore JS: the color library that’s right by default' }],
-    },
+    openGraph: { ...baseOpenGraph, title: doc.seoTitle, description: doc.description, url: doc.route, type: 'article' },
     twitter: { card: 'summary_large_image', title: doc.seoTitle, description: doc.description },
   };
 }

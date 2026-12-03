@@ -2,7 +2,7 @@
 id: dark-mode-colors
 title: Dark mode colors that pass contrast
 sidebar_label: Dark mode colors
-seo_title: Dark Mode Colors That Pass Contrast
+seo_title: Generate Dark Mode Colors from a Brand Color
 description: Build light and dark CSS palettes from a brand color. Check the contrast of page text, muted labels and primary buttons on their own surfaces.
 keywords:
   - colore-js
@@ -18,7 +18,15 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Dark mode colors that pass contrast
 
-A gray label that looks fine on a white card can fade into the dark version. A dark brand button can disappear into the same card. Starting from `#164e63`, you can keep a deep blue button with white text in light mode and use a lighter blue with black text in dark mode.
+A gray label that looks fine on a white card can fade into the dark version. A dark brand button can disappear into the same card. Starting from `#164e63`, you can keep a deep blue button with white text in light mode and use a lighter blue with black text in dark mode. You can compare both modes in the [theme generator](/playground?seed=%23164e63&mode=dark).
+
+```bash
+npm install colore-js
+```
+
+```bash
+yarn add colore-js
+```
 
 ## Measure the pair that fails
 

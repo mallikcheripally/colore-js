@@ -64,7 +64,13 @@ export function SiteFooter() {
           <div className={styles.footerNavigation}>
             <nav aria-label="Documentation" className={styles.footerLinks}>
               <a href={siteLinks.docs}>Getting started</a>
+              <a href="/docs/guides/check-color-contrast">Guides</a>
               <a href="/docs/api/overview">API reference</a>
+              <a href="/docs/comparison">Comparison</a>
+            </nav>
+            <nav aria-label="Tools" className={styles.footerLinks}>
+              <a href={siteLinks.playground}>Theme generator</a>
+              <a href={siteLinks.palette}>Palette generator</a>
             </nav>
             <nav aria-label="Project links" className={styles.footerLinks}>
               {projectLinks.map(({ title, href }) => (

@@ -61,9 +61,10 @@ function toMarkdown(doc) {
       continue;
     }
     if (/^\s*<\/?(details|div)\b[^>]*>\s*$/.test(line)) continue;
-    const rewritten = line.replace(/\]\((\.{1,2}\/[^)\s]*)\)/g, (_, href) =>
-      `](${new URL(resolveDocHref(doc, href), siteUrl).href})`,
-    );
+    const rewritten = line
+      .replace(/\]\((\.{1,2}\/[^)\s]*)\)/g, (_, href) => `](${new URL(resolveDocHref(doc, href), siteUrl).href})`)
+      // Root-relative links need the domain once the Markdown leaves the site.
+      .replace(/\]\((\/[^)\s]*)\)/g, (_, href) => `](${siteUrl}${href})`);
     lines.push(rewritten.replace(/^ {2,4}(?=\S)/, ''));
   }
 

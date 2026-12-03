@@ -3,6 +3,7 @@ import Script from 'next/script';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import { getVersionLinks } from '@/lib/docs.mjs';
+import { baseOpenGraph } from '@/lib/open-graph';
 import SiteHeader, { SiteFooter } from '@/components/site/SiteHeader';
 import './globals.css';
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: { default: 'Colore JS', template: '%s | Colore JS' },
   description: 'Colore is a zero-dependency TypeScript color library. Convert and mix colors in OKLCH, generate on-brand palettes and themes, and keep every text color readable, automatically.',
   icons: { icon: '/img/favicon.ico' },
-  openGraph: { siteName: 'Colore JS', type: 'website', images: [{ url: '/img/social-card-v2.png', width: 1200, height: 630, alt: 'Colore JS: the color library that’s right by default' }] },
+  openGraph: baseOpenGraph,
   twitter: { card: 'summary_large_image' },
 };
 

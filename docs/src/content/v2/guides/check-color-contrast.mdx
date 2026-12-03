@@ -20,6 +20,14 @@ import StructuredData from '@site/src/components/StructuredData';
 
 Your muted label looks fine on white, until you run a contrast check. At 4.48:1, `#777777` falls short of the 4.5:1 WCAG AA minimum for normal text. Colore can measure the pair and find a nearby gray that passes.
 
+```bash
+npm install colore-js
+```
+
+```bash
+yarn add colore-js
+```
+
 ## Check the color against its actual background
 
 Start with [contrastRatio](/docs/api/operations/accessibility/contrast-ratio-wcag) to see how close you are to the limit. Use [isReadable](/docs/api/operations/accessibility/is-readable) for the pass or fail decision. Both take the text color and the background behind it.

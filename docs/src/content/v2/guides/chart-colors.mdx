@@ -2,8 +2,8 @@
 id: chart-colors
 title: Accessible chart colors for dashboards
 sidebar_label: Chart colors
-seo_title: Accessible Chart Colors for Dashboards
-description: Generate distinct colors for dashboard series in light and dark mode. Check each mark against its plot background and give readers a cue beyond color.
+seo_title: Colorblind-Friendly Chart Colors in JavaScript
+description: Generate dashboard series colors in JavaScript that stay distinct for red-green color blindness, in light and dark mode, with a cue beyond color.
 keywords:
   - colore-js
   - accessible chart colors
@@ -19,6 +19,14 @@ import StructuredData from '@site/src/components/StructuredData';
 # Accessible chart colors for dashboards
 
 Four lines in a signup chart need to stand apart from each other and from the plot. On a pale card, a light teal stroke can be hard to spot. On a dark card, the same palette does a different job. Generate colors for each background, ranked by how distinct they stay for readers with red-green color blindness, then give each series a line style and label that stay the same across themes.
+
+```bash
+npm install colore-js
+```
+
+```bash
+yarn add colore-js
+```
 
 <ColorSwatches colors={['#1781d4','#bf2e0f','#a7207b','#f35a86']} labels={['Direct','Search','Referral','Email']} background="#f8fafc" />
 <ColorSwatches colors={['#70b2fb','#bcdb29','#ec5480','#2feac3']} labels={['Direct','Search','Referral','Email']} background="#0f172a" />

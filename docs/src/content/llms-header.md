@@ -14,7 +14,7 @@ Conventions that differ from other color libraries:
 
 - `/fn` functions that return a color return a CSS string: hex when the color fits sRGB, otherwise `color(display-p3 …)` or `oklch(…)`. `toHex` clips explicitly.
 - `contrastRatio` returns a number (WCAG 2 ratio, 1–21) and `contrastAPCA` returns the Lc magnitude (0–108).
-- Every contrast API takes the same options: `algorithm: 'wcag2' | 'apca'`, `level: 'aa' | 'aaa'`, `intent: 'text' | 'largeText' | 'ui' | 'focus' | 'decorative'`, or an explicit `target`.
+- `isReadable` and `ensureContrast` take the same target options: `algorithm: 'wcag2' | 'apca'`, `level: 'aa' | 'aaa'`, `intent: 'text' | 'largeText' | 'ui' | 'focus' | 'decorative'`, or an explicit `target`. `generateSystem`, `audit`, `auditCssVariables` and `fixCssVariables` take `algorithm` and `level`. `contrastRatio`, `contrastAPCA` and `bestTextColor` take no options: `bestTextColor` picks by APCA from an optional list of candidates.
 - Percent amounts are 0–100 (`lighten(c, 10)` is 10%). Ratios (`mix`, `interpolate`) are 0–1.
 - Untagged `{ r, g, b }` objects are 0–255. `{ space: 'srgb', r, g, b }` is 0–1, like CSS `color(srgb …)` and Figma. Object outputs use `alpha`.
 - Unknown options and out-of-range inputs throw a `ColorError` that names the fix instead of returning a guessed color.

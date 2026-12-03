@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { baseOpenGraph } from '@/lib/open-graph';
+
 import CopyButton from '../components/home/CopyButton';
 import HomeAgents from '../components/home/HomeAgents';
 import HomeBento from '../components/home/HomeBento';
@@ -8,13 +10,15 @@ import SystemPreview from '../components/home/SystemPreview';
 import styles from './page.module.css';
 
 const siteUrl = 'https://colorejs.dev';
+const title = 'Colore JS: TypeScript Color Library for OKLCH and Themes';
 const description =
-  'Colore (colore-js) is a zero-dependency TypeScript color library. Convert and mix colors in OKLCH, generate on-brand palettes and themes, and keep text readable.';
+  'Zero-dependency TypeScript color library for JavaScript. Convert and mix colors in OKLCH, check WCAG and APCA contrast, and build Tailwind or shadcn/ui themes.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Colore: TypeScript Color Library, Right by Default | colore-js' },
+  title: { absolute: title },
   description,
   alternates: { canonical: '/' },
+  openGraph: { ...baseOpenGraph, title, description, url: '/' },
 };
 
 const structuredData = {
@@ -34,9 +38,9 @@ const structuredData = {
     {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
-      name: 'Colore',
-      alternateName: ['colore-js', 'Colore JS'],
-      url: siteUrl,
+      name: 'Colore JS',
+      alternateName: ['Colore', 'colore-js'],
+      url: `${siteUrl}/`,
       inLanguage: 'en-US',
       publisher: { '@id': `${siteUrl}/#person` },
     },
@@ -64,7 +68,7 @@ const structuredData = {
       '@type': 'WebPage',
       '@id': `${siteUrl}/#webpage`,
       url: `${siteUrl}/`,
-      name: 'Colore: TypeScript Color Library, Right by Default',
+      name: title,
       isPartOf: { '@id': `${siteUrl}/#website` },
       about: { '@id': `${siteUrl}/#software-source-code` },
       inLanguage: 'en-US',

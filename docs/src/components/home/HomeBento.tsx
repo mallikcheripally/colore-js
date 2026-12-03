@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { Check } from 'lucide-react';
 
@@ -158,6 +159,7 @@ const cards = [
   {
     eyebrow: 'PALETTES',
     title: 'Your brand, in every shade',
+    href: '/docs/guides/tailwind-v4-colors',
     copy: 'One color becomes a full 50–950 scale that stays unmistakably yours, with clean midtones and tints that stay on brand.',
     style: styles.paletteCard,
     Visual: PaletteVisual,
@@ -165,6 +167,7 @@ const cards = [
   {
     eyebrow: 'THEMES',
     title: 'Light and dark, done in one go',
+    href: '/playground',
     copy: 'Backgrounds, surfaces, text and buttons for both modes, generated together.',
     style: styles.themeCard,
     Visual: ThemeVisual,
@@ -172,6 +175,7 @@ const cards = [
   {
     eyebrow: 'CONTRAST',
     title: "Text that's always readable",
+    href: '/docs/guides/check-color-contrast',
     copy: 'Colore spots low-contrast text and fixes it automatically, without washing out your design.',
     style: styles.contrastCard,
     Visual: ContrastVisual,
@@ -179,13 +183,15 @@ const cards = [
   {
     eyebrow: 'DATA VIZ',
     title: 'Charts everyone can read',
-    copy: 'Series colors that stay distinct for every viewer, including the 1 in 12 men with color blindness.',
+    href: '/docs/guides/chart-colors',
+    copy: 'Series colors picked to stay distinct for readers with red-green color blindness, which affects about 1 in 12 men.',
     style: styles.chartCard,
     Visual: ChartVisual,
   },
   {
     eyebrow: 'CLI',
     title: 'Catch bad colors before your users do',
+    href: '/docs/agents',
     copy: 'Check your whole theme and fix contrast failures in CI with one command.',
     style: styles.cliCard,
     Visual: CliVisual,
@@ -193,6 +199,7 @@ const cards = [
   {
     eyebrow: 'COLOR ENGINE',
     title: 'Speaks every color CSS does',
+    href: '/docs/guides/oklch-in-javascript',
     copy: 'Hex to OKLCH to Display P3, with perceptual math that keeps colors vibrant and on hue.',
     style: styles.engineCard,
     Visual: EngineVisual,
@@ -210,15 +217,18 @@ export default function HomeBento({ install, actionClassName, children }: {
       <section aria-labelledby="home-feature-heading">
         <div className={styles.sectionHeading}>
           <h2 id="home-feature-heading">Every color decision handled</h2>
-          <p>Palettes, themes, contrast, charts and CSS output in one zero-dependency TypeScript library.</p>
+          <p>
+            Palettes, themes, contrast, charts and CSS output in one zero-dependency TypeScript library.
+            See <Link href="/docs/comparison">how it compares with chroma.js, culori and Color.js</Link>.
+          </p>
         </div>
         <div className={styles.grid}>
-          {cards.map(({ eyebrow, title, copy, style, Visual }) => (
+          {cards.map(({ eyebrow, title, href, copy, style, Visual }) => (
             <article key={eyebrow} className={`${styles.card} ${style}`}>
               <div className={styles.visual}><Visual /></div>
               <div className={styles.cardCopy}>
                 <p className={styles.eyebrow}>{eyebrow}</p>
-                <h3>{title}</h3>
+                <h3><Link className={styles.cardLink} href={href}>{title}</Link></h3>
                 <p className={styles.description}>{copy}</p>
               </div>
             </article>
