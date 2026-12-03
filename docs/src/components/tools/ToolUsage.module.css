@@ -1,0 +1,104 @@
+.usage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.copy h2 {
+  margin: 0;
+  color: var(--c-text-strong);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.copy p {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  color: var(--c-muted);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.copy a,
+.links a {
+  color: var(--c-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.copy a:hover,
+.links a:hover {
+  color: var(--c-link-hover);
+}
+
+.snippets {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.snippet {
+  min-width: 0;
+  margin: 0;
+}
+
+.snippet figcaption {
+  margin-bottom: 0.4rem;
+  color: var(--c-muted);
+  font-size: 0.8125rem;
+}
+
+.code {
+  position: relative;
+}
+
+.code pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.9rem 3rem 0.9rem 1rem;
+  overflow: auto;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  background: var(--c-raised);
+  color: var(--c-text);
+  font-family: var(--font-mono, ui-monospace);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.output .code pre {
+  max-height: 24rem;
+}
+
+.copyButton {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+}
+
+.output summary {
+  color: var(--c-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.output[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .usage { grid-template-columns: minmax(0, 1fr); }
+}

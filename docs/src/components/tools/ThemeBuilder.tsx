@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link2, Moon, Sun } from 'lucide-react';
 import { generateSystem } from '@colore/system/generator';
@@ -13,6 +14,7 @@ import { ReleaseSpotlight } from './PlaygroundReleaseSpotlight';
 import ToolCodeView, { type ToolCodeFormat } from './ToolCodeView';
 import toolCodeStyles from './ToolCodeView.module.css';
 import ToolSeedControl from './ToolSeedControl';
+import ToolUsage from './ToolUsage';
 import { updateToolQuery, useToolSeed } from './tool-state';
 import styles from './ThemeBuilder.module.css';
 
@@ -130,6 +132,18 @@ const buttonColors = {
   }
 }
 
+// The same theme in code, with the options that change the output.
+function usageSnippet(system: ColorSystem, seed: string) {
+  const { level, neutralHue, roleSeeds } = system.config;
+  const options = [
+    level === 'aa' ? '' : `level: '${level}'`,
+    neutralHue === 'auto' ? '' : `neutralHue: ${neutralHue}`,
+    roleSeeds.neutral ? `roleSeeds: { neutral: '${roleSeeds.neutral}' }` : '',
+  ].filter(Boolean);
+  const args = options.length ? `'${seed}', {\n  ${options.join(',\n  ')},\n}` : `'${seed}'`;
+  return `import { generateSystem } from 'colore-js';\n\nconst css = generateSystem(${args}).toShadcnCss();`;
+}
+
 export default function ThemeBuilder() {
   const { seed, draft, setDraft, setSeed, error } = useToolSeed();
   const [mode, setMode] = useState<ThemeMode>('light');
@@ -187,8 +201,8 @@ export default function ThemeBuilder() {
     <main id="main-content" className={styles.builder}>
       <header className={`site-container ${styles.heading}`}>
         <div>
-          <h1>Color Playground</h1>
-          <p>One color system across 18 interactive product features.</p>
+          <h1>Theme generator for shadcn/ui and Tailwind CSS v4</h1>
+          <p>Pick a brand color and preview its light and dark theme on 18 UI examples.</p>
         </div>
         <div className={styles.headingActions}>
           <button className={toolCodeStyles.secondaryButton} type="button" onClick={copyLink}><Link2 size={15} aria-hidden="true" /> Share</button>
@@ -263,6 +277,34 @@ export default function ThemeBuilder() {
           </div>
         </div>
       </div>
+      <ToolUsage
+        id="playground-usage"
+        heading="Use this theme in your app"
+        snippets={[
+          { label: 'Install', code: 'npm install colore-js' },
+          { label: 'Generate the same theme in code', code: usageSnippet(system, seed) },
+          { label: 'Or apply the brand color to an existing globals.css', code: `npx colore-js theme "${seed}" --apply app/globals.css${level === 'aaa' ? ' --level aaa' : ''} --write` },
+        ]}
+        output={{ label: `shadcn/ui CSS for ${seed}`, code: system.toShadcnCss() }}
+        links={[
+          { href: '/docs/guides/shadcn-theme-from-one-color', label: 'shadcn/ui theme guide' },
+          { href: '/docs/guides/tailwind-v4-colors', label: 'Tailwind CSS v4 colors guide' },
+          { href: '/docs/guides/dark-mode-colors', label: 'Dark mode colors guide' },
+          { href: '/docs/api/system/generate-system', label: 'generateSystem reference' },
+        ]}
+      >
+        <p>
+          Colore builds the light and dark theme from your color with{' '}
+          <Link href="/docs/api/system/generate-system">generateSystem</Link>. Every text color is paired with a
+          background it passes contrast on, in both modes, at the level you pick above. Copy the shadcn/ui variables
+          below into globals.css, or use View code for Tailwind CSS v4, plain CSS variables or JavaScript.
+        </p>
+        <p>
+          The code snippet generates the same theme with the options you picked above, so you can regenerate it
+          when the brand changes. If your project already has a globals.css, the Colore CLI applies a theme from the
+          same brand color to it, updating the color tokens it recognizes in their existing format.
+        </p>
+      </ToolUsage>
     </main>
   );
 }

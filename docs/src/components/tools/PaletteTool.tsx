@@ -9,6 +9,7 @@ import { siteLinks } from '@/components/site/site-links';
 import PaletteCollections, { hitsBackdrop } from './PaletteCollections';
 import collectionStyles from './PaletteCollections.module.css';
 import ToolCodeView from './ToolCodeView';
+import ToolUsage from './ToolUsage';
 import { paletteColorKey, type PaletteColor } from './palette-exports';
 import { usePaletteWorkspace, type CustomColor } from './palette-workspace';
 import { normalizeSeed, toolHref } from './tool-state';
@@ -61,6 +62,12 @@ type CopyLabel = 'Hex' | 'RGB' | 'OKLCH' | 'OKLab' | 'Link';
 type CopyFeedback = { label: CopyLabel; value: string; copied: boolean };
 
 const MOBILE_INSPECTOR = '(max-width: 56rem)';
+
+function tailwindTheme(family: Family) {
+  const name = family.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+  const lines = family.steps.map(({ shade, hex }) => `  --color-${name}-${shade}: ${hex.toLowerCase()};`);
+  return ['@theme {', ...lines, '}'].join('\n');
+}
 
 function makeFamily(id: string, name: string, seed: string): Family {
   const hexSeed = seed.toUpperCase();
@@ -490,8 +497,8 @@ export default function PaletteTool() {
     <main id="main-content" className={`site-container ${styles.page}`}>
       <header className={styles.header}>
         <div>
-          <h1>Palette</h1>
-          <p>Explore {FAMILIES.length} color scales. Pick any shade to copy its values or save it to a palette.</p>
+          <h1>Color palette generator</h1>
+          <p>Type a hex color to get its 50–950 scale, or explore {FAMILIES.length} named scales. Pick any shade to copy its values or save it to a palette.</p>
         </div>
         <div className={styles.headerActions}>
           <div className={styles.shareGroup}>
@@ -660,6 +667,31 @@ export default function PaletteTool() {
           onAddAll={() => addColors(allColors)}
         />
       </dialog>
+      <ToolUsage
+        id="palette-usage"
+        contained={false}
+        heading="How the scales are made"
+        snippets={[
+          { label: 'Install', code: 'npm install colore-js' },
+          { label: 'Generate this scale in code', code: `import { palette } from 'colore-js/fn';\n\nconst shades = palette('${family.seed.toLowerCase()}');` },
+        ]}
+        output={{ label: `Tailwind CSS v4 @theme for ${family.name}`, code: tailwindTheme(family) }}
+        links={[
+          { href: '/docs/guides/tailwind-v4-colors', label: 'Tailwind CSS v4 colors guide' },
+          { href: '/docs/api/operations/scales-and-palette/palette', label: 'palette reference' },
+          { href: '/playground', label: 'Theme generator' },
+        ]}
+      >
+        <p>
+          Each scale has eleven steps named 50 to 950, the shade names Tailwind CSS uses. Colore&apos;s{' '}
+          <Link href="/docs/api/operations/scales-and-palette/palette">palette</Link> function builds them in OKLCH and
+          places your color at the step closest to its lightness, so the hex you typed stays in the scale unchanged.
+        </p>
+        <p>
+          Save shades to a palette under My palettes and download it as CSS variables, a Tailwind CSS v4 @theme block
+          or DTCG design tokens.
+        </p>
+      </ToolUsage>
     </main>
   );
 }

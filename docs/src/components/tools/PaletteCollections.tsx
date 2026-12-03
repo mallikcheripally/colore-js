@@ -2,10 +2,11 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type MouseEvent, type RefObject } from 'react';
 import { Check, ChevronDown, Copy, Download, Pencil, Plus, Trash2, X } from 'lucide-react';
-import { serializePalette, type NamedPalette, type PaletteColor } from './palette-exports';
+import { trackEvent } from '@/lib/analytics';
+import { serializePalette, type NamedPalette, type PaletteColor, type PaletteExportFormat } from './palette-exports';
 import styles from './PaletteCollections.module.css';
 
-type Format = 'css' | 'json';
+type Format = PaletteExportFormat;
 type ExportFile = ReturnType<typeof serializePalette>;
 type Feedback = { file: ExportFile; message: string };
 type ColorGroup = { id: string; name: string; colors: PaletteColor[] };
@@ -28,6 +29,7 @@ type Props = {
 
 const formats = [
   { id: 'css', label: 'CSS' },
+  { id: 'tailwind', label: 'Tailwind v4' },
   { id: 'json', label: 'JSON' },
 ] as const;
 
@@ -80,7 +82,7 @@ export default function PaletteCollections({
     () => serializePalette({ ...palette, name: paletteName(palette.name) }, format, includePaletteName),
     [palette, format, includePaletteName],
   );
-  const formatLabel = format.toUpperCase();
+  const formatLabel = formats.find(option => option.id === format)?.label ?? format;
   const colorCount = palette.colors.length;
   const canAddAll = includedCount < libraryCount;
   const countLabel = colorCount.toLocaleString('en-US');
@@ -143,6 +145,7 @@ export default function PaletteCollections({
     try {
       await navigator.clipboard.writeText(exported.content);
       setFeedback({ file: exported, message: `${formatLabel} copied` });
+      trackEvent('copy_palette_export', { format });
     } catch {
       if (preview.current?.value === exported.content && dialog.current?.open) {
         preview.current.focus();

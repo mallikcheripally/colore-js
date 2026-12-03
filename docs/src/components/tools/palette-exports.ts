@@ -76,7 +76,9 @@ function colorToken(hex: string): DTCGToken {
   return { $type: 'color', $value: { colorSpace: 'srgb', components, hex } };
 }
 
-export function serializePalette(palette: NamedPalette, format: 'css' | 'json', includePaletteName = true): {
+export type PaletteExportFormat = 'css' | 'tailwind' | 'json';
+
+export function serializePalette(palette: NamedPalette, format: PaletteExportFormat, includePaletteName = true): {
   filename: string;
   content: string;
   mimeType: string;
@@ -85,14 +87,16 @@ export function serializePalette(palette: NamedPalette, format: 'css' | 'json', 
   const slug = includePaletteName ? slugify(name) || 'palette' : 'palette';
   const families = groupColors(palette.colors);
 
-  if (format === 'css') {
+  if (format === 'css' || format === 'tailwind') {
     const prefix = includePaletteName ? `--color-${slug}-` : '--color-';
     const declarations = families.flatMap(family => family.shades.map(([shade, hex]) =>
       `  ${prefix}${family.slug}-${shade}: ${hex};`,
     ));
+    // Tailwind CSS v4 turns --color-* variables in @theme into utilities such as bg-<name>-500.
+    const tailwind = format === 'tailwind';
     return {
-      filename: `colore-${slug}.css`,
-      content: [':root {', ...declarations, '}', ''].join('\n'),
+      filename: `colore-${slug}${tailwind ? '.theme' : ''}.css`,
+      content: [tailwind ? '@theme {' : ':root {', ...declarations, '}', ''].join('\n'),
       mimeType: 'text/css;charset=utf-8',
     };
   }
