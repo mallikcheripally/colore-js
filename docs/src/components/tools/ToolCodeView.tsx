@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Code2, X } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 import styles from './ToolCodeView.module.css';
 
 export type ToolCodeFormat = 'js' | 'css' | 'tailwind' | 'shadcn';
@@ -35,6 +36,7 @@ export default function ToolCodeView({ formats = javaScriptOnly, getSource, apiL
     try {
       await navigator.clipboard.writeText(source);
       setStatus({ source, message: 'Code copied' });
+      trackEvent('copy_tool_code', { format });
     } catch {
       setStatus({ source, message: 'Select and copy the code below.' });
     }

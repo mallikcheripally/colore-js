@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
+import { trackCopy } from '@/lib/analytics';
+
 import styles from './CopyButton.module.css';
 
 type CopyFeedback = { type: 'copied' | 'failed'; message: string };
@@ -20,6 +22,7 @@ export default function CopyButton({ text, label }: { text: string; label: strin
     try {
       await navigator.clipboard.writeText(text);
       setFeedback({ type: 'copied', message: 'Copied' });
+      trackCopy(text);
     } catch {
       setFeedback({ type: 'failed', message: 'Copy unavailable' });
     }

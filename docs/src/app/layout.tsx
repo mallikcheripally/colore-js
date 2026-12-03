@@ -29,13 +29,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         {analytics && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+            {/* The stub runs early so copy events queue in dataLayer; gtag.js itself loads after the page. */}
             <Script id="google-analytics" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${gaId}');`}
             </Script>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
           </>
         )}
       </body>

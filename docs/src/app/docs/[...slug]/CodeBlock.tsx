@@ -3,6 +3,8 @@
 import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 
+import { trackCopy } from '@/lib/analytics';
+
 import styles from './docs.module.css';
 
 export default function CodeBlock({ children, ...props }: ComponentProps<'pre'>) {
@@ -19,8 +21,10 @@ export default function CodeBlock({ children, ...props }: ComponentProps<'pre'>)
     const code = pre.current?.querySelector('code');
     if (!code) return;
     try {
-      await navigator.clipboard.writeText(code.textContent.replace(/\n$/, ''));
+      const text = code.textContent.replace(/\n$/, '');
+      await navigator.clipboard.writeText(text);
       setMessage('Copied');
+      trackCopy(text);
     } catch {
       setMessage('Copy unavailable');
     }

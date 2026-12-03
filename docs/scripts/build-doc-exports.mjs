@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -192,20 +193,43 @@ const redirects = [
 ];
 await writeFile(exportFile('/_redirects'), redirects.join('\n') + '\n');
 
-// Serve llms files as plain text and cache hashed assets.
+// Serve llms files as plain text, keep text copies out of search results, and cache hashed assets.
 await writeFile(exportFile('/_headers'), [
   '/llms.txt',
   '  Content-Type: text/plain; charset=utf-8',
   '/llms-full.txt',
   '  Content-Type: text/plain; charset=utf-8',
+  // Next.js RSC payloads, the llms files and license.txt are not pages.
+  '/*.txt',
+  '  X-Robots-Tag: noindex',
+  // Each Markdown copy of a docs page points search engines at the HTML page.
+  '/docs/*.md',
+  `  Link: <${siteUrl}/docs/:splat>; rel="canonical"`,
   '/_next/static/*',
   '  Cache-Control: public, max-age=31536000, immutable',
 ].join('\n') + '\n');
 
 await copyFile(new URL('../../LICENSE', import.meta.url), exportFile('/license.txt'));
 
+// lastmod is the last commit date of the files behind each page. A shallow clone would give every file
+// the same date, so lastmod is left out unless the full history is there.
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const fullHistory = (() => {
+  try { return git('rev-parse', '--is-shallow-repository') === 'false'; } catch { return false; }
+})();
+const lastmod = (files) => {
+  if (!fullHistory || !files) return '';
+  try {
+    const date = git('log', '-1', '--format=%cs', '--', ...files);
+    return date ? `<lastmod>${date}</lastmod>` : '';
+  } catch { return ''; }
+};
+const sourcesFor = new Map(current.map((doc) => [doc.route, [path.join('src/content/v2', doc.source)]]));
+sourcesFor.set('/', ['src/app/page.tsx', 'src/components/home']);
+sourcesFor.set('/playground', ['src/app/playground', 'src/components/tools']);
+sourcesFor.set('/palette', ['src/app/palette', 'src/components/tools']);
 const sitemap = ['/', '/playground', '/palette', ...liveRoutes].sort()
-  .map((route) => `  <url><loc>${siteUrl}${route}</loc></url>`).join('\n');
+  .map((route) => `  <url><loc>${siteUrl}${route}</loc>${lastmod(sourcesFor.get(route))}</url>`).join('\n');
 await writeFile(exportFile('/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`,
 );
