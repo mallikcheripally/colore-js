@@ -219,7 +219,7 @@ export default function HomeBento({ install, actionClassName, children }: {
           <h2 id="home-feature-heading">Every color decision handled</h2>
           <p>
             Palettes, themes, contrast, charts and CSS output in one zero-dependency TypeScript library.
-            See <Link href="/docs/comparison">how it compares with chroma.js, culori and Color.js</Link>.
+            See <Link href="/docs/comparison">how it compares with chroma.js, tinycolor2, culori and Color.js</Link>.
           </p>
         </div>
         <div className={styles.grid}>

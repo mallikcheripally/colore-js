@@ -3,7 +3,7 @@ id: feature-matrix
 slug: comparison
 title: "Colore compared"
 sidebar_label: "Comparison"
-seo_title: "Chroma.js vs Culori vs Color.js vs Colore Compared"
+seo_title: "Chroma.js vs Culori vs Color.js vs TinyColor: JS Color Library Comparison"
 description: "Compare Chroma.js, Culori, Color.js, tinycolor2 and colord with Colore feature by feature: OKLCH and wide gamut, contrast, themes and bundle size."
 keywords:
   - javascript color library comparison
@@ -23,7 +23,7 @@ export const unavailableIcon = { color: 'var(--c-subtle)' };
 
 # Colore compared
 
-Colore can [repair a low-contrast color](../api/intelligence/ensure-contrast), [generate light and dark themes](../api/system/generate-system) for shadcn/ui and Tailwind CSS v4, and [update the theme file you already have](../api/system/apply-theme-to-css). Its [coding-agent skill](../agents) gives your editor access to the same theme and contrast commands. This page compares it with five other JavaScript color libraries. Colore (`colore-js` on npm) is a separate project from Color.js (`colorjs.io`), which has a similar name.
+Colore can [repair a low-contrast color](../api/intelligence/ensure-contrast), [generate light and dark themes](../api/system/generate-system) for shadcn/ui and Tailwind CSS v4, and [update the theme file you already have](../api/system/apply-theme-to-css). None of the five other libraries compared below can do any of those. Colore's [coding-agent skill](../agents) also gives your editor the same theme and contrast commands. Colore (`colore-js` on npm) is a separate project from Color.js (`colorjs.io`), which has a similar name.
 
 > Checked December 3, 2026.
 
@@ -61,8 +61,8 @@ The grid covers built-in features. Each library can also mix colors in code.
       <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
       <td><span role="img" aria-label="Supported" style={supportedIcon}>✓</span></td>
       <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Clips to sRGB</td>
-      <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Plugin, clips to sRGB</td>
       <td><span role="img" aria-label="Unavailable" style={unavailableIcon}>—</span></td>
+      <td><span role="img" aria-label="Partial support" style={partialIcon}>◐</span> Plugin, clips to sRGB</td>
     </tr>
     <tr>
       <td>Read and write Display-P3 CSS</td>
@@ -172,7 +172,7 @@ Chroma.js is built for data visualization: scales with domains and classes, bezi
 
 ## Colore and tinycolor2
 
-tinycolor2 is small and has been stable for years, but it can't read `oklch()` or `color()`, so Tailwind CSS v4 and current shadcn/ui colors come back invalid. Its lighten and darken work in HSL. [Moving from tinycolor2](./tinycolor2) maps each method to Colore and shows where the results differ.
+tinycolor2 is small and has been stable for years, but it can't read `oklch()` or `color()`, so Tailwind CSS v4 and current shadcn/ui colors come back invalid. Its lighten and darken work in HSL, so `lighten(20)` on violet-500 keeps only 40% of the chroma. [Moving from tinycolor2](./tinycolor2) maps each method to Colore and shows where the results differ.
 
 ## Colore and Culori
 
@@ -180,7 +180,7 @@ Culori covers many more color spaces and lets you register only the ones your ap
 
 ## Colore and Color.js
 
-Color.js converts across spaces such as Rec. 2020 and ProPhoto RGB and lets you choose a chromatic adaptation method. It is written by editors of the CSS color specifications. Choose it when you need that range and precision rather than UI themes.
+Color.js converts across more spaces than Colore, such as Rec. 2020 and ProPhoto RGB, and lets you choose a chromatic adaptation method. Choose it for color science work across those spaces. It has no contrast repair or theme generation.
 
 ## Colore and colord
 
@@ -195,9 +195,9 @@ colord has a very small core and adds features through plugins, including WCAG c
 | Chroma.js 3.3.0 | 16.7 kB | Whole package |
 | Culori 4.0.2 | 22.2 kB | Whole package |
 | Color.js 0.7.1 | 32.4 kB | Whole package |
-| Colore 2.0.1 | 10 to 39 KiB | One `/fn` function up to all root exports |
+| Colore 2.0.1 | 10 to 40 kB | One `/fn` function up to all root exports |
 
-The first five rows are bundlephobia's whole-package sizes, so they count everything even when your bundler would drop part of it. Colore's row is measured per import with Rollup and Terser. See [performance and bundling](../advanced/performance-and-bundling) for the full Colore table.
+The first five rows are bundlephobia's whole-package sizes, so they count everything even when your bundler would drop part of it. Colore's row is measured per import with Rollup and Terser. See [performance and bundling](../advanced/performance-and-bundling) for the full Colore table. Colore's upper figure includes contrast repair, auditing and theme generation, which none of the other five libraries has.
 
 ## Library references
 

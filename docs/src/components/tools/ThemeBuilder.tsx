@@ -300,10 +300,10 @@ export default function ThemeBuilder() {
           below into globals.css, or use View code for Tailwind CSS v4, plain CSS variables or JavaScript.
         </p>
         <p>
-          The code snippet generates the same theme with the options you picked above, so you can regenerate it
-          when the brand changes. If your project already has a globals.css, the Colore CLI applies a theme from the
-          same brand color to it, updating the color tokens it recognizes in their existing format. The CLI uses
-          Colore's default brand-tinted surfaces, not the Surface tone picked here.
+          If your project already has a globals.css, the Colore CLI applies a theme from the same brand color to it,
+          updating the color tokens it recognizes in their existing format. The CLI uses Colore&apos;s default
+          brand-tinted surfaces, not the Surface tone picked here. The code snippet generates the same theme with the
+          options you picked above, so you can regenerate it whenever the brand changes.
         </p>
       </ToolUsage>
     </main>

@@ -3,8 +3,8 @@ id: tinycolor2
 slug: comparison/tinycolor2
 title: "Moving from tinycolor2 to Colore"
 sidebar_label: "tinycolor2"
-seo_title: "tinycolor2 Alternative with OKLCH Support: Moving to Colore"
-description: "tinycolor2 can't read oklch() or Display P3 colors. Map each tinycolor2 call to Colore, see where the results differ, and decide if switching is worth it."
+seo_title: "TinyColor Alternative with OKLCH: tinycolor2 to Colore"
+description: "TinyColor (tinycolor2) turns oklch() and Display P3 colors into black. Map each tinycolor2 call to Colore and see which results change when you switch."
 keywords:
   - tinycolor2 alternative
   - tinycolor alternative
@@ -19,7 +19,7 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Moving from tinycolor2 to Colore
 
-tinycolor2 is small and has worked the same way for years, but it was written before CSS had `oklch()`. Tailwind CSS v4 writes its default colors in OKLCH, and so do current shadcn/ui themes. If your app reads those colors with tinycolor2, it gets an invalid color back, and tinycolor2 doesn't throw. It turns the value into black.
+tinycolor2 was written before CSS had `oklch()`. Tailwind CSS v4 writes its default colors in OKLCH, and so do current shadcn/ui themes. Pass one of those colors to tinycolor2 and it doesn't throw an error. It returns black.
 
 ```js
 import tinycolor from 'tinycolor2';
@@ -29,7 +29,7 @@ tinycolor('oklch(0.6 0.2 260)').toHexString(); // '#000000'
 tinycolor('color(display-p3 1 0 0)').isValid(); // false
 ```
 
-Colore reads every CSS Color 4 format, including `oklch()`, `lab()`, `color()` and `color-mix()`.
+Colore reads every CSS Color 4 format, including `oklch()`, `lab()`, `color()` and `color-mix()`. It's written in TypeScript and ships its own types, where tinycolor2 needs `@types/tinycolor2`.
 
 ```js
 import { isValidColor, toHex } from 'colore-js/fn';
@@ -44,9 +44,9 @@ npm install colore-js
 
 The outputs on this page come from tinycolor2 1.6.0 and colore-js 2.0.1, run on December 3, 2026.
 
-## Two differences in how you call it
+## Calling Colore instead of tinycolor2
 
-tinycolor2 wraps every color in an object, and you call a format method at the end. Colore has two styles. The functions in `colore-js/fn` take a color and return a CSS string, which is hex when the result fits sRGB. The `Color` class chains like tinycolor2 does.
+tinycolor2 wraps every color in an object, and you call a format method at the end. Colore's `Color` class chains the same way. Colore also has plain functions in `colore-js/fn` that take a color and return a CSS string, hex when the result fits sRGB.
 
 ```js
 import tinycolor from 'tinycolor2';
@@ -58,22 +58,22 @@ colore('#2563eb').lighten(10).hex();            // '#3272fb'
 lighten('#2563eb', 10);                         // '#3272fb'
 ```
 
-The results differ, and that's the second difference. tinycolor2 does most of its math in HSL. Colore does it in OKLCH, so a change in lightness keeps the hue you see. The next sections show where that changes your output.
+The lighter blue differs because tinycolor2 does most of its math in HSL and Colore does it in OKLCH, where a change in lightness keeps the color's hue and chroma.
 
 ## Method by method
 
 | tinycolor2 | Colore | Result |
 | --- | --- | --- |
 | `tinycolor(x).isValid()` | `isValidColor(x)` | Same for formats tinycolor2 reads. Colore also reads OKLCH, Lab, `color()` and `color-mix()`. |
-| `.toHexString()` | `toHex(x)` | Same for opaque colors. With alpha, Colore returns 8 digits, `#2563eb80`, where tinycolor2 drops the alpha. |
+| `.toHexString()` / `.toHex8String()` | `toHex(x)` | Same. Colore adds the two alpha digits only when alpha is below 1 (`#2563eb80`), so one call covers both. |
 | `.toRgbString()` | `toRgb(x)` | Same values, written `rgb(37 99 235)` instead of `rgb(37, 99, 235)` |
 | `.toHslString()` | `toHsl(x)` | Same values, written `hsl(221 83% 53%)` |
 | `.setAlpha(0.5)` | `setAlpha(x, 0.5)` | Same color. Colore returns `#2563eb80`. |
 | `.getLuminance()` | `luminance(x)` | Same |
 | `tinycolor.readability(a, b)` | `contrastRatio(a, b)` | Same WCAG 2 ratio |
 | `tinycolor.isReadable(a, b)` | `isReadable(a, b)` | Same default: WCAG AA for normal text, 4.5:1 |
-| `tinycolor.mostReadable(bg, list)` | `bestTextColor(bg, list)` | Can differ. tinycolor2 uses WCAG 2 and Colore uses APCA. See below. |
-| `.isDark()` / `.isLight()` | `new Color(x).isDark()` / `.isLight()` | Can differ. See below. |
+| `tinycolor.mostReadable(bg, list)` | `new Color(bg).isDark()` or `bestTextColor(bg, list)` | `isDark()` gives the same WCAG 2 pick between black and white. `bestTextColor` picks by APCA. See below. |
+| `.isDark()` / `.isLight()` | `new Color(x).isDark()` / `.isLight()` | Different cutoff. Colore's tells you which text color has more contrast. See below. |
 | `.lighten(n)` / `.darken(n)` | `lighten(x, n)` / `darken(x, n)` | Different math, OKLCH instead of HSL |
 | `.saturate(n)` / `.desaturate(n)` | `saturate(x, n)` / `desaturate(x, n)` | Different math. A saturated result can be wider than sRGB. |
 | `.spin(deg)` | `adjustHue(x, deg)` | Different math, OKLCH hue |
@@ -85,48 +85,49 @@ The results differ, and that's the second difference. tinycolor2 does most of it
 
 All the Colore names in the middle column are exports of `colore-js/fn` except `isDark` and `isLight`, which are methods on the `Color` class.
 
-### Black or white text can flip
+### Black or white text
 
-`mostReadable` picks the candidate with the best WCAG 2 ratio. [`bestTextColor`](../api/operations/accessibility/best-text-color) picks by APCA, a newer contrast model that weighs text and background differently. On Tailwind's blue-500 the two disagree:
+`mostReadable` returns the candidate with the best WCAG 2 ratio. In Colore, `isDark()` makes the same choice between black and white, apart from colors right at the crossover point. The color it picks always reaches at least 4.58:1, which passes WCAG AA for normal text.
 
 ```js
 tinycolor.mostReadable('#3b82f6', ['#000000', '#ffffff']).toHexString(); // '#000000'
-bestTextColor('#3b82f6');                                                // '#ffffff'
+colore('#3b82f6').isDark() ? '#ffffff' : '#000000';                       // '#000000'
+bestTextColor('#3b82f6');                                                  // '#ffffff'
 ```
 
-Across a grid of 4,096 background colors (16 levels per RGB channel), they picked differently between black and white on 1,151, about 28%. If your project must meet WCAG 2, compare the WCAG ratios yourself with `contrastRatio`, or check the pick with `isReadable` and repair it with [`ensureContrast`](../api/intelligence/ensure-contrast). [Black or white text](../guides/black-or-white-text) compares the two methods on every Tailwind 500 shade.
+[`bestTextColor`](../api/operations/accessibility/best-text-color) picks by APCA, a newer contrast method that tinycolor2 doesn't have. It often picks white on saturated mid-tones like this blue, where WCAG 2 picks black. Across a grid of 4,096 background colors (16 levels per RGB channel), it picked differently from `mostReadable` on 1,151, about 28%. [Black or white text](../guides/black-or-white-text) compares the two methods on every Tailwind 500 shade.
 
-### isDark uses a different cutoff
+### isDark tells you which text color to use
 
-tinycolor2 calls a color dark when its perceived brightness is under 128 out of 255. Colore calls it dark when its relative luminance is 0.179 or less, the point where black and white text have the same WCAG contrast on it. They disagree on 627 of the same 4,096 colors, about 15%, so check any code that switches styles on `isDark()`.
+tinycolor2 calls a color dark when its perceived brightness is under 128 out of 255. Colore calls it dark at a relative luminance of 0.179 or less, the point where white text starts to have more WCAG 2 contrast than black. The two cutoffs disagree on 627 of the same 4,096 colors, about 15%. If you switch text color on `isDark()`, those colors get a different text color after you move to Colore, and it's the one with more contrast.
 
-## What changes when you lighten and darken
+## What changes when you lighten
 
-tinycolor2 adds points of HSL lightness. HSL lightness doesn't match what you see, so a lightened yellow drifts toward green and loses its strength. Colore moves OKLCH lightness and keeps the hue and chroma while the result fits in sRGB.
+tinycolor2 adds points of HSL lightness. HSL lightness doesn't track what you see, so `lighten(20)` takes a different-size step on each color and lowers its chroma. Colore moves 20% of the way to white in OKLCH on every color, and keeps the hue and chroma.
 
-```js
-tinycolor('#eab308').lighten(20).toHexString(); // '#fad45e'
-lighten('#eab308', 20);                         // '#f8c02a'
-```
+| Tailwind 500 shade | Chroma | After tinycolor2 `lighten(20)` | After Colore `lighten(x, 20)` |
+| --- | ---: | ---: | ---: |
+| yellow `#eab308` | 0.162 | 0.141 | 0.162 |
+| violet `#8b5cf6` | 0.219 | 0.088 | 0.219 |
+| blue `#3b82f6` | 0.188 | 0.091 | 0.188 |
+| red `#ef4444` | 0.208 | 0.101 | 0.208 |
 
-<ColorSwatches colors={['#eab308', '#fad45e', '#f8c02a']} labels={['Start', 'tinycolor2', 'Colore']} />
+<ColorSwatches colors={['#8b5cf6', '#d0bdfb', 'oklch(0.68450 0.21892 292.72)']} labels={['Violet 500', 'tinycolor2', 'Colore']} />
 
-In OKLCH terms, the start color has hue 86.0 and chroma 0.162. tinycolor2's result has hue 91.3 and chroma 0.141. Colore's has hue 85.8 and chroma 0.162.
+On violet, blue and red, tinycolor2's lighter shade keeps less than half the chroma of the original, which is why it looks washed out. Colore's lighter violet is still the same violet, and it stays that way in hex: `toHex(lighten('#8b5cf6', 20))` is `#a276ff`, with chroma 0.196 against tinycolor2's 0.088. Before you convert, Colore's functions write a color that's more vivid than sRGB as `oklch()` or `color(display-p3 …)`, which current browsers render. When you need hex, call [`toHex`](../api/operations/output/to-hex), or `.toGamut('srgb').hex()` on the `Color` class to keep the hue closer. See [Gamut and CSS output](../concepts/gamut-and-css-output).
 
 The same amount moves the color a different distance in each library, so don't copy the numbers across. Pick new amounts by eye, or replace hand-picked hover colors with [`generateStates`](../api/system/states).
 
-Colore's functions can also return a color outside sRGB. `darken('#eab308', 20)` returns `oklch(0.63619 0.16167 86.05)`, because the darker yellow at that chroma doesn't fit in hex. Current browsers render it. When you need hex, call `.hex()` on the `Color` class or [`toHex`](../api/operations/output/to-hex), Hex can't hold this color, so it lands at `#b68100`, with hue 79.6 instead of 86.0. `.toGamut('srgb').hex()` gives `#b38200` (hue 81.9), which is closer. See [Gamut and CSS output](../concepts/gamut-and-css-output).
+## When to switch
 
-## When to stay on tinycolor2
+tinycolor2 is the smaller package, at 5.4 kB gzipped ([bundlephobia](https://bundlephobia.com/package/tinycolor2@1.6.0)). In Colore, `toHex` alone from `colore-js/fn` is about 10 KiB gzipped, because it brings the parser with it, and the `Color` class is about 18 KiB, measured with Rollup and Terser ([details](../advanced/performance-and-bundling)).
 
-If you only read hex and RGB strings and lighten or darken them, tinycolor2 is smaller. Its whole package is 5.4 kB gzipped ([bundlephobia](https://bundlephobia.com/package/tinycolor2@1.6.0)). `toHex` alone from `colore-js/fn` is about 10 KiB gzipped, because it brings the parser with it, and the `Color` class is about 18 KiB, measured with Rollup and Terser ([details](../advanced/performance-and-bundling)).
+Switch when your app reads OKLCH or Display P3 colors, when you want lighter and darker shades that keep their color, or when you need [contrast repair](../api/intelligence/ensure-contrast) and [theme generation](../api/system/generate-system), which tinycolor2 doesn't have.
 
-If designers signed off on colors that tinycolor2 calculated, switching changes them. Generate both sets and compare before you replace stored values.
-
-Switch when your app needs to read OKLCH or Display P3 colors, when you want lighter and darker shades that keep their hue, or when you need contrast repair and [theme generation](../api/system/generate-system), which tinycolor2 doesn't have.
+If designers signed off on colors that tinycolor2 calculated, switching changes them. Generate both sets and compare before you replace stored values. To see the shades and theme Colore makes from your brand color, open it in the [palette generator](/palette) or the [theme generator](/playground).
 
 ## Related
 
 - [How Colore compares with other color libraries](./feature-matrix)
+- [Colore and chroma.js compared](./chroma-js)
 - [Get started with Colore](../getting-started)
-- [API reference](../api/overview)

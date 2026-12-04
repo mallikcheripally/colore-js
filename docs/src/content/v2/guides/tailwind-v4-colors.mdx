@@ -2,7 +2,7 @@
 id: tailwind-v4-colors
 title: Tailwind CSS v4 colors from your brand color
 sidebar_label: Tailwind v4 colors
-seo_title: Tailwind v4 Custom Colors from a Brand Color with @theme
+seo_title: "How to Add Custom Colors in Tailwind CSS v4 with @theme"
 description: Turn one brand color into a 50–950 Tailwind CSS v4 palette. Export an @theme block and choose button shades by measuring the text contrast.
 keywords:
   - colore-js
@@ -20,7 +20,7 @@ import StructuredData from '@site/src/components/StructuredData';
 
 A logo gives you one color. A button needs a hover color, and a banner needs a much lighter version of the same brand. Turn `#0f766e` into a Tailwind CSS v4 ramp so you can use `bg-brand-500` for a button, `hover:bg-brand-600` for hover, and `bg-brand-50` for a pale surface.
 
-In Tailwind CSS v4, custom colors are CSS variables in an `@theme` block. A variable named `--color-brand-500` gives you `bg-brand-500`, `text-brand-500` and the other color utilities. [Tailwind CSS theme variables](https://tailwindcss.com/docs/theme)
+In Tailwind CSS v4, custom colors are CSS variables in an `@theme` block. A variable named `--color-brand-500` gives you `bg-brand-500`, `text-brand-500` and the other color utilities ([Tailwind CSS theme variables](https://tailwindcss.com/docs/theme)).
 
 ```css
 @theme {
@@ -28,7 +28,7 @@ In Tailwind CSS v4, custom colors are CSS variables in an `@theme` block. A vari
 }
 ```
 
-That covers one shade. The steps below generate all eleven from the same color with Colore, and you can preview the scale on the [palette generator](/palette?seed=%230f766e).
+That's one shade. Colore generates all eleven from the same color, and the [palette generator](/palette?seed=%230f766e) shows you the scale before you write any code.
 
 ```bash
 npm install colore-js

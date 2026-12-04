@@ -18,7 +18,7 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Use OKLCH in JavaScript
 
-`toOklch('#2563eb')` returns `oklch(0.54615 0.21521 262.88)`. Once a color is in OKLCH you can move its lightness and keep its hue, which is what you want for a hover color: an 8% move toward white turns `#2563eb` into `#306ff8`. This guide converts a hex color, lightens it, mixes it and turns the result back into hex.
+`toOklch('#2563eb')` returns `oklch(0.54615 0.21521 262.88)`. Once a color is in OKLCH you can move its lightness and keep its hue, which is what you want for a hover color: an 8% move toward white turns `#2563eb` into `#306ff8`.
 
 ```bash
 npm install colore-js
@@ -116,7 +116,7 @@ colore(accent).isInGamut('srgb');      // false
 
 Check contrast against the hex value if that's what your renderer will display. To compare a shade's hex and OKLCH values, open the color in the [palette generator](/palette?seed=%232563eb).
 
-## What Colore checks for you
+## How Colore handles wide colors
 
 Colore keeps numeric channels through a chain of edits and picks a CSS format based on the result’s gamut, so a wide color isn't clipped until you ask for hex.
 

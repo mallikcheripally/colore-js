@@ -2,7 +2,7 @@
 id: lighten
 title: lighten
 sidebar_label: lighten
-seo_title: "lighten: Lighten a Color in JavaScript (OKLCH)"
+seo_title: "Lighten a Color in JavaScript with OKLCH (lighten)"
 description: Lighten a CSS color in JavaScript or TypeScript. Move its OKLCH lightness toward white while keeping the hue for hover states and palette edits.
 keywords:
   - colore-js
@@ -80,7 +80,7 @@ See [Gamut and CSS output](../../../concepts/gamut-and-css-output) for when each
 
 ## Lightening in RGB or HSL instead
 
-Two hand-written approaches are common. One adds the same amount to each RGB channel. The other converts to HSL and raises its lightness, which is what tinycolor2 and Sass's `lighten()` do. The same number means a different step in each. Here is `#eab308` with 20 passed to each:
+Two hand-written approaches are common. One adds the same amount to each RGB channel. The other converts to HSL and raises its lightness, which is what tinycolor2 and Sass's `lighten()` do. Both change the color as well as its lightness. Here is Tailwind's yellow-500, `#eab308`, with 20 passed to each:
 
 ```js
 // Add 51 (20% of 255) to each RGB channel
@@ -94,7 +94,9 @@ lighten('#eab308', 20); // '#f8c02a'
 
 <ColorSwatches colors={['#eab308', '#ffe63b', '#fad45e', '#f8c02a']} labels={['Start', 'RGB', 'HSL', 'lighten']} />
 
-Measured in OKLCH, the start color has lightness 0.795, hue 86.0 and chroma 0.162. The RGB version jumps to 0.918 and its hue moves to 100.5, toward green. The HSL version reaches 0.881, at hue 91.3 with chroma 0.141. `lighten` moves 20% of the way to white, to 0.836, and keeps hue 85.8 and chroma 0.162. HSL steps also depend on the hue: tinycolor2's `lighten(20)` raises OKLCH lightness by 0.09 on this yellow and by 0.23 on violet-500. The [tinycolor2 comparison](/docs/comparison/tinycolor2) lists the other methods that change when you switch.
+The RGB version turns greener, with its OKLCH hue moving from 86.0 to 100.5. The HSL version loses some of its color, with chroma dropping from 0.162 to 0.141. `lighten` keeps hue 85.8 and chroma 0.162.
+
+HSL drains other colors more. On violet-500, `#8b5cf6`, tinycolor2's `lighten(20)` keeps only 40% of the chroma, and the result looks washed out. `lighten` moves 20% of the way to white on every hue and keeps the chroma. The [tinycolor2 comparison](/docs/comparison/tinycolor2) shows the results for violet, blue and red.
 
 ## Related
 

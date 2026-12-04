@@ -2,8 +2,8 @@
 id: black-or-white-text
 title: Pick black or white text for a background color
 sidebar_label: Black or white text
-seo_title: Black or White Text Based on Background Color in JavaScript
-description: Choose black or white text for any background color in JavaScript. Compare the brightness, WCAG 2 and APCA methods, and see where they pick differently.
+seo_title: "Change Text Color Based on Background Color in JavaScript"
+description: Pick black or white text for any background color in JavaScript with one line. Compare the brightness, WCAG 2 and APCA methods and see where they disagree.
 keywords:
   - text color based on background color javascript
   - black or white text based on background
@@ -18,14 +18,15 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Pick black or white text for a background color
 
-A badge, avatar or tag takes its background from user data, and the label on it has to be black or white. [`bestTextColor`](../api/operations/accessibility/best-text-color) gives you the answer in one call:
+A badge, avatar or tag takes its background from user data, and the label on it has to be black or white. With Colore that's one line:
 
 ```ts
-import { bestTextColor } from 'colore-js/fn';
+import { colore } from 'colore-js';
 
-bestTextColor('#3b82f6'); // '#ffffff'
-bestTextColor('#facc15'); // '#000000'
+const label = colore(background).isDark() ? '#ffffff' : '#000000';
 ```
+
+`isDark()` switches at the point where white text starts to get more WCAG 2 contrast than black, so the label gets the color with the higher ratio. On any background, that color reaches at least 4.58:1, which passes WCAG AA for normal text.
 
 ```bash
 npm install colore-js
@@ -35,7 +36,16 @@ npm install colore-js
 yarn add colore-js
 ```
 
-Which answer is right depends on the contrast method you follow, and on mid-tone colors the common methods disagree. Tailwind's blue-500 above is one of them.
+If your design follows APCA, the newer contrast method, [`bestTextColor`](../api/operations/accessibility/best-text-color) picks by APCA instead:
+
+```ts
+import { bestTextColor } from 'colore-js/fn';
+
+bestTextColor('#3b82f6'); // '#ffffff'
+bestTextColor('#facc15'); // '#000000'
+```
+
+On some mid-tone colors the two disagree. On Tailwind's blue-500, `isDark()` picks black and `bestTextColor` picks white.
 
 ## Three ways to choose
 
@@ -55,7 +65,7 @@ It's short, but it predates the WCAG 2 contrast formula, and it reads only six-d
 
 ### WCAG 2 contrast ratio
 
-Pick whichever of black and white has the higher WCAG 2 ratio. This is the method behind the 4.5:1 rule that accessibility audits check.
+Pick whichever of black and white has the higher WCAG 2 ratio. This is the method behind the 4.5:1 rule that accessibility audits check, and it's what `isDark()` does in one call. Written out with `contrastRatio`, it looks like this:
 
 ```ts
 import { contrastRatio } from 'colore-js/fn';
@@ -65,23 +75,11 @@ function textColorByWcag(background) {
 }
 ```
 
-Black and white have equal WCAG 2 ratios on a color with a relative luminance of about 0.179. Colore's `isDark()` uses that cutoff, so this one line gives the same answer except for colors right at the crossover:
-
-```ts
-import { colore } from 'colore-js';
-
-colore('#3b82f6').isDark() ? '#ffffff' : '#000000'; // '#000000'
-```
+Without a library, compute the relative luminance as in [Check color contrast](./check-color-contrast#how-the-ratio-is-calculated) and use white text when it's 0.179 or less.
 
 ### APCA
 
 APCA is a newer contrast method, developed as a possible replacement for the WCAG 2 formula. It isn't part of WCAG 2, which is the version audits and accessibility laws refer to. `bestTextColor` uses it.
-
-```ts
-import { bestTextColor } from 'colore-js/fn';
-
-bestTextColor('#3b82f6'); // '#ffffff'
-```
 
 ## Where they disagree
 
@@ -115,24 +113,16 @@ WCAG 2 picks black on every color except slate. APCA picks white on eleven of th
   <ContrastPair fg="#ffffff" bg="#3b82f6" ratio="3.68:1" label="APCA pick" />
 </div>
 
-Designers often choose white on colors like this blue, even though its WCAG 2 ratio is lower. That mismatch on saturated mid-tones is one of the problems APCA was designed to address.
+If your site is audited against WCAG 2, use `isDark()`. The APCA pick on this blue is 3.68:1, below AA.
 
-## If you have to pass WCAG 2
+## Keep white text on a brand color
 
-If an audit checks WCAG 2, an APCA pick can fail it. Check the pick with [`isReadable`](../api/operations/accessibility/is-readable), which uses WCAG 2 AA by default:
-
-```ts
-import { bestTextColor, isReadable } from 'colore-js/fn';
-
-const background = '#3b82f6';
-const text = bestTextColor(background); // '#ffffff'
-isReadable(text, background);           // false
-```
-
-When it fails, you have two options. Use the WCAG 2 pick from `textColorByWcag` above. Or keep white text and let [`ensureContrast`](../api/intelligence/ensure-contrast) darken the background just enough to pass:
+Sometimes the design calls for white text on a brand color that's a little too light for it. [`isReadable`](../api/operations/accessibility/is-readable) tells you whether the pair passes WCAG 2 AA, and [`ensureContrast`](../api/intelligence/ensure-contrast) darkens the background just enough to pass:
 
 ```ts
-import { contrastRatio, ensureContrast } from 'colore-js/fn';
+import { contrastRatio, ensureContrast, isReadable } from 'colore-js/fn';
+
+isReadable('#ffffff', '#3b82f6'); // false
 
 const fixed = ensureContrast('#3b82f6', '#ffffff'); // adjusts the first color, the background here
 // { color: '#2c72e5', satisfied: true, iterations: 1 }

@@ -4,7 +4,7 @@ slug: comparison/chroma-js
 title: "Colore and chroma.js compared"
 sidebar_label: "Chroma.js"
 seo_title: "Chroma.js Alternative with OKLCH, Contrast and Themes"
-description: "Run the same five tasks in chroma.js and Colore. See how each handles OKLCH and Display P3 colors, contrast and themes, and when chroma.js is the better pick."
+description: "Chroma.js changes OKLCH colors outside sRGB and can't read Display P3. Compare five common tasks in both libraries, plus contrast repair and themes."
 keywords:
   - chroma.js alternative
   - chroma js alternative
@@ -19,7 +19,7 @@ import StructuredData from '@site/src/components/StructuredData';
 
 # Colore and chroma.js compared
 
-chroma.js has been a go-to color library for data visualization for over a decade. Its scales take domains and classes, it interpolates along bezier curves, and it ships the ColorBrewer palettes. Colore is built for interface work: modern CSS color formats, contrast that can repair itself, and light and dark themes from one color. This page runs the same tasks in both so you can see where each one fits.
+chroma.js converts every color to sRGB as soon as it reads it. Some of Tailwind CSS v4's default colors sit outside sRGB, so chroma.js changes them on the way in, and it can't parse Display P3 colors at all. Colore keeps those colors as they are. It also repairs contrast and builds light and dark themes from one brand color, and it's written in TypeScript with its own types, where chroma.js needs `@types/chroma-js`.
 
 The outputs come from chroma-js 3.3.0 and colore-js 2.0.1, run on December 3, 2026.
 
@@ -29,7 +29,7 @@ npm install colore-js
 
 ## chroma.js keeps colors as sRGB
 
-chroma.js reads `oklch()`, but it converts the color to sRGB as soon as it parses it. A color outside sRGB loses its extra range at that point, and chroma.js doesn't report the change. Tailwind CSS v4's green-500 is one of those colors:
+A color outside sRGB loses its extra range when chroma.js parses it, and chroma.js doesn't report the change. Tailwind CSS v4's green-500 is one of those colors:
 
 ```js
 import chroma from 'chroma-js';
@@ -67,7 +67,7 @@ chroma('#2563eb').css('oklch'); // 'oklch(54.61% 0.22 262.88deg)'
 toOklch('#2563eb');             // 'oklch(0.54615 0.21521 262.88)'
 ```
 
-Both give the same color. Colore writes more precision.
+Both give the same color, and Colore writes more precision.
 
 ### Lighten and darken
 
@@ -79,7 +79,7 @@ lighten('#2563eb', 10); // '#3272fb'
 darken('#2563eb', 10);  // '#1451d8'
 ```
 
-chroma.js moves Lab lightness by a fixed 18 units per step. Colore moves OKLCH lightness by a percentage and keeps the hue, which suits small steps such as hover colors. The two amounts don't translate one to one.
+chroma.js moves Lab lightness by a fixed 18 units per step, and Lab pulls blues toward violet: `brighten(1)` moves this blue's OKLCH hue from 262.9 to 269.1 and its chroma from 0.215 to 0.168. Colore moves OKLCH lightness by a percentage and keeps hue 262.8 and chroma 0.215, which suits small steps such as hover colors. The two amounts don't translate one to one.
 
 ### Mix two colors
 
@@ -88,7 +88,7 @@ chroma.mix('#2563eb', '#facc15', 0.5, 'oklab').hex(); // '#90a3ad'
 mix('#2563eb', '#facc15', 0.5);                       // '#90a3ad'
 ```
 
-Same result. Colore mixes in OKLab unless you pass another space. chroma.js defaults to linear RGB, so pass `'oklab'` to match.
+Same result. Colore mixes in OKLab unless you pass another space. chroma.js defaults to linear RGB, so pass `'oklab'` to it to match.
 
 ### Build a scale
 
@@ -100,7 +100,7 @@ scale('#2563eb', '#facc15', { steps: 5 });
 // ['#2563eb', '#5b87cf', '#90a3ad', '#c5b97f', '#facc15']
 ```
 
-Same result for a simple two-color scale. For data maps, chroma.js goes further: `chroma.scale('YlGnBu').domain([0, 100]).classes(5)` maps values to classed colors from a ColorBrewer palette, and Colore has nothing like it. Colore's [`palette`](../api/operations/scales-and-palette/palette) builds 50 to 950 UI shades from one color instead, and [`categoricalColors`](../api/operations/scales-and-palette/categorical-colors) picks distinct series colors for charts.
+Same result, so OKLab scales you built with chroma.js keep their colors when you switch. For data maps, chroma.js goes further: `chroma.scale('YlGnBu').domain([0, 100]).classes(5)` maps values to classed colors from a ColorBrewer palette. Colore has no domain mapping or ColorBrewer palettes. Colore's [`palette`](../api/operations/scales-and-palette/palette) builds 50 to 950 UI shades from one color instead, and [`categoricalColors`](../api/operations/scales-and-palette/categorical-colors) picks distinct series colors for charts.
 
 ### Check and fix contrast
 
@@ -129,15 +129,17 @@ import { contrastAPCA, contrastRatio, darken, ensureContrast, lighten, mix, scal
 
 ## What Colore adds for interfaces
 
-[`generateSystem`](../api/system/generate-system) builds light and dark themes from one brand color, with text colors that pass contrast, and exports them for shadcn/ui, Tailwind CSS v4, CSS variables or design tokens. [`applyThemeToCss`](../api/system/apply-theme-to-css) and the CLI update the theme file a project already has. You can try it with your own color in the [theme generator](/playground).
+[`generateSystem`](../api/system/generate-system) builds light and dark themes from one brand color, with text colors that pass contrast, and exports them for shadcn/ui, Tailwind CSS v4, CSS variables or design tokens. [`applyThemeToCss`](../api/system/apply-theme-to-css) and the CLI update the theme file a project already has.
 
 ## When chroma.js is the better choice
 
-Pick chroma.js for data visualization that maps numbers to colors: scales with domains and classes, bezier interpolation, and the ColorBrewer palettes. It's also well known, so examples and answers for it are easy to find. If your colors all come in as hex and stay in sRGB, its parsing limits won't affect you.
+chroma.js has been a go-to library for data visualization for over a decade. Pick it when you map numbers to colors: scales with domains and classes, bezier interpolation and the ColorBrewer palettes. If your colors all come in as hex and stay in sRGB, its parsing limits won't affect you.
 
-Pick Colore when your colors come from modern CSS, such as Tailwind CSS v4 or shadcn/ui themes, or when you need contrast repair or generated themes.
+As a whole package it's smaller: 16.7 kB gzipped ([bundlephobia](https://bundlephobia.com/package/chroma-js@3.3.0)), against 39 KiB for all of Colore's root exports. Colore's functions import separately, though. `toHex` alone from `colore-js/fn` is about 10 KiB gzipped and `ensureContrast` about 14 KiB, both under chroma.js's full size. The `Color` class is about 18 KiB and `generateSystem` about 33 KiB ([measurements](../advanced/performance-and-bundling)).
 
-On size, chroma.js is 16.7 kB gzipped as a whole package ([bundlephobia](https://bundlephobia.com/package/chroma-js@3.3.0)). `toHex` alone from `colore-js/fn` is about 10 KiB gzipped, the `Color` class about 18 KiB and `generateSystem` about 33 KiB ([measurements](../advanced/performance-and-bundling)).
+## When Colore is the better choice
+
+Pick Colore when your colors come from modern CSS, such as Tailwind CSS v4 or shadcn/ui themes, and you need them back unchanged. Pick it too when text has to pass contrast checks and you want failing colors fixed for you, or when you want a full light and dark theme from one brand color instead of building one by hand. You can try that with your own color in the [theme generator](/playground).
 
 ## Related
 
