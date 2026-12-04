@@ -192,7 +192,7 @@
 
 .presets {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(max-content, 1fr));
   gap: 0.375rem;
   margin-block: 0.625rem 0.75rem;
 }
@@ -203,7 +203,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.3125rem;
-  padding-inline: 0.125rem;
+  padding-inline: 0.375rem;
   border: 1px solid transparent;
   border-radius: 0.4375rem;
   background: color-mix(in oklab, var(--c-surface) 78%, transparent);
@@ -725,13 +725,6 @@
     padding-inline: 0.75rem;
   }
 
-  .presets button {
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.3125rem 0.0625rem;
-    font-size: 0.625rem;
-  }
-
   .cover {
     min-height: 9.5rem;
   }
@@ -767,10 +760,22 @@
   }
 }
 
-@container (max-width: 300px) {
+@media (max-width: 40rem) {
   .presets {
-    grid-template-columns: 1.28fr repeat(5, minmax(0, 1fr));
-    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .presets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .presets button {
+    padding-inline: 0.625rem;
+  }
+
+  .presets button:focus-visible {
+    outline-offset: -3px;
   }
 }
 
